@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 6f80f7cf419b0b140804ad41cd5e5949
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4279260276780606416
+    second: NVPresetsIcons_0
+  - first:
+      213: -2389462326047053563
+    second: NVPresetsIcons_1
+  - first:
+      213: 6684065222803499413
+    second: NVPresetsIcons_2
+  - first:
+      213: -8308906585651362545
+    second: NVPresetsIcons_3
+  - first:
+      213: -7933564687622153330
+    second: NVPresetsIcons_4
+  - first:
+      213: 2657873270443967794
+    second: NVPresetsIcons_5
+  - first:
+      213: -6415259062133742075
+    second: NVPresetsIcons_6
+  - first:
+      213: -3820048696943746370
+    second: NVPresetsIcons_7
+  - first:
+      213: -312768529563260625
+    second: NVPresetsIcons_8
+  - first:
+      213: -8918885832014658072
+    second: NVPresetsIcons_9
+  - first:
+      213: -3581664145202877013
+    second: NVPresetsIcons_10
+  - first:
+      213: 8394486911193490698
+    second: NVPresetsIcons_11
+  - first:
+      213: -1597870096708205916
+    second: NVPresetsIcons_12
+  - first:
+      213: -1818288342139252424
+    second: NVPresetsIcons_13
+  - first:
+      213: 7510163756516988605
+    second: NVPresetsIcons_14
+  - first:
+      213: 1478739507232191247
+    second: NVPresetsIcons_15
+  - first:
+      213: 8004589008541804820
+    second: NVPresetsIcons_16
+  - first:
+      213: 4314134049708552971
+    second: NVPresetsIcons_17
+  - first:
+      213: 8056058462239873862
+    second: NVPresetsIcons_18
+  - first:
+      213: -8479429595054650772
+    second: NVPresetsIcons_19
+  - first:
+      213: 1011724304449541296
+    second: NVPresetsIcons_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NVPresetsIcons_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 805
+        width: 181
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3a2fa9c8cf26b30800000000000000
+      internalID: 4279260276780606416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_1
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 920
+        width: 69
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50969c3acace6ded0800000000000000
+      internalID: -2389462326047053563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_2
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 857
+        width: 129
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599aebc08e192cc50800000000000000
+      internalID: 6684065222803499413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_3
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 807
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f05c85a9b75d0bc80800000000000000
+      internalID: -8308906585651362545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_4
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 876
+        width: 216
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8bd2bf43f056e190800000000000000
+      internalID: -7933564687622153330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_5
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 806
+        width: 143
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23581de48a9a2e420800000000000000
+      internalID: 2657873270443967794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_6
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 879
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506a96b5fdb68f6a0800000000000000
+      internalID: -6415259062133742075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_7
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 879
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb269f913f57cfac0800000000000000
+      internalID: -3820048696943746370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_8
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 842
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29e572fda2d8abf0800000000000000
+      internalID: -312768529563260625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_9
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 842
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5808e0790c93480800000000000000
+      internalID: -8918885832014658072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_10
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 842
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baded68bf6f5b4ec0800000000000000
+      internalID: -3581664145202877013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_11
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 805
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05aa5dae553f7470800000000000000
+      internalID: 8394486911193490698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_12
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 805
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a20d78ec9933d9e0800000000000000
+      internalID: -1597870096708205916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_13
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 805
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8315e83f26424c6e0800000000000000
+      internalID: -1818288342139252424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_14
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 805
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db655306526793860800000000000000
+      internalID: 7510163756516988605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_15
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 550
+        width: 102
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0339e34fb9858410800000000000000
+      internalID: 1478739507232191247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_16
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 549
+        width: 180
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419612b0b43061f60800000000000000
+      internalID: 8004589008541804820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_17
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 549
+        width: 105
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03bb4a9f02eedb30800000000000000
+      internalID: 4314134049708552971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_18
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 551
+        width: 178
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b56931d7edccf60800000000000000
+      internalID: 8056058462239873862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_19
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 305
+        width: 181
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a45d095b3035a80800000000000000
+      internalID: -8479429595054650772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NVPresetsIcons_20
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 294
+        width: 179
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4185105ed5a0e00800000000000000
+      internalID: 1011724304449541296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NVPresetsIcons_0: 4279260276780606416
+      NVPresetsIcons_1: -2389462326047053563
+      NVPresetsIcons_10: -3581664145202877013
+      NVPresetsIcons_11: 8394486911193490698
+      NVPresetsIcons_12: -1597870096708205916
+      NVPresetsIcons_13: -1818288342139252424
+      NVPresetsIcons_14: 7510163756516988605
+      NVPresetsIcons_15: 1478739507232191247
+      NVPresetsIcons_16: 8004589008541804820
+      NVPresetsIcons_17: 4314134049708552971
+      NVPresetsIcons_18: 8056058462239873862
+      NVPresetsIcons_19: -8479429595054650772
+      NVPresetsIcons_2: 6684065222803499413
+      NVPresetsIcons_20: 1011724304449541296
+      NVPresetsIcons_3: -8308906585651362545
+      NVPresetsIcons_4: -7933564687622153330
+      NVPresetsIcons_5: 2657873270443967794
+      NVPresetsIcons_6: -6415259062133742075
+      NVPresetsIcons_7: -3820048696943746370
+      NVPresetsIcons_8: -312768529563260625
+      NVPresetsIcons_9: -8918885832014658072
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
