@@ -1,11 +1,6 @@
-using System;
-using System.Threading;
 using _Members.KJY._01.Scripts.Agent;
-using _TevLib.ModuleSystem;
-using Cysharp.Threading.Tasks;
-using UnityEngine;
 
-namespace _Members.NKY.Scripts
+namespace _Members.NKY.Scripts.Enemy
 {
     public abstract class AbstractEnemy : AbstractAgent
     {
