@@ -1,27 +1,25 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Splines.ExtrusionShapes;
 using UnityEngine.Tilemaps;
 
 namespace _Members.KDH.Scripts
 {
     public class TilemapGenerator : MonoBehaviour
     {
-        [field: SerializeField] public Tilemap Tilemap { get; private set; }
-        [field: SerializeField] public Tilemap Wallmap { get; private set; }
-        [SerializeField] private TileBase _roadBase;
-        [SerializeField] private TileBase _roomBase;
-        [SerializeField] private TileBase _wallBase;
+        [field: SerializeField] public Tilemap FloorTilemap { get; private set; }
+        [field: SerializeField] public Tilemap WallTilemap { get; private set; }
+        [SerializeField] private TileBase roomBaseTile;
+        [SerializeField] private TileBase roadBaseTile;
+        [SerializeField] private TileBase wallBaseTile;
 
         private HashSet<Vector2Int> _tiles = new();
 
         public void GenerateTiles(BSPMapGenerator mapGenerator)
         {
             _tiles.Clear();
-            Tilemap.ClearAllTiles();
-            Wallmap.ClearAllTiles();
+            FloorTilemap.ClearAllTiles();
+            WallTilemap.ClearAllTiles();
 
             DrawRoomTiles(mapGenerator.RootNode);
             DrawRoadTiles(mapGenerator);
@@ -37,7 +35,7 @@ namespace _Members.KDH.Scripts
                     continue;
                 }
 
-                Tilemap.SetTile((Vector3Int)road, _roadBase);
+                FloorTilemap.SetTile((Vector3Int)road, roadBaseTile);
                 _tiles.Add(road);
             }
         }
@@ -65,7 +63,7 @@ namespace _Members.KDH.Scripts
                             continue;
                         }
 
-                        Tilemap.SetTile(new Vector3Int(x, y, 0), _roomBase);
+                        FloorTilemap.SetTile(new Vector3Int(x, y, 0), roomBaseTile);
                         _tiles.Add(new Vector2Int(x, y));
                     }
                 }
@@ -86,7 +84,7 @@ namespace _Members.KDH.Scripts
                     continue;
                 }
 
-                Wallmap.SetTile((Vector3Int)wall, _wallBase);
+                WallTilemap.SetTile((Vector3Int)wall, wallBaseTile);
                 _tiles.Add(wall);         
             }
         }
