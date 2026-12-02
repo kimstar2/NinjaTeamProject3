@@ -1,4 +1,5 @@
 using System;
+using _Members.NKY.Scripts.Enemy;
 using Unity.Behavior;
 using UnityEngine;
 using Unity.Properties;

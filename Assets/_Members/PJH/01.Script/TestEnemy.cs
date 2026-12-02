@@ -1,5 +1,6 @@
 ﻿using System;
 using _Members.NKY.Scripts;
+using _Members.NKY.Scripts.Enemy;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,7 +22,7 @@ namespace _Members.PJH._01.Script
 
         private void Update()
         {
-            if (Keyboard.current.yKey.wasPressedThisFrame)
+            if (Keyboard.current.yKey.wasPressedThisFrame && _skillModule.CanUseSkill)
             {
                 _skillModule.Skill();
             }
