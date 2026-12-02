@@ -1,5 +1,6 @@
 ﻿using System;
 using _Members.NKY.Scripts;
+using _Members.NKY.Scripts.Enemy;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
