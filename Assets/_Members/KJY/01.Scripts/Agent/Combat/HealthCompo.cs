@@ -1,5 +1,6 @@
 ﻿using System;
 using _TevLib.ModuleSystem;
+using NaughtyAttributes;
 using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat
@@ -7,11 +8,16 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
     public class HealthCompo : MonoModule
     {
         [field: SerializeField] public float MaxHealth { get; private set; }
+        [ShowNonSerializedField] private float _currentHealth;
         
         public event Action<float> OnHealthChanged; 
-        public event Action OnDead; 
+        public event Action OnDead;
+
+        public void Init()
+        {
+            _currentHealth = MaxHealth;
+        }
         
-        private float _currentHealth;
         public float CurrentHealth
         {
             get => _currentHealth;

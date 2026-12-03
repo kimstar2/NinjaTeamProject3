@@ -1,4 +1,3 @@
-using System;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
@@ -7,12 +6,15 @@ namespace _Members.JJW._01.Code
 {
     public class BulletStorm : MonoBehaviour
     {
+        private const float AttackInterval = 0.4f;
+        private const float StormDuration = 7f;
+
         [SerializeField] private BaseOverlap attackOverlap;
         [SerializeField] private GameObject bulletStormEffect;
         [SerializeField] private float damage;
-        private float _duration = 0f;
-        private float _damageDuration = 0f;
-        
+
+        private float _duration;
+        private float _damageDuration;
 
         private void Awake()
         {
@@ -22,12 +24,12 @@ namespace _Members.JJW._01.Code
         public void OnBulletStorm()
         {
             Debug.Log("지옥불 난사");
-            bulletStormEffect.SetActive(true);
-            attackOverlap.Detect();
 
-            //0.4초마다 반복 되게
+            _duration = 0f;
+            _damageDuration = 0f;
+
+            bulletStormEffect.SetActive(true);
             AttackBulletStorm();
-            
         }
 
         public void OffBulletStorm()
@@ -35,25 +37,38 @@ namespace _Members.JJW._01.Code
             bulletStormEffect.SetActive(false);
         }
 
-        private void AttackBulletStorm()
+        private void Update()
         {
-            for (int i = 0; i < attackOverlap.Count; i++)
+            if (!bulletStormEffect.activeSelf)
+                return;
+
+            _duration += Time.deltaTime;
+
+            if (_duration >= StormDuration)
             {
-                if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
-                    damageable.ApplyDamage(new DamageData(damage,Vector2.zero));
+                OffBulletStorm();
+                return;
+            }
+
+            _damageDuration += Time.deltaTime;
+
+            if (_damageDuration >= AttackInterval)
+            {
+                _damageDuration %= AttackInterval;
+                AttackBulletStorm();
             }
         }
 
-        private void Update()
+        private void AttackBulletStorm()
         {
-            if (bulletStormEffect.activeSelf)
-            {
-                _duration += Time.deltaTime;
+            attackOverlap.Detect();
 
-                if (_duration >= 7f)
+            for (int i = 0; i < attackOverlap.Count; i++)
+            {
+                if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
-                    OffBulletStorm();
-                    _duration = 0f;
+                    damageable.ApplyDamage(new DamageData(damage, Vector2.zero));
+                    Debug.Log("F");
                 }
             }
         }
