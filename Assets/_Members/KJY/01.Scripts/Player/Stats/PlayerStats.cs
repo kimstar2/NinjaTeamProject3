@@ -12,6 +12,11 @@ namespace _Members.KJY._01.Scripts.Player.Stats
         
         #region Helper
 
+        public float GetStatOrDefault(StatType type, float baseValue = 0f)
+        {
+            return TryGetStat(type, out var unit) ? unit.Value : baseValue;
+        }
+        
         public bool TryGetStat(StatType statType, out StatUnit statUnit)
             => _statDict.TryGetValue(statType, out statUnit);
 
