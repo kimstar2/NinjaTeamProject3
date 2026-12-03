@@ -5,6 +5,7 @@ using _TevLib.ModuleSystem;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Members.KJY._01.Scripts.Agent
 {
@@ -14,6 +15,7 @@ namespace _Members.KJY._01.Scripts.Agent
         [SerializeField] private float dashDuration;
         [SerializeField] private Ease dashEase;
         [SerializeField] private float dashCooldown;
+        [SerializeField] private UnityEvent onDashEvent;
         
         public bool IsDashing => _dashTween.IsActive();
         public bool CanDash => _crtCooldown + dashCooldown <= Time.time;
@@ -45,6 +47,7 @@ namespace _Members.KJY._01.Scripts.Agent
             _cts?.KillToken();
             _cts = new CancellationTokenSource();
 
+            onDashEvent?.Invoke();
             DashLogic(_cts.Token, targetDir).Forget();
         }
 

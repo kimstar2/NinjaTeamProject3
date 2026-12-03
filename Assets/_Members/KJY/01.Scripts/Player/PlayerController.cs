@@ -100,7 +100,7 @@ namespace _Members.KJY._01.Scripts.Player
 
         #region Helper
         
-        private Vector2 WorldMousePosition()
+        public Vector2 WorldMousePosition()
             => Camera.ScreenToWorldPoint(PlayerInput.LookPos);
         
         private void SetAngle()

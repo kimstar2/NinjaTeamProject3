@@ -1,4 +1,5 @@
 ﻿using System;
+using _Members.KJY._01.Scripts.Player;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
@@ -14,10 +15,17 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         [Header("Event Setting")]
         [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private UnityEvent onStartCharging;
-        [SerializeField] private UnityEvent<float> onFire;
-        
-        
+        [SerializeField] private UnityEvent<Vector2,float> onFire;
+        private PlayerController _playerController;
+        private IVelocityAddable _velocityAdder;
         private bool _onCharging;
+
+        public override void Init()
+        {
+            base.Init();
+            _playerController = WeaponOwner.GetComponent<PlayerController>();
+            _velocityAdder = WeaponOwner.GetModule<IVelocityAddable>();
+        }
 
         public override void Attack(AttackData data)
         {
@@ -54,8 +62,9 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
 
         private void Fire(float cumulativeTime)
         {
-            Debug.Log("Fire : " + cumulativeTime);
-            onFire?.Invoke(cumulativeTime);
+            Vector2 dir = (_playerController.WorldMousePosition() - (Vector2)_playerController.transform.position).normalized;
+            // _velocityAdder.SetAddVelocity();
+            onFire?.Invoke(dir,cumulativeTime);
         }
 
         private void StopCharging()

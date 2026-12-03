@@ -4,6 +4,10 @@
     {
         Punch,
         Dagger,
-        Razer
+        Razer,
+        Rush,
+        JumpKick,
+        Bite,
+        Web
     }
 }
