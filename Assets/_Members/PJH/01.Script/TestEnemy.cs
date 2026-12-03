@@ -1,4 +1,5 @@
 ﻿using System;
+using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.NKY.Scripts;
 using _Members.NKY.Scripts.Enemy;
 using UnityEngine;
@@ -8,6 +9,7 @@ namespace _Members.PJH._01.Script
 {
     public class TestEnemy : AbstractEnemy
     {
+        [SerializeField] private Transform _target;
         SkillModule _skillModule;
         protected override void InitializeModules()
         {
@@ -25,6 +27,12 @@ namespace _Members.PJH._01.Script
             if (Keyboard.current.yKey.wasPressedThisFrame && _skillModule.CanUseSkill)
             {
                 _skillModule.Skill();
+
+            }
+
+            if (Keyboard.current.zKey.wasPressedThisFrame)
+            {
+                WeaponCompo.Attack(new AttackData(_target.position, true));
             }
         }
     }
