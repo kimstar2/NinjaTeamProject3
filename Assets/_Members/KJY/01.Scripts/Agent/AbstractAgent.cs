@@ -15,6 +15,8 @@ namespace _Members.KJY._01.Scripts.Agent
             base.InitializeModules();
             HealthCompo = GetModule<HealthCompo>();
             HitBox = GetModule<Hitbox>();
+            
+            HealthCompo.Init();
         }
 
         protected override void AfterInitializeModules()

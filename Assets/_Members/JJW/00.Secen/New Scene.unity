@@ -266,7 +266,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletStorm
   attackOverlap: {fileID: 1806697577}
   bulletStormEffect: {fileID: 935142550}
-  damage: 0
+  damage: 4
 --- !u!114 &704058954
 MonoBehaviour:
   m_ObjectHideFlags: 0
