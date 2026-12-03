@@ -10,6 +10,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         [field:SerializeField] public SpriteRenderer[] WeaponRenderer { get; set; }
         public ModuleOwner WeaponOwner { get; private set; }
         public event Action OnAttackSuccess;
+        public event Action OnBeginAttack;
+        public event Action OnEndAttack;
         public bool IsAttacking { get; protected set; }
         public bool CanChange { get; protected set; } = true;
 
@@ -18,11 +20,16 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         {
             WeaponOwner = moduleOwner;
         }
+
         public abstract void Attack(AttackData data);
 
-        protected virtual void AttackSuccess()
-        {
-            OnAttackSuccess?.Invoke();
-        }
+        protected virtual void AttackSuccess() 
+            => OnAttackSuccess?.Invoke();
+
+        protected void BeginAttack() 
+            => OnBeginAttack?.Invoke();
+
+        protected void EndAttack() 
+            => OnEndAttack?.Invoke();
     }
 }

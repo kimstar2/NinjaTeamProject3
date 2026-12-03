@@ -30,6 +30,9 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
         public override void Attack(AttackData data)
         {
             if (!data.IsAttacking) return;
+            
+            BeginAttack();
+            
             IsAttacking = true;
             CanChange = false;
             
@@ -56,6 +59,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
                 {
                     CanChange = true;
                     IsAttacking = false;
+                    EndAttack();
                 });
             _currentDir *= -1;
         }

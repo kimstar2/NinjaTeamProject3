@@ -32,6 +32,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         public override void Attack(AttackData data)
         {
             if (!data.IsAttacking) return;
+            BeginAttack();
+            
             CanChange = false;
             IsAttacking = true;
             
@@ -44,6 +46,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         
         private void HandleAttackEnd()
         {
+            EndAttack();
             IsAttacking = false;
         }
         
