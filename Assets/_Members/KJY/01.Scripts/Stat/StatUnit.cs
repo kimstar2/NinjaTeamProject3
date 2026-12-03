@@ -10,17 +10,20 @@ namespace _Members.KJY._01.Scripts.Stat
     [Serializable]
     public class StatUnit
     {
-        public float BaseValue;
-        [SerializeField] protected float _value;
-
+        public bool useDebug;
+        public float baseValue;
+        
+        protected float _value;
+        
         public virtual float Value
         {
             get
             {
-                if (IsDirty || !Mathf.Approximately(BaseValue, LastBaseValue)) // 변경 요청 혹은 베이스 밸류가 다를때
+                if (IsDirty || !Mathf.Approximately(baseValue, LastBaseValue)) // 변경 요청 혹은 베이스 밸류가 다를때
                 {
-                    LastBaseValue = BaseValue;
+                    LastBaseValue = baseValue;
                     _value = CalculateFinalValue();
+                    Debug.Log(_value);
                     IsDirty = false;
                 }
                 return _value; 
@@ -42,7 +45,7 @@ namespace _Members.KJY._01.Scripts.Stat
         // 이런게 있엇네
         public StatUnit(float baseValue) : this() // 기본생성자 호출
         {
-            BaseValue = baseValue;
+            this.baseValue = baseValue;
         }
         
         public virtual void AddModifier(StatModifier mod)
@@ -86,8 +89,7 @@ namespace _Members.KJY._01.Scripts.Stat
 
         protected virtual float CalculateFinalValue()
         {
-            Debug.Log("calc");
-            float finalValue = BaseValue;
+            float finalValue = baseValue;
             float sumPercentAdd = 0;
 
             for (int i = 0; i < statModifiers.Count; i++)
@@ -102,7 +104,7 @@ namespace _Members.KJY._01.Scripts.Stat
                     case StatModType.PercentAdd:
                         sumPercentAdd += mod.Value;
 
-                        if (i + 1 < statModifiers.Count || statModifiers[i + 1].Type != StatModType.PercentAdd)
+                        if (i + 1 >= statModifiers.Count || statModifiers[i + 1].Type != StatModType.PercentAdd)
                         {
                             finalValue *= 1 + sumPercentAdd;
                             sumPercentAdd = 0;
@@ -113,7 +115,7 @@ namespace _Members.KJY._01.Scripts.Stat
                         break;
                 }
             }
-            return Mathf.Round(finalValue);
+            return finalValue;
         }
     }
 }

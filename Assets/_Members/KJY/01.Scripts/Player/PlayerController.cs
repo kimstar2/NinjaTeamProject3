@@ -27,6 +27,8 @@ namespace _Members.KJY._01.Scripts.Player
 
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
+
+        private StatUnit _speedStat;
         
         protected override void InitializeModules()
         {
@@ -39,19 +41,21 @@ namespace _Members.KJY._01.Scripts.Player
             Dasher = GetModule<IDash>();
             PlayerStats = GetModule<PlayerStats>();
 
-            ValidateData();
-            GetStat();
+            InitStats();
         }
 
-        private void GetStat()
+        private void InitStats()
         {
-            // Mover.SetSpeed(PlayerStats.TryGetStat(StatType.Speed,out var unit));
+            PlayerStats.TryGetStat(StatType.Speed, out _speedStat);
         }
 
         private void Update()
         {
             if (CanMove)
+            {
+                Mover.SetSpeed(_speedStat.Value);
                 Mover.SetDirection(PlayerInput.InputDir);
+            }
 
             SetAngle();
         }
@@ -76,11 +80,6 @@ namespace _Members.KJY._01.Scripts.Player
             PlayerInput.OnWeaponChangeKeyPressed -= HandleWeaponChanged;
 
             PlayerInput.SetDisable();
-        }
-
-        private void ValidateData()
-        {
-            Mover.SetSpeed(baseSpeed);
         }
         
         #region Handle

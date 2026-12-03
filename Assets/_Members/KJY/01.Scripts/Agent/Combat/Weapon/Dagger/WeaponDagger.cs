@@ -53,7 +53,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
         {
             _daggerTween?.Kill();
             _daggerTween = daggerPivot.
-                DOLocalRotate(Vector3.forward * swingAngle * _currentDir, duration).
+                DOLocalRotate(Vector3.forward * (swingAngle * _currentDir), duration).
                 SetEase(ease).
                 OnComplete(() =>
                 {
