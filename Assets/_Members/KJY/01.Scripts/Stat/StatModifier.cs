@@ -15,7 +15,7 @@ namespace _Members.KJY._01.Scripts.Stat
         public readonly int Order;
         public readonly object Source;
 
-        public StatModifier(float value, StatModType type, int order, object source)
+        public StatModifier(float value, StatModType type, int order, object source = null)
         {
             Value = value;
             Type = type;
@@ -23,16 +23,8 @@ namespace _Members.KJY._01.Scripts.Stat
             Source = source;
         }
 
-        public StatModifier(float value, StatModType type) : this(value, type, (int)type, null)
-        {
-        }
+        public StatModifier(float value, StatModType type) : this(value, type, (int)type) { }
 
-        public StatModifier(float value, StatModType type, int order) : this(value, type, order, null)
-        {
-        }
-
-        public StatModifier(float value, StatModType type, object source) : this(value, type, (int)type, source)
-        {
-        }
+        public StatModifier(float value, StatModType type, object source) : this(value, type, (int)type, source) { }
     }
 }

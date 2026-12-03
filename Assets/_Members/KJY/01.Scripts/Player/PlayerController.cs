@@ -1,6 +1,9 @@
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.MainSystem;
+using _Members.KJY._01.Scripts.Player.Stats;
+using _Members.KJY._01.Scripts.Player.Stats.Combo;
+using _Members.KJY._01.Scripts.Stat;
 using _TevLib.ModuleSystem;
 using UnityEngine;
 
@@ -19,10 +22,9 @@ namespace _Members.KJY._01.Scripts.Player
         public AgentWeaponHandler WeaponHandler { get; private set; }
         public IMoveable Mover { get; private set; }
         public IDash Dasher {get; private set;}
-        
         public Camera Camera { get; private set; }
+        public PlayerStats PlayerStats { get; private set; }
 
-        
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
         
@@ -35,8 +37,15 @@ namespace _Members.KJY._01.Scripts.Player
             Mover = GetModule<IMoveable>();
             WeaponHandler = GetModule<AgentWeaponHandler>();
             Dasher = GetModule<IDash>();
+            PlayerStats = GetModule<PlayerStats>();
 
             ValidateData();
+            GetStat();
+        }
+
+        private void GetStat()
+        {
+            // Mover.SetSpeed(PlayerStats.TryGetStat(StatType.Speed,out var unit));
         }
 
         private void Update()
@@ -114,7 +123,9 @@ namespace _Members.KJY._01.Scripts.Player
         
         private void HandleWeaponChanged(int weaponIndex)
         {
+            
             WeaponHandler.ChangeWeapon((WeaponType)weaponIndex);
+            
         }
         
         #endregion

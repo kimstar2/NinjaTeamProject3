@@ -14,6 +14,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         [SerializeField] private WeaponType firstWeapon;
         [SerializeField] private List<WeaponDataSO> defaultWeapons;
         private readonly Dictionary<WeaponType, AbstractWeapon> _weapons = new();
+        public event Action OnAttackSuccess;
         public AbstractWeapon CurrentWeapon { get; private set; }
         public ModuleOwner ModuleOwner { get; private set; }
 
@@ -46,20 +47,26 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
             try
             {
                 await UniTask.WaitUntil(() => CurrentWeapon is {CanChange: true});
-            
-                if (_weapons.TryGetValue(weaponType, out AbstractWeapon weapon))
-                {
-                    CurrentWeapon.gameObject.SetActive(false);
-                    CurrentWeapon = weapon;
-                    CurrentWeapon.Init();
-                    CurrentWeapon.gameObject.SetActive(true);
-                }
+
+                if (!_weapons.TryGetValue(weaponType, out AbstractWeapon weapon)) return;
+                
+                CurrentWeapon.gameObject.SetActive(false);
+                CurrentWeapon.OnAttackSuccess -= HandleAttackSuccess;
+                CurrentWeapon = weapon;
+                CurrentWeapon.OnAttackSuccess += HandleAttackSuccess;
+                CurrentWeapon.Init();
+                CurrentWeapon.gameObject.SetActive(true);
             }
             catch (OperationCanceledException) { }
             catch (Exception e)
             {
                 Debug.LogException(e);
             }
+        }
+
+        private void HandleAttackSuccess()
+        {
+            OnAttackSuccess?.Invoke();
         }
 
         public void Attack(AttackData attackData)

@@ -26,13 +26,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
         
         
         private int _currentDir = 1;
-        // private IVelocityAddable _velocityAddable;
-
-        public override void SetOwner(ModuleOwner moduleOwner)
-        {
-            base.SetOwner(moduleOwner);
-            // _velocityAddable = moduleOwner.GetModule<IVelocityAddable>();
-        }
 
         public override void Attack(AttackData data)
         {
@@ -41,31 +34,17 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
             CanChange = false;
             
             AttackTween();
-            // AttackDashTween(data.WorldMousePos);
             attackOverlap.Detect();
             for (int i = 0; i < attackOverlap.Count; i++)
             {
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
-                    damageable.ApplyDamage(new DamageData(2f,data.WorldMousePos));
+                {
+                    AttackSuccess();
+                    damageable.ApplyDamage(new DamageData(2f, data.WorldMousePos));
+                }
             }
         }
-
-        // private void AttackDashTween(Vector3 dataWorldMousePos)
-        // {
-        //     _dashTween?.Kill();
-        //     
-        //     Vector2 applyVector = (dataWorldMousePos - daggerPivot.position).normalized;
-        //     Vector2 beforeVelocity = _velocityAddable.AddVelocity;
-        //     Vector2 applyVelocity = applyVector * dashForce;
-        //     _velocityAddable.SetAddVelocity(applyVelocity);
-        //
-        //     _dashTween = DOTween.To(() => applyVelocity,
-        //         x =>
-        //         {
-        //             applyVelocity = x;
-        //             _velocityAddable.SetAddVelocity(applyVelocity);
-        //         }, Vector2.zero, dashDur).SetEase(dashEase);
-        // }
+        
 
         private void AttackTween()
         {

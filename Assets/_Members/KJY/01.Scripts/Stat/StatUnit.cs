@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using NaughtyAttributes;
 using UnityEditor.Rendering;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace _Members.KJY._01.Scripts.Stat
     public class StatUnit
     {
         public float BaseValue;
+        [SerializeField] protected float _value;
 
         public virtual float Value
         {
@@ -25,8 +27,6 @@ namespace _Members.KJY._01.Scripts.Stat
             }
         }
         
-        // ReSharper disable once InconsistentNaming
-        protected float _value;
         protected bool IsDirty = true;
         protected float LastBaseValue = float.MinValue;
 
@@ -86,6 +86,7 @@ namespace _Members.KJY._01.Scripts.Stat
 
         protected virtual float CalculateFinalValue()
         {
+            Debug.Log("calc");
             float finalValue = BaseValue;
             float sumPercentAdd = 0;
 
