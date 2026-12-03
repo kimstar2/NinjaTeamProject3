@@ -227,7 +227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
   firstWeapon: 3
   defaultWeapons:
-  - {fileID: 11400000, guid: 2af1c673dda257741b460a56f936567c, type: 2}
+  - {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
 --- !u!1001 &631240401
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -292,6 +292,11 @@ PrefabInstance:
 --- !u!1 &631240402 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4093295685369390116, guid: 639f6a2d5d01d5f44b8b4949f5f2bd04, type: 3}
+  m_PrefabInstance: {fileID: 631240401}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &631240406 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8314728403864839152, guid: 639f6a2d5d01d5f44b8b4949f5f2bd04, type: 3}
   m_PrefabInstance: {fileID: 631240401}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1021783773
@@ -403,6 +408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c23b0e4ccc41e8a9c9adf57336f999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.TestEnemy
+  _target: {fileID: 631240406}
 --- !u!114 &1021783778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,8 +501,54 @@ Transform:
   - {fileID: 1190694619}
   - {fileID: 2080472652}
   - {fileID: 78316959}
+  - {fileID: 1189584736}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1189584735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1189584736}
+  - component: {fileID: 1189584737}
+  m_Layer: 8
+  m_Name: SkillModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1189584736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189584735}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1021783780}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1189584737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189584735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
+  skillData: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
 --- !u!1001 &1190694618
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -559,37 +611,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5621014140263874346, guid: 5d9638175b286aa409db4d1157d7fa81, type: 3}
   m_PrefabInstance: {fileID: 1190694618}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1289364282
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1289364283}
-  m_Layer: 0
-  m_Name: Rush
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1289364283
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289364282}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.8524, y: -3.93895, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1367989856
 GameObject:
   m_ObjectHideFlags: 0
@@ -939,4 +960,3 @@ SceneRoots:
   - {fileID: 631240401}
   - {fileID: 1021783780}
   - {fileID: 1987367259}
-  - {fileID: 1289364283}
