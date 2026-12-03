@@ -390,7 +390,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -421,21 +421,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -906825846886214130, guid: 1f8acc903d52b96469564db563bec00c, type: 2}
+  m_Graph: {fileID: 6265597980475363334, guid: 1f8acc903d52b96469564db563bec00c, type: 2}
   m_BlackboardVariableOverridesList:
-  - rid: 6139613053044916307
-  - rid: 6139613053044916308
-  - rid: 6139613053044916309
-  - rid: 6139613053044916310
-  - rid: 6139613053044916311
-  - rid: 6139613053044916450
-  m_OriginalGraph: {fileID: -906825846886214130, guid: 1f8acc903d52b96469564db563bec00c, type: 2}
+  - rid: 2278676351983551047
+  - rid: 2278676351983551048
+  - rid: 2278676351983551049
+  - rid: 2278676351983551050
+  - rid: 2278676351983551051
+  - rid: 2278676351983551052
+  - rid: 2278676354181890998
+  m_OriginalGraph: {fileID: 6265597980475363334, guid: 1f8acc903d52b96469564db563bec00c, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 6139613053044916307
+    - rid: 2278676351983551047
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -443,46 +444,54 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 1021783773}
-    - rid: 6139613053044916308
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 16481492552103913791
-          m_Value1: 9287808889494438007
-        Name: TargetGo
-        m_Value: {fileID: 631240402}
-    - rid: 6139613053044916309
+    - rid: 2278676351983551048
       type: {class: 'BlackboardVariable`1[[ChangeState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 14677874811932583135
-          m_Value1: 7018822413459839737
-        Name: StateChangeEvent
+          m_Value0: 12130054993519327466
+          m_Value1: 6266272408068874032
+        Name: StateEvent
         m_Value: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
-    - rid: 6139613053044916310
+    - rid: 2278676351983551049
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17147036390600267239
+          m_Value1: 5362676930994536774
+        Name: TargetGo
+        m_Value: {fileID: 631240402}
+    - rid: 2278676351983551050
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 17466282871606050088
-          m_Value1: 17460326777226363256
+          m_Value0: 17109660499207227393
+          m_Value1: 5890157196147506452
         Name: DetectRange
-        m_Value: 6
-    - rid: 6139613053044916311
+        m_Value: 5
+    - rid: 2278676351983551051
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 11419017353063820309
-          m_Value1: 464854396189835246
-        Name: AttackRange
-        m_Value: 1.4
-    - rid: 6139613053044916450
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 2742575320998609771
-          m_Value1: 11803908247848980153
+          m_Value0: 14526491955516691850
+          m_Value1: 1342072323586802014
         Name: OutDetectRange
-        m_Value: 10
+        m_Value: 7
+    - rid: 2278676351983551052
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 13777056706665174170
+          m_Value1: 6690388267683718261
+        Name: AttackRange
+        m_Value: 3
+    - rid: 2278676354181890998
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14163352907613072708
+          m_Value1: 4808377438791906075
+        Name: Cooldown
+        m_Value: 0.9
 --- !u!4 &1021783780
 Transform:
   m_ObjectHideFlags: 0

@@ -9,18 +9,29 @@ namespace _Members.NKY.Scripts.Enemy.Attack
     public class WeaponRush : AbstractWeapon
     {
         [SerializeField] private float rushSpeed;
-        [SerializeField] private float rushRange;
+        [SerializeField] private float rushDuration;
         [SerializeField] private float stunRate;
         [SerializeField] private float rushChargeRate;
-        public override void Attack(AttackData data)
+
+        public override void Init()
         {
-            if (WeaponOwner.TryGetComponent(out IMoveable moveable))
-                RushAttack(data, moveable);
+            base.Init();
+            IsAttacking = false;
         }
 
-        private void RushAttack(AttackData data, IMoveable moveable)
+        public override void Attack(AttackData data)
         {
-            Debug.Log("1");
+            if (WeaponOwner.TryGetComponent(out AbstractEnemy agent))
+            {
+                if(agent.MoveCompo != null)
+                    RushAttack(data, agent.MoveCompo);
+            }
+
+        }
+
+        private void RushAttack(AttackData data, IVelocityAddable moveable)
+        {
+            BeginAttack();
             Vector2 dir = data.WorldMousePos - WeaponOwner.transform.position;
             dir.Normalize();
             
@@ -29,15 +40,19 @@ namespace _Members.NKY.Scripts.Enemy.Attack
             seq.AppendInterval(rushChargeRate);
             seq.AppendCallback(() =>
                 {
-                    moveable.SetDirection(dir);
-                    moveable.SetMulti(rushSpeed);
+                    moveable.SetAddVelocity(dir * rushSpeed);
                 });
-            seq.AppendInterval(rushRange / rushSpeed);
+            seq.AppendInterval(rushDuration);
             seq.AppendCallback(() =>
                 {
-                    moveable.SetMulti(0);
+                    moveable.SetAddVelocity(Vector2.zero);
                 });
             seq.AppendInterval(stunRate);
+            seq.AppendCallback(() =>
+            {
+                AttackSuccess();
+                EndAttack();
+            });
         }
     }
 }
