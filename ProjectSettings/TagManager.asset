@@ -44,5 +44,8 @@ TagManager:
   - name: Agent
     uniqueID: 3134962229
     locked: 0
+  - name: UI
+    uniqueID: 518423169
+    locked: 0
   m_RenderingLayers:
   - Default

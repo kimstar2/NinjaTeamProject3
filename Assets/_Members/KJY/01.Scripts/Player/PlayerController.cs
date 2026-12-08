@@ -23,7 +23,7 @@ namespace _Members.KJY._01.Scripts.Player
         public IMoveable Mover { get; private set; }
         public IDash Dasher {get; private set;}
         public Camera Camera { get; private set; }
-        public PlayerStats PlayerStats { get; private set; }
+        public AgentStats AgentStats { get; private set; }
 
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
@@ -39,14 +39,14 @@ namespace _Members.KJY._01.Scripts.Player
             Mover = GetModule<IMoveable>();
             WeaponHandler = GetModule<AgentWeaponHandler>();
             Dasher = GetModule<IDash>();
-            PlayerStats = GetModule<PlayerStats>();
+            AgentStats = GetModule<AgentStats>();
 
             InitStats();
         }
 
         private void InitStats()
         {
-            PlayerStats.TryGetStat(StatType.Speed, out _speedStat);
+            AgentStats.TryGetStat(StatType.Speed, out _speedStat);
         }
 
         private void Update()
