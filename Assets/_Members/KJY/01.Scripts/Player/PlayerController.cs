@@ -6,6 +6,7 @@ using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _Members.KJY._01.Scripts.Stat;
 using _TevLib.ModuleSystem;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Members.KJY._01.Scripts.Player
 {
@@ -51,6 +52,10 @@ namespace _Members.KJY._01.Scripts.Player
 
         private void Update()
         {
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                HealthCompo.TakeDamage(10);
+            }
             if (CanMove)
             {
                 Mover.SetSpeed(_speedStat.Value);

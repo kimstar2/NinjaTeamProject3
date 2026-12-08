@@ -190,8 +190,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1617.7318, y: -141.212}
-  m_SizeDelta: {x: 300, y: 149}
+  m_AnchoredPosition: {x: -1450.7, y: -177.21199}
+  m_SizeDelta: {x: 431.03, y: 265.27}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &163956224
 MonoBehaviour:
@@ -205,14 +205,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9591d023939e47338626c8ca6bbf1423, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.UI.PlayerHealthGraph
-  getType: 0
   agentStats: {fileID: 1347934307}
   onStartCheck: 1
   maxColumn: 12
   graphLine: {fileID: 667830893}
   checkingInterval: 1
   graphInterval: 5
-  yMulti: 5
+  yMulti: 1
 --- !u!1 &202375516
 GameObject:
   m_ObjectHideFlags: 0
@@ -789,7 +788,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0}
 --- !u!120 &667830893
 LineRenderer:
   serializedVersion: 3
@@ -1903,7 +1902,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc71fc712d042d096e4f1cddbe24cd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.HealthTaker
-  takeHealthPerSecond: 1
+  takeDamage: 1
+  takeInterval: 1
   startTaking: 1
 --- !u!1 &1590486674
 GameObject:
@@ -7177,7 +7177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8914689002392973049, guid: 639f6a2d5d01d5f44b8b4949f5f2bd04, type: 3}
       propertyPath: <BaseStats>k__BackingField.Array.data[1].stat.baseValue
-      value: 0
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8914689002392973049, guid: 639f6a2d5d01d5f44b8b4949f5f2bd04, type: 3}
       propertyPath: <BaseStats>k__BackingField.Array.data[2].stat.baseValue
