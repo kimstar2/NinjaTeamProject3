@@ -30,6 +30,11 @@ namespace _Members.PJH._01.Script
 
             }
 
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                HandleDamageApplied(_damageData);
+            }
+
             if (Keyboard.current.zKey.wasPressedThisFrame)
             {
                 WeaponCompo.Attack(new AttackData(_target.position, true));
