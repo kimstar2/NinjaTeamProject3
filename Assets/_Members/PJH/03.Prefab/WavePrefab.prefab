@@ -1,5 +1,68 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7035396609173692031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4581497213244892075}
+  - component: {fileID: 3015931960241867249}
+  m_Layer: 0
+  m_Name: HitOverlap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4581497213244892075
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7035396609173692031}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8158740900598157081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3015931960241867249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7035396609173692031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9f9745309a14c43bc7ee8f1ef993c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Object.Detector.CircleOverlap
+  <TargetTransform>k__BackingField: {fileID: 8158740900598157081}
+  <ContactFilter>k__BackingField:
+    useTriggers: 1
+    useLayerMask: 1
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 64
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  <MaxCount>k__BackingField: 1
+  useDebug: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  radius: 0.76
 --- !u!1 &8955012734128814149
 GameObject:
   m_ObjectHideFlags: 0
@@ -9,10 +72,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8158740900598157081}
-  - component: {fileID: 7577688416782003993}
   - component: {fileID: 7588829045190563893}
   - component: {fileID: -439393124880274235}
   - component: {fileID: -1745577185824607051}
+  - component: {fileID: -387616669762636807}
   m_Layer: 0
   m_Name: WavePrefab
   m_TagString: Untagged
@@ -32,24 +95,10 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 4581497213244892075}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7577688416782003993
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8955012734128814149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b2de0ef6d134536bc1b340365e89ad2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.WaveSkill
-  <SkillData>k__BackingField: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
-  <Item>k__BackingField: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
-  impactShake: {fileID: -1745577185824607051}
 --- !u!212 &7588829045190563893
 SpriteRenderer:
   serializedVersion: 2
@@ -473,3 +522,19 @@ MonoBehaviour:
           AmplitudeX: 0
           AmplitudeY: 0
           AmplitudeZ: 0
+--- !u!114 &-387616669762636807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955012734128814149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae9272878f7c984bbb865b78591abde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.AreaSkill
+  <SkillData>k__BackingField: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
+  <Item>k__BackingField: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
+  hitArea: {fileID: 3015931960241867249}
+  impactFeedback: {fileID: -1745577185824607051}

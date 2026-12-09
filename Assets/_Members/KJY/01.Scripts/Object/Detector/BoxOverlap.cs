@@ -11,6 +11,11 @@ namespace _Members.KJY._01.Scripts.Object.Detector
             Count = Physics2D.OverlapBox(TargetTransform.position,boxSize,0f, ContactFilter, Result);
         }
 
+        public void SetSize(Vector2 size)
+        {
+            boxSize = size;
+        }
+
 #if UNITY_EDITOR
 
         private void OnDrawGizmosSelected()
