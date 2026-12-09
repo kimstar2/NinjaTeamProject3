@@ -9,10 +9,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae41e4c70dc0b3941af76e7642fbfdb5, type: 3}
+  m_Script: {fileID: 11500000, guid: 3cdafb6681dacaa45a641933dbf571ff, type: 3}
   m_Name: TestMapSetting1
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapEnemySettingSO
-  enemies:
-  - {fileID: 5197469665318707772, guid: 8cac95d856324c243bf0fba8e15a52d7, type: 3}
-  - {fileID: 5197469665318707772, guid: 98b84c83a086ef54eb38f0c6c519e6f3, type: 3}
-  - {fileID: 5197469665318707772, guid: 3d5830bcdad78ae469cd674a49b7f530, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapSettingSO
+  mapType: 0
+  minNodeSize: 15
+  mapWidth: 90
+  mapHeight: 90
+  mapDepth: 3
+  roadDepth: 4
+  splitMinRatio: 0.3
+  minRandomSize: 0.5
+  maxRandomSize: 0.8
+  bossMap: {fileID: 0}
+  boss: {fileID: 0}
+  seed: 0
+  useRandomSeed: 1
+  mapTileData: {fileID: 11400000, guid: 3984e2b43abb4fd4499136c2db0a6b80, type: 2}
+  mapEnemyData: {fileID: 11400000, guid: 62c67cf2125d471419227c3fdd0c6703, type: 2}

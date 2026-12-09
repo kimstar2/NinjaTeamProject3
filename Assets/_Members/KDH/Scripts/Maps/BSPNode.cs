@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace _Members.KDH.Scripts
+namespace _Members.KDH.Scripts.Map
 {
     public class BSPNode
     {

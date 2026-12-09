@@ -1,27 +1,25 @@
+using _Members.KJY._01.Scripts.Player;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Members.KDH.Scripts
+namespace _Members.KDH.Scripts.Map
 {
     public class BSPMapGenerator : MonoBehaviour // BSP로 어떻게 유니티에 적용하는 지에 대해 물어봄
     {
-        [Header("Components")]
-        [SerializeField] private MapColliderGenerator _mapCollGeneratorCompo;
-
         [Header("Generate Settings")]
-        public int minNodeSize;
-        public int mapWidth;
-        public int mapHeight;
-        public int mapDepth;
-        public int roadDepth;
-        [Min(0.3f)] public float splitMinRatio; // 이진 분열할 때 비율 (최소한 0.3로 잡는 게 좋음)
+        private int _minNodeSize;
+        private int _mapWidth;
+        private int _mapHeight;
+        private int _mapDepth;
+        private int _roadDepth;
+        [Min(0.3f)] private float _splitMinRatio; // 이진 분열할 때 비율 (최소한 0.3로 잡는 게 좋음)
 
-        [field: SerializeField, Range(0, 0.5f)] public float MinRandomSize { get; private set; } = default;
-        [field: SerializeField, Range(0.5f, 1)] public float MaxRandomSize { get; private set; } = 0.5f;
+        [Range(0, 0.5f)] private float _minRandomSize = default;
+        [Range(0.5f, 1)] private float _maxRandomSize = 0.5f;
 
         [Header("Seed Settings")]
-        public int seed; // 시드 값
-        public bool useRandomSeed; // 랜덤 시드을 물어보는 BOOL
+        private int _seed; // 시드 값
+        private bool _useRandomSeed; // 랜덤 시드을 물어보는 BOOL
 
         private readonly List<BSPNode> _rooms = new(); // 노드
         private readonly HashSet<Vector2Int> _roads = new(); // 노드
@@ -31,19 +29,36 @@ namespace _Members.KDH.Scripts
         public IReadOnlyCollection<Vector2Int> Walls => _walls;
 
         public BSPNode RootNode { get; private set; }
-        [SerializeField] private GameObject roomCenterPrefab;
+
+        public void Init(MapSettingSO data)
+        {
+            _minNodeSize = data.minNodeSize;
+            _mapWidth = data.mapWidth;
+            _mapHeight = data.mapHeight;
+            _mapDepth = data.mapDepth;
+            _roadDepth = data.roadDepth;
+            _splitMinRatio = data.splitMinRatio;
+            _minRandomSize = data.minRandomSize;
+            _maxRandomSize = data.maxRandomSize;
+            _useRandomSeed = data.useRandomSeed;
+
+            if (!_useRandomSeed)
+            {
+                _seed = data.seed;
+            }
+
+            RandomSeed(); // 랜덤으로 굴림
+        }
 
         public void GenerateMap()
         {
-            RandomSeed(); // 랜덤으로 굴림
-
             _rooms.Clear(); // 혹시 남아있던 거 있을 수도 있으니 초기화
             _roads.Clear();
             _walls.Clear();
 
-            RootNode = new(new RectInt(0, 0, mapWidth, mapHeight)); // 시작 점 찍기
+            RootNode = new(new RectInt(0, 0, _mapWidth, _mapHeight)); // 시작 점 찍기
 
-            Split(RootNode, mapDepth); // 분열 시작
+            Split(RootNode, _mapDepth); // 분열 시작
             CreateRooms(RootNode); // 만들고
             ConnectRoom(RootNode); // 연결
             CreateWalls();
@@ -51,31 +66,31 @@ namespace _Members.KDH.Scripts
 
         private void RandomSeed()
         {
-            if (useRandomSeed)
+            if (_useRandomSeed)
             {
-                seed = Random.Range(0, int.MaxValue); // 그보단 적은 범위
+                _seed = Random.Range(0, int.MaxValue); // 그보단 적은 범위
                 //seed = Random.Range(int.MinValue, int.MaxValue); // 좀 더 넓은 범위에서
             }
 
-            Random.InitState(seed);
+            Random.InitState(_seed);
         }
 
         private void Split(BSPNode node, int mapDepth) // 공간 분할
         {
-            if (mapDepth <= 0 || node == null || node.Room.width < minNodeSize * 2 || node.Room.height < minNodeSize * 2)
+            if (mapDepth <= 0 || node == null || node.Room.width < _minNodeSize * 2 || node.Room.height < _minNodeSize * 2)
             {
                 return;
             }
 
             if (node.Room.width < node.Room.height) // 이 때는 세로로 긴 공간
             {
-                int applyLength = Mathf.RoundToInt(Random.Range(splitMinRatio * node.Room.height, (1 - splitMinRatio) * node.Room.height));
+                int applyLength = Mathf.RoundToInt(Random.Range(_splitMinRatio * node.Room.height, (1 - _splitMinRatio) * node.Room.height));
                 node.LeftNode = new BSPNode(new RectInt(node.Room.x, node.Room.y, node.Room.width, applyLength));
                 node.RightNode = new BSPNode(new RectInt(node.Room.x, node.Room.y + applyLength, node.Room.width, node.Room.height - applyLength));
             }
             else // 이 때는 가로로 긴 공간
             {
-                int applyLength = Mathf.RoundToInt(Random.Range(splitMinRatio * node.Room.width, (1 - splitMinRatio) * node.Room.width));
+                int applyLength = Mathf.RoundToInt(Random.Range(_splitMinRatio * node.Room.width, (1 - _splitMinRatio) * node.Room.width));
                 node.LeftNode = new BSPNode(new RectInt(node.Room.x, node.Room.y, applyLength, node.Room.height));
                 node.RightNode = new BSPNode(new RectInt(node.Room.x + applyLength, node.Room.y, node.Room.width - applyLength, node.Room.height));
             }
@@ -99,14 +114,13 @@ namespace _Members.KDH.Scripts
 
             if (node.LeftNode == null && node.RightNode == null)
             {
-                int roomWidth = Mathf.RoundToInt(Random.Range(MinRandomSize, MaxRandomSize) * node.Room.width); // 사각형의 폭을 뽑기
-                int roomHeight = Mathf.RoundToInt(Random.Range(MinRandomSize, MaxRandomSize) * node.Room.height); // 사각형의 높이 뽑기
+                int roomWidth = Mathf.RoundToInt(Random.Range(_minRandomSize, _maxRandomSize) * node.Room.width); // 사각형의 폭을 뽑기
+                int roomHeight = Mathf.RoundToInt(Random.Range(_minRandomSize, _maxRandomSize) * node.Room.height); // 사각형의 높이 뽑기
 
                 int roomX = node.Room.x + (node.Room.width - roomWidth) / 2; // 최소X
                 int roomY = node.Room.y + (node.Room.height - roomHeight) / 2; // 최소Y
 
                 node.Room = new RectInt(roomX, roomY, roomWidth, roomHeight);
-                Instantiate(roomCenterPrefab, node.Room.center, Quaternion.identity);
             }
             else
             {
@@ -155,7 +169,7 @@ namespace _Members.KDH.Scripts
 
         private void AddRoad(Vector2Int position)
         {
-            if (position.x < 0 || position.y < 0 || position.x >= mapWidth || position.y >= mapHeight) return;
+            if (position.x < 0 || position.y < 0 || position.x >= _mapWidth || position.y >= _mapHeight) return;
             {
                 _roads.Add(position);
             }
@@ -208,9 +222,9 @@ namespace _Members.KDH.Scripts
 
         private void CreateHallwayDepth(Vector2Int position)
         {
-            for (int x = -roadDepth; x <= roadDepth; x++)
+            for (int x = -_roadDepth; x <= _roadDepth; x++)
             {
-                for (int y = -roadDepth; y <= roadDepth; y++)
+                for (int y = -_roadDepth; y <= _roadDepth; y++)
                 {
                     Vector2Int nextPos = position + new Vector2Int(x, y);
 
@@ -224,18 +238,42 @@ namespace _Members.KDH.Scripts
 
         private void CreateWalls()
         {
-            for (int x = 0; x < mapWidth; x++)
+            for (int x = 0; x < _mapWidth; x++)
             {
-                for (int y = 0; y < mapHeight; y++)
+                for (int y = 0; y < _mapHeight; y++)
                 {
                     AddWall(new Vector2Int(x, y));
                 }
             }
         }
 
+        public BSPNode GetNearestNode()
+        {
+            Vector2 playerPos = FindAnyObjectByType<PlayerController>().transform.position;
+
+            float nearestDistance = float.MaxValue;
+            BSPNode nearestNode = null;
+
+            foreach (var node in Rooms)
+            {
+                if (node.LeftNode != null || node.RightNode != null) continue;
+
+                if (node.Room.Contains(Vector2Int.FloorToInt(playerPos))) return node;
+
+                float distance = (node.Room.center - playerPos).sqrMagnitude;
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearestNode = node;
+                }
+            }
+
+            return nearestNode;
+        }
+
         //private void OnDrawGizmos()
         //{
-        //    foreach (var room in rooms)
+        //    foreach (var room in _rooms)
         //    {
         //        if (room.LeftNode == null && room.RightNode == null)
         //        {
@@ -249,19 +287,19 @@ namespace _Members.KDH.Scripts
         //        Gizmos.DrawCube(room.Room.center, new Vector3(room.Room.width, room.Room.height, 1));
         //    }
 
-            //foreach (var road in roads)
-            //{
-            //    Gizmos.color = Color.cyan;
+        //    foreach (var road in _roads)
+        //    {
+        //        Gizmos.color = Color.cyan;
 
-            //    Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
-            //}
+        //        Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
+        //    }
 
-            //foreach (var wall in walls)
-            //{
-            //    Gizmos.color = Color.yellow;
+        //    foreach (var wall in _walls)
+        //    {
+        //        Gizmos.color = Color.yellow;
 
-            //    Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
-            //}
+        //        Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
+        //    }
         //}
     }
 }

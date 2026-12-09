@@ -14,7 +14,7 @@ namespace _Members.KDH.Scripts
 
         public event Action<DamageData> OnDamage;
         public event Action<DamageData> OnDead;
-        public bool IsDead { get; private set; }
+        public bool IsDead => health <= 0;
 
         private Rigidbody2D _rbCompo;
 
@@ -25,7 +25,7 @@ namespace _Members.KDH.Scripts
 
         private void FixedUpdate()
         {
-            if (FindTarget() != null)
+            if (FindTarget() != null && !IsDead)
             {
                 Vector2 direction = FindTarget().transform.position - transform.position;
 
@@ -54,8 +54,8 @@ namespace _Members.KDH.Scripts
    
             if (health <= 0)
             {
-                IsDead = true;
                 OnDead?.Invoke(damageData);
+                Destroy(gameObject);
             }
         }
     }

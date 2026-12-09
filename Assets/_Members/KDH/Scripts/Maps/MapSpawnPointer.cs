@@ -1,7 +1,7 @@
 using _Members.KJY._01.Scripts.Player;
 using UnityEngine;
 
-namespace _Members.KDH.Scripts
+namespace _Members.KDH.Scripts.Map
 {
     public class MapSpawnPointer : MonoBehaviour
     {

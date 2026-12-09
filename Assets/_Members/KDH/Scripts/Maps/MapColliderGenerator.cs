@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-namespace _Members.KDH.Scripts
+namespace _Members.KDH.Scripts.Map
 {
     public class MapColliderGenerator : MonoBehaviour
     {
