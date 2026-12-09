@@ -30,9 +30,15 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         public override void Attack(AttackData data)
         {
             if (data.IsAttacking)
+            {
+                BeginAttack();
                 OnCharging();
+            }
             else
+            {
+                EndAttack();
                 StopCharging();
+            }
         }
 
         private void OnCharging()

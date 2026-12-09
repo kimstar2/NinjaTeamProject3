@@ -8,6 +8,7 @@ namespace _Members.NKY.Scripts.Enemy
 		IDLE,
 		CHASE,
 		ATTACK,
+		SKILL,
 		HIT,
 		DEAD
 	}

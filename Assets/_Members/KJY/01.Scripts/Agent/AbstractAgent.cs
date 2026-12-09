@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Agent
 {
-    public abstract class AbstractAgent : ModuleOwner
+    public abstract class AbstractAgent : ModuleOwner , IAfterInitModule
     {
         public HealthCompo HealthCompo { get; private set; }
         public Hitbox HitBox { get; private set; }
@@ -16,7 +16,12 @@ namespace _Members.KJY._01.Scripts.Agent
             HealthCompo = GetModule<HealthCompo>();
             HitBox = GetModule<Hitbox>();
         }
-
+        
+        public void AfterInit()
+        {
+            HealthCompo.Init();
+        }
+        
         protected override void AfterInitializeModules()
         {
             base.AfterInitializeModules();

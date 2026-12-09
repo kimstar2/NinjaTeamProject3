@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e43da666e0b4f7a840537d9a582bc66, type: 3}
-  m_Name: RushAttackData
+  m_Name: RushWeaponData
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.Weapon.WeaponDataSO
   <WeaponName>k__BackingField: Rush
-  <Weapon>k__BackingField: {fileID: 0}
+  <Weapon>k__BackingField: {fileID: 6254904633575735577, guid: 5ab239f56039a4b479c397959a100fa7, type: 3}
   <WeaponType>k__BackingField: 3

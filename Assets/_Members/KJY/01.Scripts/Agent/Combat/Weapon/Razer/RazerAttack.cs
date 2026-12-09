@@ -8,7 +8,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
     public class RazerAttack : MonoBehaviour
     {
         [SerializeField] private Transform startAttackPosition;
-        [SerializeField] private LineRenderer razer;
+        [SerializeField] private LineRenderer razerPrefab;
         [SerializeField] private float scale;
         
         [Header("Feedback Setting")]
@@ -19,13 +19,15 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
 
         public void Attack(Vector2 dir,float cumulativeTime)
         {
+            var razer = Instantiate(razerPrefab,transform);
             razer.SetPosition(0, startAttackPosition.position);
             razer.SetPosition(1, (Vector2)startAttackPosition.position + dir * scale);
             razer.widthMultiplier = cumulativeTime;
             impulseSource.GenerateImpulseWithVelocity(-dir * impulseForce);
             
-            _razerTween?.Kill();
-            _razerTween = DOTween.To(() => razer.widthMultiplier, x => razer.widthMultiplier = x, 0, cumulativeTime);
+            _razerTween?.Kill(true);
+            _razerTween = DOTween.To(() => razer.widthMultiplier, x => razer.widthMultiplier = x, 0, cumulativeTime)
+                .OnComplete(() => Destroy(razer.gameObject));
         }
     }
 }
