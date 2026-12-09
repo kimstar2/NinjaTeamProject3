@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using _Members.KJY._01.Scripts.Agent;
 using _TevLib.TileAstar;
@@ -11,7 +12,7 @@ namespace _Members.NKY.Scripts.Interface
     {
         float MoveSpeed { get; }
         PathAgent PathCompo { get; }
-        UniTask<bool> StartAstarMove(Vector2 destination);
+        UniTask<bool> StartAstarMove(Vector2 destination, CancellationToken token);
         
         void StopAstarMove();
     }
