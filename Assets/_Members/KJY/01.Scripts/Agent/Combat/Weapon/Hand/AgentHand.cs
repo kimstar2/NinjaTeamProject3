@@ -21,8 +21,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         [Header("Event Setting")]
         [SerializeField] private UnityEvent onHit;
         
+        
         private Vector2 _originPos;
         private Sequence _attackSequence;
+        public event Action OnAttackSuccess;
         
         public event Action OnAttackMotionEnd;
         public event Action OnAttackEnd;
@@ -69,6 +71,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
                 {
                     damageable.ApplyDamage(new DamageData(2f,direction));
                     onHit?.Invoke();
+                    OnAttackSuccess?.Invoke();
                 }
             }
         }

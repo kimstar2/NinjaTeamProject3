@@ -8,5 +8,6 @@
         AttackSpeed,
         AttackPower,
         LifeSteal,
+        Combo
     }
 }

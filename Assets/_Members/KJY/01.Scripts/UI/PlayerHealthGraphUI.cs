@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using _Members.KJY._01.Scripts.Mono;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
+using TMPro;
 using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.UI
@@ -18,8 +20,11 @@ namespace _Members.KJY._01.Scripts.UI
         [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private LineRenderer graphLine;
         [SerializeField] private float checkingInterval;
-        [SerializeField] private float graphInterval;
-        [SerializeField] private float yMulti;
+        
+        [Header("Text Setting")]
+        [HorizontalLine(color:EColor.Gray)]
+        [SerializeField] private MonoTMP valueTMP;
+        
         private RectTransform _vitalRect;
         private bool _isChecking;
         
@@ -27,6 +32,7 @@ namespace _Members.KJY._01.Scripts.UI
         public StatUnit HealthStat {get; private set;}
         public StatUnit MaxHealthStat {get; private set;}
         public float BeforeStatValue {get; private set;}
+        public float HalfHeight => _vitalRect.sizeDelta.y / 2f;
 
         private void Awake()
         {
@@ -59,10 +65,12 @@ namespace _Members.KJY._01.Scripts.UI
         
         private async UniTask CheckAsync()
         {
+            for (int i = 0 ; i < maxColumn ; i++)
+                GraphValues.Enqueue(HalfHeight);
             while (_isChecking)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(checkingInterval));
                 UpdateGraph();
+                await UniTask.Delay(TimeSpan.FromSeconds(checkingInterval));
             }
         }
 
@@ -71,15 +79,16 @@ namespace _Members.KJY._01.Scripts.UI
             if (GraphValues.Count > maxColumn)
                 GraphValues.Dequeue();
             
-            float diff = Mathf.Abs(BeforeStatValue - HealthStat.Value);
-            float halfHeight = _vitalRect.sizeDelta.y / 2f;
-            GraphValues.Enqueue(diff / MaxHealthStat.Value * halfHeight + halfHeight);
+            float diff = BeforeStatValue - HealthStat.Value;
+            GraphValues.Enqueue(diff / MaxHealthStat.Value * HalfHeight + HalfHeight);
             
             graphLine.positionCount = GraphValues.Count;
             
             float[] graphArr = GraphValues.ToArray();
             for (int i = 0; i < GraphValues.Count; i++)
                 graphLine.SetPosition(i,new Vector3(_vitalRect.sizeDelta.x/maxColumn * i, graphArr[i]));
+            
+            valueTMP.SetText($"{diff}");
             
             BeforeStatValue = HealthStat.Value;
         }
