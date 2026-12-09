@@ -1,30 +1,27 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Members.KDH.Scripts
+namespace _Members.KDH.Scripts.Map
 {
     public class EnemyList : MonoBehaviour
     {
         public List<TestEnemy> Enemies { get; private set; } = new List<TestEnemy>();
 
-        public void RemoveAllEnemy() // 이건 맵 이동되고 적들 생성 직전에 하기
-        {
-            Enemies.Clear();
-        }
-
         public void AddEnemis(List<TestEnemy> enemis)
         {
+            Enemies.Clear();
+
             foreach (var enemy in enemis)
             {
                 Enemies.Add(enemy);
             }
         }
 
-        public void EnemyAllSubscribe(List<TestEnemy> enemis, ElevatorGenerator elevatorGenerator)
+        public void EnemyAllSubscribe(ElevatorGenerator elevatorGenerator, BSPMapGenerator mapGenerators)
         {
-            foreach (var enemy in enemis)
+            foreach (var enemy in Enemies)
             {
+                enemy.OnDead += (_) => elevatorGenerator.GetNode(mapGenerators.GetNearestNode());
                 enemy.OnDead += elevatorGenerator.SpawnElevator;
             }
         }
