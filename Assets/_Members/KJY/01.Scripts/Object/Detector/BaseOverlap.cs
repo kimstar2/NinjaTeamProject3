@@ -12,7 +12,7 @@ namespace _Members.KJY._01.Scripts.Object.Detector
         [Header("Debug Setting")]
         [SerializeField] protected bool useDebug = true; 
         [SerializeField] protected Color gizmoColor = Color.red; 
-        public Collider2D[] Result { get; private set; }
+        public Collider2D[] Result { get; protected set; }
         public int Count { get; protected set; }
 
         private void Awake()

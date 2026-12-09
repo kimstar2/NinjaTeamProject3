@@ -279,7 +279,7 @@ namespace MoreMountains.Feedbacks
 
 		private void OnEditorUpdate()
 		{
-			if (!_initialized)
+			if (!_initialized || TargetMmfPlayer == null)
 			{
 				return;
 			}
@@ -398,6 +398,11 @@ namespace MoreMountains.Feedbacks
 
 		public override VisualElement CreateInspectorGUI()
 		{
+			if (target == null)
+			{
+				return new VisualElement();
+			}
+
 			serializedObject.Update();
 			Undo.RecordObject(target, _undoText);
 

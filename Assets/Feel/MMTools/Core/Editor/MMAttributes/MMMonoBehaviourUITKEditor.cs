@@ -39,7 +39,6 @@ namespace MoreMountains.Tools
 		private bool _requiresConstantRepaint;
 		private bool _requiresConstantRepaintOnlyWhenPlaying;
 		private MMMonoBehaviour _targetMonoBehaviourGameObject;
-		private bool _targetMonoBehaviourIsNotNull;
 		protected bool _shouldDrawBase = true;
 		protected string _targetTypeName;
 		private string[] _mmHiddenPropertiesToHide;
@@ -49,7 +48,7 @@ namespace MoreMountains.Tools
 		{
 			if (_requiresConstantRepaintOnlyWhenPlaying)
 			{
-				return Application.isPlaying && _targetMonoBehaviourIsNotNull && _targetMonoBehaviourGameObject.enabled;
+				return Application.isPlaying && _targetMonoBehaviourGameObject != null && _targetMonoBehaviourGameObject.enabled;
 			}
 			else
 			{
@@ -70,10 +69,6 @@ namespace MoreMountains.Tools
 			_targetTypeName = target.GetType().Name;
 			
 			_targetMonoBehaviourGameObject = (MMMonoBehaviour)target;
-			if (_targetMonoBehaviourGameObject != null)
-			{
-				_targetMonoBehaviourIsNotNull = true;
-			}
 			
 			_requiresConstantRepaint = serializedObject.targetObject.GetType().GetCustomAttribute<MMRequiresConstantRepaintAttribute>() != null;
 			_requiresConstantRepaintOnlyWhenPlaying = serializedObject.targetObject.GetType().GetCustomAttribute<MMRequiresConstantRepaintOnlyWhenPlayingAttribute>() != null; 
@@ -166,6 +161,11 @@ namespace MoreMountains.Tools
 		
 		public override VisualElement CreateInspectorGUI()
 		{
+			if (target == null)
+			{
+				return new VisualElement();
+			}
+
 			Initialization();
 			
 			VisualElement root = new VisualElement();
