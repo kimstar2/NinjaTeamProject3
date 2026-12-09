@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.NKY.Scripts.Interface;
@@ -12,9 +13,8 @@ using UnityEngine;
 namespace _Members.NKY.Scripts
 {
     public class AstarMovementModule : MonoModule, IAstarMoveable, IVelocityAddable
-    {
-        [ShowIf("useAcceleration")] [SerializeField]
-        private float acceleration = 40f;
+    { 
+        [SerializeField] private float acceleration = 40f;
         [field:SerializeField] public float MoveSpeed { get; private set; }
         [SerializeField] private LayerMask obstacleMask;
         public Rigidbody2D RbCompo { get; private set; }
@@ -24,9 +24,7 @@ namespace _Members.NKY.Scripts
         private Vector2 currentPoint;
         private bool followToDest;
         private Vector3 nextDir;
-        private float _multi;
-
-        private bool _isDashed;
+        private float _multi = 1f;
         
 
         public override void Init(ModuleOwner owner)
@@ -48,13 +46,7 @@ namespace _Members.NKY.Scripts
 
         private void FixedUpdate()
         {
-            if (followToDest && !_isDashed)
-            {
-                Vector2 dir = currentPoint - RbCompo.position;
-                Vector2 newDir = dir.normalized;
-                SetDirection(newDir);
-            }
-            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir * (MoveSpeed * _multi) + AddVelocity,
+            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir.normalized * (MoveSpeed * _multi) + AddVelocity,
                 acceleration * Time.fixedDeltaTime);
         }
         
@@ -69,7 +61,18 @@ namespace _Members.NKY.Scripts
             return hit.collider == null;
         }
 
-        public async UniTask<bool> StartAstarMove(Vector2 destination)
+        public async UniTask StartTargetMove(GameObject target, CancellationToken token)
+        {
+            while (token.IsCancellationRequested == false && target != null)
+            {
+                token.ThrowIfCancellationRequested();
+                StartAstarMove(target.transform.position, token).Forget();
+                await UniTask.Delay(100, cancellationToken: token);
+                
+            }
+        }
+
+        public async UniTask<bool> StartAstarMove(Vector2 destination, CancellationToken token)
         {
             List<Vector2> currentPath = new List<Vector2>();
             Vector3 startPos = RbCompo.position;
@@ -78,8 +81,13 @@ namespace _Members.NKY.Scripts
             Vector3Int destinationCellPos = PathAgent.WorldToCell(endPos);
             if (!CanMoveStraightOnMainThread(startPos, endPos))
             {
-                int cornerCount = await PathCompo.GetPath(startCellPos, destinationCellPos, currentPath, obstacleMask);
-            
+                int cornerCount = await PathCompo.GetPath(
+                    startCellPos,
+                    destinationCellPos,
+                    currentPath,
+                    obstacleMask
+                );
+                
                 if(cornerCount <= 0)
                     return false;
             }
@@ -93,9 +101,10 @@ namespace _Members.NKY.Scripts
             {
                 currentPoint = point;
                 Vector2 direction = currentPoint - RbCompo.position;
-                RbCompo.linearVelocity = direction.normalized * MoveSpeed;
-                await UniTask.WaitUntil(() => Vector2.Distance(point, RbCompo.position) <= 0.1f);
-                RbCompo.linearVelocity = Vector2.zero;
+                SetDirection(direction.normalized);
+                await UniTask.WaitUntil(() => Vector2.Distance(currentPoint, RbCompo.position) <= 0.1f,
+                    cancellationToken: token);
+                StopAstarMove();
                 RbCompo.position = point;
             }
             return true;
@@ -104,7 +113,7 @@ namespace _Members.NKY.Scripts
         public void StopAstarMove()
         {
             PathCompo.CancelPath();
-            RbCompo.linearVelocity = Vector2.zero;
+            SetDirection(Vector2.zero);
             followToDest = false;
         }
         
@@ -124,12 +133,6 @@ namespace _Members.NKY.Scripts
         }
         public void SetAddVelocity(Vector2 velocity)
         {
-            if (velocity.magnitude <= 0.001f)
-                _isDashed = false;
-            else
-            {
-                _isDashed = true;
-            }
             AddVelocity = velocity;
         }
     }

@@ -19,10 +19,13 @@ public partial class AttackEnemyAction : Action
     private ModuleOwner _owner;
     private AgentWeaponHandler _weaponHandler;
 
-    private bool _isEnd;
+    private bool _canAttack = true;
 
     protected override Status OnStart()
     {
+        if(!_canAttack)
+            return Status.Failure;
+            
         if(Self.Value == null || !Self.Value.TryGetComponent(out _owner))
             return Status.Failure;
         
@@ -31,33 +34,42 @@ public partial class AttackEnemyAction : Action
 
         _weaponHandler = _owner.GetModule<AgentWeaponHandler>();
         
-        if(_weaponHandler == null)
+        if(_weaponHandler == null || _weaponHandler.CurrentWeapon == null)
             return Status.Failure;
-        
-        _weaponHandler.OnAttackSuccess += EndAttack;
-        
-        _weaponHandler.Attack(new AttackData(Target.Value.transform.position,true));
+
+        Attack();
         
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if(_isEnd)
+        if(_canAttack)
             return Status.Success;
         return Status.Running;
     }
 
     protected override void OnEnd()
     {
-        _isEnd = false;
-        _weaponHandler.OnAttackSuccess -= EndAttack;
+    }
+
+    private void Attack()
+    {
+        if(_weaponHandler == null || _weaponHandler.CurrentWeapon == null)
+            return;
+        
+        _canAttack = false;
+        _weaponHandler.CurrentWeapon.OnEndAttack += EndAttack;
+        _weaponHandler.Attack(new AttackData(Target.Value.transform.position,true));
     }
 
     private void EndAttack()
     {
+        if (_weaponHandler?.CurrentWeapon != null)
+            _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
+
         NextAttackTime.Value = Time.time + Cooldown.Value;
-        _isEnd = true;
+        _canAttack = true;
     }
 }
 

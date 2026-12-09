@@ -23,36 +23,28 @@ namespace _Members.NKY.Scripts.Enemy.Attack
         {
             if (WeaponOwner.TryGetComponent(out AbstractEnemy agent))
             {
-                if(agent.MoveCompo != null)
-                    RushAttack(data, agent.MoveCompo);
+                if (agent.MoveCompo != null)
+                {
+                    RushAttack(data, agent.MoveCompo).Forget();
+                }
             }
 
         }
 
-        private void RushAttack(AttackData data, IVelocityAddable moveable)
+        private async UniTask RushAttack(AttackData data, IVelocityAddable moveable)
         {
             BeginAttack();
             Vector2 dir = data.WorldMousePos - WeaponOwner.transform.position;
             dir.Normalize();
-            
-            Sequence seq = DOTween.Sequence();
 
-            seq.AppendInterval(rushChargeRate);
-            seq.AppendCallback(() =>
-                {
-                    moveable.SetAddVelocity(dir * rushSpeed);
-                });
-            seq.AppendInterval(rushDuration);
-            seq.AppendCallback(() =>
-                {
-                    moveable.SetAddVelocity(Vector2.zero);
-                });
-            seq.AppendInterval(stunRate);
-            seq.AppendCallback(() =>
-            {
-                AttackSuccess();
-                EndAttack();
-            });
+            await UniTask.WaitForSeconds(rushChargeRate);
+            moveable.SetAddVelocity(dir * rushSpeed);
+            await UniTask.WaitForSeconds(rushDuration);
+            moveable.SetAddVelocity(Vector2.zero);
+            await UniTask.WaitForSeconds(stunRate);
+
+            AttackSuccess();
+            EndAttack();
         }
     }
 }
