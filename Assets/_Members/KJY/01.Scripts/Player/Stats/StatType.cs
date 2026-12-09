@@ -2,9 +2,12 @@
 {
     public enum StatType
     {
+        Health,
+        MaxHealth,
         Speed,
         AttackSpeed,
         AttackPower,
-        LifeSteal
+        LifeSteal,
+        Combo
     }
 }

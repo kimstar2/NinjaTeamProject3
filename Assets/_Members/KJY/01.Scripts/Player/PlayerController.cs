@@ -6,6 +6,7 @@ using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _Members.KJY._01.Scripts.Stat;
 using _TevLib.ModuleSystem;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Members.KJY._01.Scripts.Player
 {
@@ -23,7 +24,7 @@ namespace _Members.KJY._01.Scripts.Player
         public IMoveable Mover { get; private set; }
         public IDash Dasher {get; private set;}
         public Camera Camera { get; private set; }
-        public PlayerStats PlayerStats { get; private set; }
+        public AgentStats AgentStats { get; private set; }
 
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
@@ -39,18 +40,22 @@ namespace _Members.KJY._01.Scripts.Player
             Mover = GetModule<IMoveable>();
             WeaponHandler = GetModule<AgentWeaponHandler>();
             Dasher = GetModule<IDash>();
-            PlayerStats = GetModule<PlayerStats>();
+            AgentStats = GetModule<AgentStats>();
 
             InitStats();
         }
 
         private void InitStats()
         {
-            PlayerStats.TryGetStat(StatType.Speed, out _speedStat);
+            AgentStats.TryGetStat(StatType.Speed, out _speedStat);
         }
 
         private void Update()
         {
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                HealthCompo.TakeDamage(10);
+            }
             if (CanMove)
             {
                 Mover.SetSpeed(_speedStat.Value);

@@ -1,81 +1,66 @@
-﻿using System;
-using _Members.KJY._01.Scripts.Player;
-using Cysharp.Threading.Tasks;
-using NaughtyAttributes;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
 {
     public class WeaponRazer : AbstractWeapon
     {
-        [SerializeField] private float maxChargingTime = 3f;
-        [SerializeField] private float minChargingTime = 0.5f;
-        
-        [Header("Event Setting")]
-        [HorizontalLine(color:EColor.Gray)]
+        [SerializeField] private RazerAttack razerAttack;
+        [SerializeField, Min(0f)] private float maxChargingTime = 3f;
+        [SerializeField, Min(0f)] private float minChargingTime = 0.5f;
+        [SerializeField] private SpriteRenderer chargeIndicator;
+        [SerializeField] private Color chargedColor = new Color(0.25f, 0.9f, 1f);
         [SerializeField] private UnityEvent onStartCharging;
-        [SerializeField] private UnityEvent<Vector2,float> onFire;
-        private PlayerController _playerController;
-        private IVelocityAddable _velocityAdder;
-        private bool _onCharging;
 
-        public override void Init()
+        private bool _isCharging;
+        private float _chargeStartTime;
+        private Color _idleColor;
+
+        private float ChargeDuration => Time.time - _chargeStartTime;
+        private float ChargeFraction => ChargeDuration >= maxChargingTime
+            ? 1f
+            : Mathf.InverseLerp(minChargingTime, maxChargingTime, ChargeDuration);
+
+        private void Update()
         {
-            base.Init();
-            _playerController = WeaponOwner.GetComponent<PlayerController>();
-            _velocityAdder = WeaponOwner.GetModule<IVelocityAddable>();
+            if (_isCharging)
+                chargeIndicator.color = Color.Lerp(_idleColor, chargedColor, ChargeFraction);
         }
 
         public override void Attack(AttackData data)
         {
             if (data.IsAttacking)
             {
+                if (_isCharging) return;
+
+                _isCharging = true;
+                _chargeStartTime = Time.time;
+                _idleColor = chargeIndicator.color;
                 BeginAttack();
-                OnCharging();
-            }
-            else
-            {
-                EndAttack();
-                StopCharging();
-            }
-        }
-
-        private void OnCharging()
-        {
-            _onCharging = true;
-            onStartCharging?.Invoke();
-            
-            AsyncCharging().Forget();
-        }
-
-        private async UniTaskVoid AsyncCharging()
-        {
-            float cumulativeTime = 0f;
-            while (_onCharging)
-            {
-                cumulativeTime += Time.deltaTime;
-                Debug.Log(cumulativeTime);
-                if (cumulativeTime > maxChargingTime)
-                    return;
-                await UniTask.Yield();
-            }
-            if (cumulativeTime < minChargingTime)
+                onStartCharging?.Invoke();
                 return;
-            
-            Fire(cumulativeTime);
+            }
+
+            if (!_isCharging) return;
+
+            bool ready = ChargeDuration >= minChargingTime;
+            float charge = ChargeFraction;
+            StopCharging();
+            if (ready && razerAttack.Fire(data.WorldMousePos, charge, WeaponOwner.transform))
+                AttackSuccess();
         }
 
-        private void Fire(float cumulativeTime)
+        private void OnDisable()
         {
-            Vector2 dir = (_playerController.WorldMousePosition() - (Vector2)_playerController.transform.position).normalized;
-            // _velocityAdder.SetAddVelocity();
-            onFire?.Invoke(dir,cumulativeTime);
+            if (_isCharging)
+                StopCharging();
         }
 
         private void StopCharging()
         {
-            _onCharging = false;
+            _isCharging = false;
+            chargeIndicator.color = _idleColor;
+            EndAttack();
         }
     }
 }

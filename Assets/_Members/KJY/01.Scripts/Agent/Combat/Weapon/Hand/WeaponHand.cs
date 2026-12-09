@@ -20,13 +20,18 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
             RightHand.OnAttackMotionEnd += HandleAttackMotionEnd;
             LeftHand.OnAttackEnd +=  HandleAttackEnd;
             RightHand.OnAttackEnd += HandleAttackEnd;
+            LeftHand.OnAttackSuccess += HandleAttackSuccess;
+            RightHand.OnAttackSuccess += HandleAttackSuccess;
         }
+
         private void OnDestroy()
         {
             LeftHand.OnAttackMotionEnd -= HandleAttackMotionEnd;
             RightHand.OnAttackMotionEnd -= HandleAttackMotionEnd;
             LeftHand.OnAttackEnd -=  HandleAttackEnd;
             RightHand.OnAttackEnd -= HandleAttackEnd;
+            LeftHand.OnAttackSuccess -= HandleAttackSuccess;
+            RightHand.OnAttackSuccess -= HandleAttackSuccess;
         }
 
         public override void Attack(AttackData data)
@@ -53,6 +58,11 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         private void HandleAttackMotionEnd()
         {
             CanChange = true;
+        }
+        
+        private void HandleAttackSuccess()
+        {
+            AttackSuccess();   
         }
     }
 }

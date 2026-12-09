@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8158740900598157081}
-  - component: {fileID: -7545924900313008414}
   - component: {fileID: -439393124880274235}
   - component: {fileID: 7588829045190563893}
+  - component: {fileID: 153388427322282638}
   m_Layer: 0
   m_Name: LightnigPrefab
   m_TagString: Untagged
@@ -34,20 +34,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-7545924900313008414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8955012734128814149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6512efcda3f4b8d448313beb711075b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.LightningSkill
-  <SkillData>k__BackingField: {fileID: 11400000, guid: 7b6a9506f945e9946b152a44ef4433dc, type: 2}
-  <Item>k__BackingField: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
 --- !u!95 &-439393124880274235
 Animator:
   serializedVersion: 7
@@ -129,3 +115,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &153388427322282638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955012734128814149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae9272878f7c984bbb865b78591abde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.AreaSkill
+  <SkillData>k__BackingField: {fileID: 11400000, guid: 7b6a9506f945e9946b152a44ef4433dc, type: 2}
+  <Item>k__BackingField: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
+  hitArea: {fileID: 0}
+  impactFeedback: {fileID: 0}

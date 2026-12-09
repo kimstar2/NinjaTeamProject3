@@ -23,7 +23,6 @@ namespace _Members.KJY._01.Scripts.Stat
                 {
                     LastBaseValue = baseValue;
                     _value = CalculateFinalValue();
-                    Debug.Log(_value);
                     IsDirty = false;
                 }
                 return _value; 
@@ -35,6 +34,7 @@ namespace _Members.KJY._01.Scripts.Stat
 
         protected readonly List<StatModifier> statModifiers;
         public ReadOnlyCollection<StatModifier> StatModifiers;
+        public event Action OnValueChanged;
 
         public StatUnit()
         {
@@ -53,6 +53,7 @@ namespace _Members.KJY._01.Scripts.Stat
             IsDirty = true;
             statModifiers.Add(mod);
             statModifiers.Sort(CompareModifierOrder);
+            OnValueChanged?.Invoke();
         }
 
         public virtual bool RemoveModifier(StatModifier mod)
@@ -60,6 +61,7 @@ namespace _Members.KJY._01.Scripts.Stat
             if (statModifiers.Remove(mod))
             {
                 IsDirty = true;
+                OnValueChanged?.Invoke();
                 return true;
             }
             return false;
@@ -76,6 +78,7 @@ namespace _Members.KJY._01.Scripts.Stat
                     IsDirty = true;
                     didRemove = true;
                     statModifiers.RemoveAt(i);
+                    OnValueChanged?.Invoke();
                 }
             }
 

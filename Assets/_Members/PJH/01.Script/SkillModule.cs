@@ -5,6 +5,7 @@ using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Members.PJH._01.Script
 {
@@ -34,6 +35,7 @@ namespace _Members.PJH._01.Script
             {
                 CanUseSkill = false;
             }
+
                 
         }
 

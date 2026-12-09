@@ -16,45 +16,71 @@ namespace _Members.NKY.Scripts.Action
         [SerializeReference] public BlackboardVariable<GameObject> Target;
 
         private AbstractEnemy _agent;
-        private GameObject _target;
-    
-        private UniTask<bool> _moveTask;
+
         private CancellationTokenSource _cts;
+
+        private bool _isCompleted;
+        private bool _isSuccess;
 
         protected override Status OnStart()
         {
-            _agent = Self?.Value.GetComponent<AbstractEnemy>();
-        
-            _target = Target?.Value;
-        
-            if(_target == null || _agent == null)
-                return Status.Failure;
-        
-            _cts = new CancellationTokenSource();
-            Vector2 targetPos = _target.transform.position;
+            _agent = Self?.Value?.GetComponent<AbstractEnemy>();
 
-            _moveTask = _agent.MoveCompo.StartAstarMove(targetPos);
-        
+            GameObject target = Target?.Value;
+
+            if (target == null || _agent == null)
+                return Status.Failure;
+            
+            if (_cts != null && !_cts.IsCancellationRequested)
+            {
+                return Status.Running;
+            }
+
+            _cts = new CancellationTokenSource();
+
+            _isCompleted = false;
+            _isSuccess = false;
+
+            ChaseAsync(target, _cts.Token).Forget();
+
             return Status.Running;
+        }
+
+        private async UniTaskVoid ChaseAsync(
+            GameObject target,
+            CancellationToken token)
+        {
+            try
+            {
+                await _agent.MoveCompo.StartTargetMove(target, token);
+            }
+            catch (OperationCanceledException)
+            {
+                _isSuccess = false;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                _isSuccess = false;
+            }
+            finally
+            {
+                _isCompleted = true;
+            }
         }
 
         protected override Status OnUpdate()
         {
-            if (!_moveTask.Status.IsCompleted())
-            {
+            if (!_isCompleted)
                 return Status.Running;
-            }
-        
-            bool isSuccess = _moveTask.GetAwaiter().GetResult();
 
-            return isSuccess ? Status.Success : Status.Failure;
+            return _isSuccess ? Status.Success : Status.Failure;
         }
 
         protected override void OnEnd()
         {
-            _agent.MoveCompo.StopAstarMove();
-        
             _cts?.Cancel();
+            _agent.MoveCompo.StopAstarMove();
             _cts?.Dispose();
             _cts = null;
         }

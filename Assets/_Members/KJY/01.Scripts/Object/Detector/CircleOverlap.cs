@@ -12,6 +12,11 @@ namespace _Members.KJY._01.Scripts.Object.Detector
             Count = Physics2D.OverlapCircle(TargetTransform.position, radius, ContactFilter, Result);
         }
 
+        public void SetRadius(float newR)
+        {
+            radius = newR;
+        }
+
 #if UNITY_EDITOR
 
         private void OnDrawGizmosSelected()

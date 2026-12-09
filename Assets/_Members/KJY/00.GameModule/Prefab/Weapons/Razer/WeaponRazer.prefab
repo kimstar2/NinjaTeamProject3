@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 660171531725008465}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.46, y: 0, z: 0}
+  m_LocalScale: {x: 0.72, y: 0.24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5333193590839546765}
@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -77,9 +77,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -1160005067
+  m_SortingLayer: 1
+  m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -122,6 +122,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9181067431769217384}
+  - {fileID: 3530122123300212543}
   m_Father: {fileID: 5333193590839546765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2314775745457332280
@@ -139,6 +140,15 @@ MonoBehaviour:
   startAttackPosition: {fileID: 5333193590839546765}
   razerPrefab: {fileID: 4765160484853180644, guid: c0e2f85335ba90c498923ed4710e390a, type: 3}
   scale: 12
+  attackOverlap: {fileID: 6431383743050052732}
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  damageRange: {x: 2, y: 6}
+  widthRange: {x: 0.12, y: 0.5}
+  fadeMotion:
+    dur: 0.18
+    ease: 6
   impulseSource: {fileID: 5500279523334825971}
   impulseForce: 1.5
 --- !u!1 &3600343343164631126
@@ -189,27 +199,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer.WeaponRazer
   <WeaponRenderer>k__BackingField:
   - {fileID: 4103558179767913669}
+  razerAttack: {fileID: 2314775745457332280}
   maxChargingTime: 3
   minChargingTime: 0.25
+  chargeIndicator: {fileID: 4103558179767913669}
+  chargedColor: {r: 0.25, g: 0.9, b: 1, a: 1}
   onStartCharging:
     m_PersistentCalls:
       m_Calls: []
-  onFire:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2314775745457332280}
-        m_TargetAssemblyTypeName: _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer.RazerAttack,
-          Assembly-CSharp
-        m_MethodName: Attack
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+--- !u!1 &7571311878863159757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3530122123300212543}
+  - component: {fileID: 6431383743050052732}
+  m_Layer: 0
+  m_Name: AttackOverlap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3530122123300212543
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7571311878863159757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6929271943699516162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6431383743050052732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7571311878863159757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bec1a03e8be449c58200f1059c79e9a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Object.Detector.BoxOverlap
+  <TargetTransform>k__BackingField: {fileID: 3530122123300212543}
+  <ContactFilter>k__BackingField:
+    useTriggers: 1
+    useLayerMask: 1
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 384
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  <MaxCount>k__BackingField: 16
+  useDebug: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  boxSize: {x: 12, y: 0.12}
+  angle: 0
+  collectAll: 1
 --- !u!1 &8063853873536858288
 GameObject:
   m_ObjectHideFlags: 0

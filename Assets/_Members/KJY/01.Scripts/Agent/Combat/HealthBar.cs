@@ -46,8 +46,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
             
             _healthBarSeq.Append(mainHealthBarPivot.DOScaleX(crtHealth/_healthCompo.MaxHealth,mainTweenMotion.dur).SetEase(mainTweenMotion.ease));
             _healthBarSeq.Join(subHealthBarPivot.DOScaleX(crtHealth/_healthCompo.MaxHealth,subTweenMotion.dur).SetEase(subTweenMotion.ease));
-
-            Debug.Log("change");
         }
     }
 }
