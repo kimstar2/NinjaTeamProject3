@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger;
 using _Members.KJY._01.Scripts.Object.Rotate;
+using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -11,6 +12,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 {
     public class AgentWeaponHandler : RotateObject , IInitModule
     {
+        [SerializeField] private FeedbackPlayer attackSuccessFeedback;
         [SerializeField] private WeaponType firstWeapon;
         [SerializeField] private List<WeaponDataSO> defaultWeapons;
         private readonly Dictionary<WeaponType, AbstractWeapon> _weapons = new();
@@ -67,6 +69,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         private void HandleAttackSuccess()
         {
             OnAttackSuccess?.Invoke();
+            attackSuccessFeedback.PlayAllFeedback();
         }
 
         public void Attack(AttackData attackData)
