@@ -11,6 +11,7 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private BSPMapGenerator _mapGenerator;
         [SerializeField] private TilemapGenerator _tilemapGenerator;
         [SerializeField] private MapColliderGenerator _colliderGenerator;
+        [SerializeField] private MapObstacleGenerator _obstacleGenerator;
         [SerializeField] private MapSpawnPointer _spawnPointer;
         [SerializeField] private EnemyGenerator _enemyGenerator;
         [SerializeField] private ElevatorGenerator _elevatorGenerator;
@@ -26,6 +27,7 @@ namespace _Members.KDH.Scripts.Map
             _mapGenerator.Init(_mapData);
             _tilemapGenerator.Init(_mapData.mapTileData);
             _enemyGenerator.Init(_mapData.mapEnemyData);
+            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator);
         }
 
         private void NormalMapGenerate()
@@ -35,6 +37,7 @@ namespace _Members.KDH.Scripts.Map
             _colliderGenerator.SetCollider();
             _spawnPointer.PlayerSpawn(_mapGenerator);
             _enemyGenerator.SpawnEnemies(_mapGenerator);
+            _obstacleGenerator.GenerateObstables();
         }
 
         private void ConnectEnemy()
