@@ -139,9 +139,7 @@ namespace _Members.KDH.Scripts.Map
             Vector2Int startVec = GetCenter(node.LeftNode);
             Vector2Int endVec = GetCenter(node.RightNode);
 
-            (Vector2Int start, Vector2Int end) = (startVec, endVec); // AI한테 이게 뭔지 물어봄
-                                                                     // 이건 Vector2Int를 두개를 담는 튜플임 사용할 떄는
-                                                                     // temp_hallway.Item1, temp_hallway.Item2 이런식으로 사용할 수 있음.
+            (Vector2Int start, Vector2Int end) = (startVec, endVec);
 
             CreateHallway(startVec, endVec);
 
@@ -194,7 +192,7 @@ namespace _Members.KDH.Scripts.Map
             _walls.Add(position);
         }
 
-        private void CreateHallway(Vector2Int start, Vector2Int end) // 길 잇는 법 AI한테 물어봄
+        private void CreateHallway(Vector2Int start, Vector2Int end)
         {
             int x = start.x;
 

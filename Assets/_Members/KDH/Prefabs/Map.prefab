@@ -407,7 +407,7 @@ MonoBehaviour:
   _mapGenerator: {fileID: 8892195656276793281}
   _tilemapGenerator: {fileID: 4298409468063721732}
   _colliderGenerator: {fileID: 2751407031692250911}
-  _obstacleGenerator: {fileID: 0}
+  _obstacleGenerator: {fileID: 1738315144105044236}
   _spawnPointer: {fileID: 3107051225014394517}
   _enemyGenerator: {fileID: 7885575499598354943}
   _elevatorGenerator: {fileID: 1685089514802943016}
@@ -660,8 +660,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6464141af5bc2fb4791b4571eee19ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapObstacleGenerator
-  countEachRoom: 3
-  testObstaclePrefab: {fileID: 0}
 --- !u!1 &8119916062892030315
 GameObject:
   m_ObjectHideFlags: 0

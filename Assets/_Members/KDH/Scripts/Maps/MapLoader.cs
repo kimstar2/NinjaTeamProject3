@@ -27,10 +27,10 @@ namespace _Members.KDH.Scripts.Map
             _mapGenerator.Init(_mapData);
             _tilemapGenerator.Init(_mapData.mapTileData);
             _enemyGenerator.Init(_mapData.mapEnemyData);
-            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator);
+            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, _mapData.mapObstacleData);
         }
 
-        private void NormalMapGenerate()
+        private void MapGenerate()
         {
             _mapGenerator.GenerateMap();
             _tilemapGenerator.GenerateTiles(_mapGenerator);
@@ -50,7 +50,7 @@ namespace _Members.KDH.Scripts.Map
         public void MapLoad()
         {
             Initalize();
-            NormalMapGenerate();
+            MapGenerate();
             ConnectEnemy();
         }
     }
