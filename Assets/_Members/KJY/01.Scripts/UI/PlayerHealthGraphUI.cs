@@ -29,6 +29,7 @@ namespace _Members.KJY._01.Scripts.UI
         [SerializeField] private Material damagedMaterial;
         [SerializeField] private Material healMaterial;
         [SerializeField] private MonoTMP valueTMP;
+        [SerializeField] private MonoTMP healthPerTMP;
         
         private RectTransform _vitalRect;
         private bool _isChecking;
@@ -96,6 +97,7 @@ namespace _Members.KJY._01.Scripts.UI
             
             graphLine.material = material;
             valueTMP.SetText($"{-diff:F2}");
+            healthPerTMP.SetText($"{(HealthStat.Value/MaxHealthStat.Value*100):F1}%");
 
             foreach (UIEffect uiEffect in textUiEffects)
                 uiEffect.color = material.color;

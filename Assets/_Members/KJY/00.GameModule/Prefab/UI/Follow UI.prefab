@@ -530,8 +530,8 @@ MonoBehaviour:
         AutomatedTargetAcquisition:
           Mode: 0
           ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeOutput: 1
+        RandomMultiplier: {x: -1, y: 1}
         RandomizeDuration: 0
         RandomDurationMultiplier: {x: 0.5, y: 2}
         UseRange: 0
@@ -567,11 +567,11 @@ MonoBehaviour:
         Owner: {fileID: 4281453112258849207}
         DebugActive: 0
         TargetShaker: {fileID: 6713365871185605063}
-        Duration: 0.2
+        Duration: 0.24
         ResetShakerValuesAfterShake: 1
         ResetTargetValuesAfterShake: 1
-        ShakeSpeed: 50
-        ShakeRange: 8
+        ShakeSpeed: 24
+        ShakeRange: 2
         ShakeMainDirection: {x: 0, y: 0, z: 1}
         RandomizeDirection: 0
         ShakeAltDirection: {x: 0, y: 1, z: 0}
@@ -580,7 +580,7 @@ MonoBehaviour:
         DirectionalNoiseStrengthMin: {x: 0.25, y: 0.25, z: 0.25}
         DirectionalNoiseStrengthMax: {x: 0.25, y: 0.25, z: 0.25}
         RandomnessSeed: {x: 0, y: 0, z: 0}
-        RandomizeSeedOnShake: 1
+        RandomizeSeedOnShake: 0
         UseAttenuation: 1
         AttenuationCurve:
           serializedVersion: 2
@@ -588,24 +588,24 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 0
             value: 0
-            inSlope: 12.911734
-            outSlope: 12.911734
+            inSlope: 5
+            outSlope: 5
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
             outWeight: 0.041528326
           - serializedVersion: 3
-            time: 0.23425879
-            value: 1.0177736
-            inSlope: -0.15944536
-            outSlope: -0.15944536
+            time: 0.22
+            value: 1
+            inSlope: 0
+            outSlope: 0
             tangentMode: 0
             weightedMode: 0
             inWeight: 0.33333334
             outWeight: 0.14382873
           - serializedVersion: 3
-            time: 0.965271
-            value: -0.032852173
+            time: 1
+            value: 0
             inSlope: 0
             outSlope: 0
             tangentMode: 0
@@ -690,20 +690,20 @@ MonoBehaviour:
         Owner: {fileID: 4281453112258849207}
         DebugActive: 0
         TargetShaker: {fileID: 6381218644660215985}
-        Duration: 0.2
+        Duration: 0.24
         ResetShakerValuesAfterShake: 1
         ResetTargetValuesAfterShake: 1
-        ShakeSpeed: 50
-        ShakeRange: 0.5
+        ShakeSpeed: 24
+        ShakeRange: 0.13
         ShakeMainDirection: {x: 1, y: 1, z: 0}
         RandomizeDirection: 0
         ShakeAltDirection: {x: 0, y: 1, z: 0}
         RandomizeDirectionOnPlay: 0
-        AddDirectionalNoise: 1
+        AddDirectionalNoise: 0
         DirectionalNoiseStrengthMin: {x: 0.25, y: 0.25, z: 0.25}
         DirectionalNoiseStrengthMax: {x: 0.25, y: 0.25, z: 0.25}
         RandomnessSeed: {x: 0, y: 0, z: 0}
-        RandomizeSeedOnShake: 1
+        RandomizeSeedOnShake: 0
         UseAttenuation: 1
         AttenuationCurve:
           serializedVersion: 2
@@ -711,24 +711,24 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 0
             value: 0
-            inSlope: 12.911734
-            outSlope: 12.911734
+            inSlope: 5
+            outSlope: 5
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
             outWeight: 0.041528326
           - serializedVersion: 3
-            time: 0.23425879
-            value: 1.0177736
-            inSlope: -0.15944536
-            outSlope: -0.15944536
+            time: 0.22
+            value: 1
+            inSlope: 0
+            outSlope: 0
             tangentMode: 0
             weightedMode: 0
             inWeight: 0.33333334
             outWeight: 0.14382873
           - serializedVersion: 3
-            time: 0.965271
-            value: -0.032852173
+            time: 1
+            value: 0
             inSlope: 0
             outSlope: 0
             tangentMode: 0
