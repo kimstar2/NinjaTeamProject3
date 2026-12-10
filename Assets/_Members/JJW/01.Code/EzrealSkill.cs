@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Player;
+using _Members.KJY._01.Scripts.Player.Stats;
+using _Members.KJY._01.Scripts.Player.Stats.Combo;
+using _Members.KJY._01.Scripts.Stat;
 using UnityEngine;
 
 namespace _Members.JJW._01.Code
@@ -11,9 +14,20 @@ namespace _Members.JJW._01.Code
         [SerializeField] private float speed = 25f;
         [SerializeField] private float lifetime = 4f;
         [SerializeField, Range(0f, 90f)] private float spreadAngle = 25f;
+        [SerializeField, Range(0f, 1f)] private float chargeSlowAmount = 0.5f;
         [SerializeField] private Transform player;
         [SerializeField] private SpriteRenderer playerSprite;
+
+        [field: Header("Ezreal Camera")]
+        [field: SerializeField, Range(0f, 0.5f)] public float ChargeZoomAmount { get; private set; } = 0.1f;
+        [field: SerializeField, Min(0f)] public float ChargeShakeAmplitude { get; private set; } = 0.08f;
+        [field: SerializeField, Min(0f)] public float FireShakeAmplitude { get; private set; } = 0.48f;
+
         private Animator _animator;
+        private StatUnit _speedStat;
+        private StatModifier _chargeSlow;
+        private EzrealCameraFeedback _cameraFeedback;
+        private bool _isCharging;
 
         private readonly Queue<Rigidbody2D> _availableBullets = new();
         private readonly List<(Rigidbody2D Bullet, float ReturnAt)> _activeBullets = new();
@@ -33,27 +47,79 @@ namespace _Members.JJW._01.Code
             _animator.SetTrigger("EzrealCharge");
         }
 
-        public void OnEzrealSkill()
+        public void BeginChargeSlow()
         {
+            if (!isActiveAndEnabled || _isCharging)
+                return;
+
+            _isCharging = true;
+            FindCameraFeedback();
+            if (_cameraFeedback != null)
+                _cameraFeedback.BeginCharge(this);
+
             if (_playerController == null)
                 return;
 
-            OnEzrealSkill(_playerController.AimDirection);
+            AgentStats stats = _playerController.AgentStats;
+            if (stats == null || !stats.TryGetStat(StatType.Speed, out _speedStat))
+                return;
+
+            _chargeSlow = new StatModifier(-chargeSlowAmount, StatModType.PercentMulti, this);
+            _speedStat.AddModifier(_chargeSlow);
+        }
+
+        private void EndChargeSlow()
+        {
+            _isCharging = false;
+            if (_chargeSlow == null)
+                return;
+
+            _speedStat.RemoveModifier(_chargeSlow);
+            _chargeSlow = null;
+        }
+
+        public void OnEzrealSkill()
+        {
+            OnEzrealSkill(_playerController != null ? _playerController.AimDirection : Vector2.zero);
         }
 
         public void OnEzrealSkill(Vector2 direction)
         {
             if (!isActiveAndEnabled || direction == Vector2.zero)
+            {
+                CancelCharge();
                 return;
+            }
 
+            EndChargeSlow();
             float centerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            var comboStatApplier = _playerController != null ? _playerController.GetModule<ComboStatApplier>() : null;
 
-            Fire(centerAngle);
-            Fire(centerAngle + spreadAngle);
-            Fire(centerAngle - spreadAngle);
+            Fire(centerAngle, comboStatApplier);
+            Fire(centerAngle + spreadAngle, comboStatApplier);
+            Fire(centerAngle - spreadAngle, comboStatApplier);
+
+            FindCameraFeedback();
+            if (_cameraFeedback != null)
+                _cameraFeedback.PlayShot(this, direction);
         }
 
-        private void Fire(float angle)
+        private void FindCameraFeedback()
+        {
+            var feedback = EzrealCameraFeedback.ForCamera(Camera.main);
+            if (_cameraFeedback != null && _cameraFeedback != feedback)
+                _cameraFeedback.StopEffect(this);
+            _cameraFeedback = feedback;
+        }
+
+        private void CancelCharge()
+        {
+            EndChargeSlow();
+            if (_cameraFeedback != null)
+                _cameraFeedback.StopEffect(this);
+        }
+
+        private void Fire(float angle, ComboStatApplier comboStatApplier)
         {
             Rigidbody2D bullet = _availableBullets.Count > 0
                 ? _availableBullets.Dequeue()
@@ -61,6 +127,9 @@ namespace _Members.JJW._01.Code
 
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
             Vector2 direction = rotation * Vector3.right;
+
+            if (bullet.TryGetComponent<EzrealAttack>(out var attack))
+                attack.SetComboStatApplier(comboStatApplier);
 
             bullet.transform.SetPositionAndRotation(transform.position, rotation);
             bullet.gameObject.SetActive(true);
@@ -78,6 +147,12 @@ namespace _Members.JJW._01.Code
 
         private void Update()
         {
+            if (_isCharging && (_animator == null || !_animator.isActiveAndEnabled ||
+                !_animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.EzrealCharge")))
+            {
+                CancelCharge();
+            }
+
             for (int i = _activeBullets.Count - 1; i >= 0; i--)
             {
                 if (Time.time >= _activeBullets[i].ReturnAt)
@@ -103,6 +178,7 @@ namespace _Members.JJW._01.Code
 
         private void OnDisable()
         {
+            CancelCharge();
             for (int i = _activeBullets.Count - 1; i >= 0; i--)
             {
                 ReturnBullet(i);
