@@ -395,6 +395,17 @@ MonoBehaviour:
   spreadAngle: 25
   player: {fileID: 761464033}
   playerSprite: {fileID: 7641661260853568352}
+--- !u!114 &310737362 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1477556686912772679, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+  m_PrefabInstance: {fileID: 7641661260853568348}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d348f8708b746f09027f022e11a1a0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerStats
 --- !u!1 &374237851
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,6 +729,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &729105632 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7882891047016336177, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+  m_PrefabInstance: {fileID: 1609003173}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!4 &761464033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1359740924685341870, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
@@ -1650,6 +1672,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 683672092775803630, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: targetStat
+      value: 
+      objectReference: {fileID: 310737362}
+    - target: {fileID: 953474141038244923, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: agentStats
+      value: 
+      objectReference: {fileID: 310737362}
     - target: {fileID: 1160086127012149918, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2098,7 +2128,7 @@ MonoBehaviour:
   baseComboTime: 5
   decreaseInterval: 0.1
   comboTimePer: 100
-  comboSlider: {fileID: 0}
+  comboSlider: {fileID: 729105632}
   sliderMotion:
     dur: 0.15
     ease: 24
