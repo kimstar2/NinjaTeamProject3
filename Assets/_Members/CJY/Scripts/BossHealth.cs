@@ -1,6 +1,4 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
-using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 
@@ -9,7 +7,8 @@ namespace _Members.CJY.Scripts
     public class BossHealth : MonoBehaviour, IDamageable
     {
         [SerializeField] private TextMeshProUGUI bossHpText;
-        
+        [SerializeField] private float hitInvincibleTime = 0.05f; 
+
         public int MaxHp { get; private set; }
         public int CurHp { get; private set; } 
         public bool IsDead { get; private set; }
@@ -25,27 +24,29 @@ namespace _Members.CJY.Scripts
             MaxHp = maxHp;
             CurHp = maxHp;
             IsDead = false;
-            _lastHitTime = 0;
+            _lastHitTime = float.NegativeInfinity;
             
-            OnHealthChanged += TextUpdate;
-            OnHealthChanged?.Invoke(CurHp);
+            NotifyHealth();
         }
 
-        private void TextUpdate(int hp)
+        private void NotifyHealth()
         {
-            bossHpText.text = $"Boss HP : {hp.ToString()}";
+            if (bossHpText != null)
+                bossHpText.text = $"{CurHp}/{MaxHp}";
+
+            OnHealthChanged?.Invoke(CurHp);
         }
 
         public void TakeDamage(int damage)
         {
             if (IsDead || damage <= 0) return;
-            if (Time.time < _lastHitTime) return;
+            if (Time.time < _lastHitTime + hitInvincibleTime) return;
 
             _lastHitTime = Time.time;
             CurHp = Mathf.Max(CurHp - damage, 0);
 
             OnHit?.Invoke(damage);
-            OnHealthChanged?.Invoke(CurHp);
+            NotifyHealth();
 
             if (CurHp <= 0)
             {
@@ -59,12 +60,13 @@ namespace _Members.CJY.Scripts
             if (IsDead || heal <= 0) return;
 
             CurHp = Mathf.Min(CurHp + heal, MaxHp);
-            OnHealthChanged?.Invoke(CurHp);
+            NotifyHealth();
         }
 
-        private void OnDisable()
+        [ContextMenu("체력 -50")]
+        private void TakeDamage50()
         {
-            OnHealthChanged -= TextUpdate;
+            TakeDamage(50);
         }
     }
 }
