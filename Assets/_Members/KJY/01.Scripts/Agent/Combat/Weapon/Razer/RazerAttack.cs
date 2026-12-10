@@ -36,7 +36,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             float distance = GetBeamDistance(origin, direction, width, owner);
             Vector2 end = origin + direction * distance;
             
-            damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction);
+            damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction,null);
             
             _damaged.Clear();
             if (distance > 0f)
@@ -46,8 +46,12 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
                 attackOverlap.Detect();
                 for (int i = 0; i < attackOverlap.Count; i++)
                 {
-                    if (attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) && _damaged.Add(damageable))
+                    if (attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) &&
+                        _damaged.Add(damageable))
+                    {
                         damageable.ApplyDamage(damageData);
+                        damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction,damageable);
+                    }
                 }
             }
 

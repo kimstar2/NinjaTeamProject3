@@ -21,6 +21,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private UnityEvent<DamageData> onAttacked;
         private readonly Dictionary<WeaponType, AbstractWeapon> _weapons = new();
+        public event Action<DamageData> OnKillTarget;
         public event Action OnAttackSuccess;
         public AbstractWeapon CurrentWeapon { get; private set; }
         public ModuleOwner ModuleOwner { get; private set; }
@@ -73,6 +74,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 
         private void HandleAttackSuccess(DamageData data)
         {
+            if (data.Target.Owner is {IsDead:true})
+                OnKillTarget?.Invoke(data);
             OnAttackSuccess?.Invoke();
             onAttacked?.Invoke(data);
         }
