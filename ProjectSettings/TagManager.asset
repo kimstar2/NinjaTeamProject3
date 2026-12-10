@@ -13,8 +13,8 @@ TagManager:
   - UI
   - Player
   - Boss
-  - 
-  - 
+  - Enemy
+  - Wall
   - 
   - 
   - 
@@ -41,11 +41,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Enemy
-    uniqueID: 1496049533
-    locked: 0
-  - name: Player
+  - name: Agent
     uniqueID: 3134962229
+    locked: 0
+  - name: UI
+    uniqueID: 518423169
     locked: 0
   m_RenderingLayers:
   - Default

@@ -1,7 +1,29 @@
+using System;
+using _TevLib.HashDataSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
 
 namespace _Members.PJH._01.Script
 {
+
+    public enum StatusEffectType
+    {
+        None,
+        Stun,
+        Slow
+    }
+
+
+    [Serializable]
+    public struct OnHitEffect
+    {
+        public StatusEffectType type;
+        public float duration;
+        
+        [Range(0f, 1f)]
+        public float slowAmount;
+    }
+    
     [CreateAssetMenu(fileName = "SkillDataSO", menuName = "PJH/SO/SkillDataSO")]
     public class SkillDataSO : ScriptableObject
     {
@@ -11,6 +33,10 @@ namespace _Members.PJH._01.Script
         public float skillDamage;
         public float coolTime;
         public float castTime;
-        public GameObject skillPrefab;
+        public AnimHashSO skillAnimHash;
+        public PoolItemSO skillPoolItem;
+        
+        
+        public OnHitEffect[] onHitEffects = System.Array.Empty<OnHitEffect>();
     }
 }

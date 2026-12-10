@@ -1,34 +1,36 @@
-using System;
 using _Members.KJY._01.Scripts.Agent;
-using _Members.KJY._01.Scripts.Agent.Hand;
+using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.MainSystem;
+using _Members.KJY._01.Scripts.Player.Stats;
+using _Members.KJY._01.Scripts.Player.Stats.Combo;
+using _Members.KJY._01.Scripts.Stat;
 using _TevLib.ModuleSystem;
 using UnityEngine;
-using Random = UnityEngine.Random;
+using UnityEngine.InputSystem;
 
 namespace _Members.KJY._01.Scripts.Player
 {
-    public class PlayerController : ModuleOwner
+    public class PlayerController : AbstractAgent
     {
         [field: SerializeField] public PlayerInputSO PlayerInput { get; private set; }
 
         [Header("Movement Setting")]
         [SerializeField] private float baseSpeed;
 
-        [field: Header("Hand Setting")] 
-        [field: SerializeField] public float rotAcc;
-        [field: SerializeField] public AgentHand LHand { get; private set; }
-        [field: SerializeField] public AgentHand RHand { get; private set; }
-
-        public AgentHandler Handler { get; private set; }
+        [Header("Hand Setting")] 
+        [SerializeField] private float rotAcc;
+        
+        public AgentWeaponHandler WeaponHandler { get; private set; }
         public IMoveable Mover { get; private set; }
         public IDash Dasher {get; private set;}
-        
         public Camera Camera { get; private set; }
+        public AgentStats AgentStats { get; private set; }
+        public Vector2 AimDirection => (Vector2)_mPosDir;
 
-        
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
+
+        private StatUnit _speedStat;
         
         protected override void InitializeModules()
         {
@@ -37,26 +39,31 @@ namespace _Members.KJY._01.Scripts.Player
             Camera = Camera.main;
 
             Mover = GetModule<IMoveable>();
-            Handler = GetModule<AgentHandler>();
+            WeaponHandler = GetModule<AgentWeaponHandler>();
             Dasher = GetModule<IDash>();
+            AgentStats = GetModule<AgentStats>();
 
-            ValidateData();
+            InitStats();
         }
 
-        private void ValidateData()
+        private void InitStats()
         {
-            Mover.SetSpeed(baseSpeed);
+            AgentStats.TryGetStat(StatType.Speed, out _speedStat);
         }
 
         private void Update()
         {
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                HealthCompo.TakeDamage(10);
+            }
             if (CanMove)
+            {
+                Mover.SetSpeed(_speedStat.Value);
                 Mover.SetDirection(PlayerInput.InputDir);
+            }
 
-            _mPosDir = ((Vector3)WorldMousePosition() - transform.position).normalized;
-            float zAngle = AgentUtil.GetZAngle(_mPosDir);
-            float lerpAngle = Mathf.LerpAngle(Handler.transform.localEulerAngles.z, zAngle, Time.fixedDeltaTime * rotAcc);
-            Handler.SetZAngle(lerpAngle);
+            SetAngle();
         }
 
         private void OnEnable()
@@ -67,30 +74,30 @@ namespace _Members.KJY._01.Scripts.Player
             PlayerInput.OnLShiftPressed += DashWithMoveDir;
             PlayerInput.OnJumpPressed += DashWithMoveDir;
             PlayerInput.OnRClickPressed += DashWithMouseDir;
+            PlayerInput.OnWeaponChangeKeyPressed += HandleWeaponChanged;
         }
+
         private void OnDisable()
         {
             PlayerInput.OnAttackPressed -= HandleAttack;
             PlayerInput.OnLShiftPressed -= DashWithMoveDir;
             PlayerInput.OnJumpPressed -= DashWithMoveDir;
             PlayerInput.OnRClickPressed -= DashWithMouseDir;
+            PlayerInput.OnWeaponChangeKeyPressed -= HandleWeaponChanged;
 
             PlayerInput.SetDisable();
         }
-
+        
         #region Handle
         
-        private bool _lastIsRight = true;
         private void HandleAttack(bool attacking)
         {
-            if (attacking)
-            {
-                _lastIsRight = !_lastIsRight;
-                if (_lastIsRight)
-                    LHand.Attack(WorldMousePosition());
-                else
-                    RHand.Attack(WorldMousePosition());
-            }
+            WeaponHandler.Attack(new AttackData(WorldMousePosition(),attacking));
+        }
+        
+        protected override void HandleDead()
+        {
+            
         }
         
         private void DashWithMoveDir()
@@ -102,14 +109,29 @@ namespace _Members.KJY._01.Scripts.Player
         {
             Dasher.Dash(_mPosDir);
         }
-
-
+        
         #endregion
 
         #region Helper
         
-        private Vector2 WorldMousePosition()
+        public Vector2 WorldMousePosition()
             => Camera.ScreenToWorldPoint(PlayerInput.LookPos);
+        
+        private void SetAngle()
+        {
+            _mPosDir = ((Vector3)WorldMousePosition() - transform.position).normalized;
+            float zAngle = AgentUtil.GetZAngle(_mPosDir);
+            float lerpAngle = Mathf.LerpAngle(WeaponHandler.transform.localEulerAngles.z, zAngle,1 - Mathf.Pow(1 - Time.fixedDeltaTime * rotAcc, 3));
+            // 1 - mathf.Pow ~~ 이거는 easeOutCubic 함수임
+            WeaponHandler.SetZAngle(lerpAngle);
+        }
+        
+        private void HandleWeaponChanged(int weaponIndex)
+        {
+            
+            WeaponHandler.ChangeWeapon((WeaponType)weaponIndex);
+            
+        }
         
         #endregion
     }

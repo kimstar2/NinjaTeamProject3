@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Agent
 {
-    public class AgentMovement : MonoModule, IMoveable , IVelocityAddable
+    public class AgentMovement : MonoModule , IVelocityAddable , IMoverPlus
     {
         [Header("Acceleration Setting")] [SerializeField]
         private bool useAcceleration;
@@ -50,6 +50,15 @@ namespace _Members.KJY._01.Scripts.Agent
         public void SetSpeed(float speed)
         {
             _speed = speed;
+        }
+
+        public void StopImmediately(bool stopX = true, bool stopY = true)
+        {
+            float x = stopX ? MoveDir.x : 0f;
+            float y = stopY ? MoveDir.y : 0f;
+            SetDirection(new Vector2(x,y));
+            RbCompo.linearVelocityX = 0f;
+            
         }
     }
 }
