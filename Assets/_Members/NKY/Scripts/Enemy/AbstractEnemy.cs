@@ -51,7 +51,7 @@ namespace _Members.NKY.Scripts.Enemy
 
             InitStats();
             
-            WeaponCompo.AddWeapon(EnemyData.weaponData.WeaponType, EnemyData.weaponData.Weapon);
+            WeaponCompo.AddWeapon(EnemyData.weaponData);
             WeaponCompo.ChangeWeapon(EnemyData.weaponData.WeaponType);
         }
         
@@ -60,7 +60,7 @@ namespace _Members.NKY.Scripts.Enemy
         {
             StatsCompo.Add(StatType.MaxHealth, new StatUnit(EnemyData.maxHealth));
             StatsCompo.Add(StatType.Health, new StatUnit(EnemyData.maxHealth));
-            //StatsCompo.Add(StatType., new StatUnit(enemyData.defense)); // ¹æ¾î·Â ¼¼ÆÃ
+            //StatsCompo.Add(StatType., new StatUnit(enemyData.defense)); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             StatsCompo.Add(StatType.Speed, new StatUnit(EnemyData.moveSpeed));
             StatsCompo.Add(StatType.AttackPower, new StatUnit(EnemyData.attack));
             StatsCompo.Add(StatType.AttackSpeed, new StatUnit(EnemyData.attackCooldown));
