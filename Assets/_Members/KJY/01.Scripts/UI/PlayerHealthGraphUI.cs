@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Mono;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
+using Coffee.UIEffects;
+using Coffee.UIEffects.Timeline;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using TMPro;
@@ -23,6 +25,9 @@ namespace _Members.KJY._01.Scripts.UI
         
         [Header("Text Setting")]
         [HorizontalLine(color:EColor.Gray)]
+        [SerializeField] private UIEffect[] textUiEffects;
+        [SerializeField] private Material damagedMaterial;
+        [SerializeField] private Material healMaterial;
         [SerializeField] private MonoTMP valueTMP;
         
         private RectTransform _vitalRect;
@@ -31,7 +36,7 @@ namespace _Members.KJY._01.Scripts.UI
         public readonly Queue<float> GraphValues = new();
         public StatUnit HealthStat {get; private set;}
         public StatUnit MaxHealthStat {get; private set;}
-        public float BeforeStatValue {get; private set;}
+        public float BeforeHealthValue {get; private set;}
         public float HalfHeight => _vitalRect.sizeDelta.y / 2f;
 
         private void Awake()
@@ -79,18 +84,23 @@ namespace _Members.KJY._01.Scripts.UI
             if (GraphValues.Count > maxColumn)
                 GraphValues.Dequeue();
             
-            float diff = BeforeStatValue - HealthStat.Value;
-            GraphValues.Enqueue(diff / MaxHealthStat.Value * HalfHeight + HalfHeight);
-            
+            float diff = BeforeHealthValue - HealthStat.Value;
+            GraphValues.Enqueue(-diff / MaxHealthStat.Value * HalfHeight + HalfHeight);
             graphLine.positionCount = GraphValues.Count;
             
             float[] graphArr = GraphValues.ToArray();
             for (int i = 0; i < GraphValues.Count; i++)
                 graphLine.SetPosition(i,new Vector3(_vitalRect.sizeDelta.x/maxColumn * i, graphArr[i]));
+
+            Material material = diff > 0 ? damagedMaterial : healMaterial;
             
-            valueTMP.SetText($"{diff}");
+            graphLine.material = material;
+            valueTMP.SetText($"{-diff}");
+
+            foreach (UIEffect uiEffect in textUiEffects)
+                uiEffect.color = material.color;
             
-            BeforeStatValue = HealthStat.Value;
+            BeforeHealthValue = HealthStat.Value;
         }
     }
 }

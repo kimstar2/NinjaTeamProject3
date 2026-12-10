@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Utils;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -10,7 +12,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
     public class RazerAttack : MonoBehaviour
     {
         [SerializeField] private Transform startAttackPosition;
-        [SerializeField] private LineRenderer razerPrefab;
+        [SerializeField] private PoolItemSO beamItem;
         [SerializeField, Min(0f)] private float scale;
         [SerializeField] private BoxOverlap attackOverlap;
         [SerializeField] private LayerMask wallLayers;
@@ -25,7 +27,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         private readonly List<RaycastHit2D> _wallHits = new List<RaycastHit2D>();
         private readonly HashSet<IDamageable> _damaged = new HashSet<IDamageable>();
 
-        public bool Fire(Vector2 aimPosition, float charge, Transform owner)
+        public bool Fire(Vector2 aimPosition, float charge, Transform owner , out DamageData damageData)
         {
             Vector2 origin = startAttackPosition.position;
             Vector2 direction = (aimPosition - origin).normalized;
@@ -34,7 +36,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             float distance = GetBeamDistance(origin, direction, width, owner);
             Vector2 end = origin + direction * distance;
             
-            DamageData damage = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction);
+            damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction);
             
             _damaged.Clear();
             if (distance > 0f)
@@ -45,7 +47,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
                 for (int i = 0; i < attackOverlap.Count; i++)
                 {
                     if (attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) && _damaged.Add(damageable))
-                        damageable.ApplyDamage(damage);
+                        damageable.ApplyDamage(damageData);
                 }
             }
 
@@ -60,23 +62,15 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             filter.SetLayerMask(wallLayers);
             Physics2D.CircleCast(origin, width * 0.5f, direction, filter, _wallHits, scale);
             foreach (RaycastHit2D hit in _wallHits)
-            {
-                if (!hit.collider.transform.IsChildOf(owner))
-                    return hit.distance;
-            }
+                return hit.distance;
             return scale;
         }
 
         private void ShowBeam(Vector2 origin, Vector2 end, float width)
         {
-            LineRenderer beam = Instantiate(razerPrefab, transform);
-            beam.SetPosition(0, origin);
-            beam.SetPosition(1, end);
-            beam.widthMultiplier = width;
-            DOTween.To(() => beam.widthMultiplier, value => beam.widthMultiplier = value, 0f, fadeMotion.dur)
-                .SetEase(fadeMotion.ease)
-                .SetLink(beam.gameObject)
-                .OnComplete(() => Destroy(beam.gameObject));
+            IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+            if (pool?.Pop(beamItem) is RazerBeam beam)
+                beam.Play(origin, end, width, fadeMotion, pool);
         }
     }
 }

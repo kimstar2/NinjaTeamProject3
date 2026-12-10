@@ -46,7 +46,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             bool ready = ChargeDuration >= minChargingTime;
             float charge = ChargeFraction;
             StopCharging();
-            if (ready && razerAttack.Fire(data.WorldMousePos, charge, WeaponOwner.transform))
+            if (ready && razerAttack.Fire(data.WorldMousePos, charge, WeaponOwner.transform, out DamageData))
                 AttackSuccess();
         }
 

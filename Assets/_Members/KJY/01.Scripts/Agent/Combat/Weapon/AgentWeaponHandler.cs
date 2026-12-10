@@ -6,15 +6,20 @@ using _Members.KJY._01.Scripts.Object.Rotate;
 using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using Cysharp.Threading.Tasks;
+using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 {
     public class AgentWeaponHandler : RotateObject , IInitModule
     {
-        [SerializeField] private FeedbackPlayer attackSuccessFeedback;
         [SerializeField] private WeaponType firstWeapon;
         [SerializeField] private List<WeaponDataSO> defaultWeapons;
+        
+        [Header("Event Setting")]
+        [HorizontalLine(color:EColor.Gray)]
+        [SerializeField] private UnityEvent<DamageData> onAttacked;
         private readonly Dictionary<WeaponType, AbstractWeapon> _weapons = new();
         public event Action OnAttackSuccess;
         public AbstractWeapon CurrentWeapon { get; private set; }
@@ -66,11 +71,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
             }
         }
 
-        private void HandleAttackSuccess()
+        private void HandleAttackSuccess(DamageData data)
         {
             OnAttackSuccess?.Invoke();
-            if (attackSuccessFeedback != null)
-                attackSuccessFeedback.PlayAllFeedback();
+            onAttacked?.Invoke(data);
         }
 
         public void Attack(AttackData attackData)
