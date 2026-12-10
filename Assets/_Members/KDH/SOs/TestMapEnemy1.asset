@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapEnemySO
   spawnLength: 4
   enemies:
-  - {fileID: 5197469665318707772, guid: 8cac95d856324c243bf0fba8e15a52d7, type: 3}
+  - {fileID: 5197469665318707772, guid: 8a6d70a80a73ebe44b3922f5fd7a4462, type: 3}
   - {fileID: 5197469665318707772, guid: 98b84c83a086ef54eb38f0c6c519e6f3, type: 3}
   - {fileID: 5197469665318707772, guid: 3d5830bcdad78ae469cd674a49b7f530, type: 3}

@@ -1748,9 +1748,12 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 0
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 0}
-  duration: 0.1
-  raiseEase: 15
-  returnEase: 1
+  outwardMotion:
+    dur: 0.1
+    ease: 15
+  returnMotion:
+    dur: 0.1
+    ease: 1
   onHit:
     m_PersistentCalls:
       m_Calls: []
@@ -1913,9 +1916,12 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 1
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 0}
-  duration: 0.1
-  raiseEase: 15
-  returnEase: 1
+  outwardMotion:
+    dur: 0.1
+    ease: 15
+  returnMotion:
+    dur: 0.1
+    ease: 1
   onHit:
     m_PersistentCalls:
       m_Calls: []

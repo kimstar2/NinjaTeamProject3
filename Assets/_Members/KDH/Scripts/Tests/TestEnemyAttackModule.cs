@@ -9,7 +9,8 @@ namespace _Members.KDH.Scripts
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            collision.gameObject.GetComponentInChildren<TestEnemy>().ApplyDamage(damageData);
+            if (collision.gameObject.TryGetComponent(out IDamageable _))
+                collision.gameObject.GetComponentInChildren<TestEnemy>().ApplyDamage(damageData);
         }
     }
 }
