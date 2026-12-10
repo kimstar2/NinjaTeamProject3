@@ -388,6 +388,7 @@ Transform:
   - {fileID: 6443165356688264463}
   - {fileID: 1948605381007490682}
   - {fileID: 7840547326759456805}
+  - {fileID: 4885696563635682277}
   m_Father: {fileID: 396771753792605193}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7608483258426259565
@@ -406,6 +407,7 @@ MonoBehaviour:
   _mapGenerator: {fileID: 8892195656276793281}
   _tilemapGenerator: {fileID: 4298409468063721732}
   _colliderGenerator: {fileID: 2751407031692250911}
+  _obstacleGenerator: {fileID: 1738315144105044236}
   _spawnPointer: {fileID: 3107051225014394517}
   _enemyGenerator: {fileID: 7885575499598354943}
   _elevatorGenerator: {fileID: 1685089514802943016}
@@ -614,6 +616,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e9be9032cb25b84b95a6b37622b87c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.BSPMapGenerator
+--- !u!1 &7649434556265740877
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4885696563635682277}
+  - component: {fileID: 1738315144105044236}
+  m_Layer: 0
+  m_Name: ObstacleGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4885696563635682277
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7649434556265740877}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6685694785550959528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1738315144105044236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7649434556265740877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6464141af5bc2fb4791b4571eee19ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapObstacleGenerator
 --- !u!1 &8119916062892030315
 GameObject:
   m_ObjectHideFlags: 0

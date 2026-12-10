@@ -27,3 +27,4 @@ MonoBehaviour:
   useRandomSeed: 1
   mapTileData: {fileID: 11400000, guid: 3984e2b43abb4fd4499136c2db0a6b80, type: 2}
   mapEnemyData: {fileID: 11400000, guid: 62c67cf2125d471419227c3fdd0c6703, type: 2}
+  mapObstacleData: {fileID: 11400000, guid: 9e73db1ba6b35704d88af4c2802f57be, type: 2}
