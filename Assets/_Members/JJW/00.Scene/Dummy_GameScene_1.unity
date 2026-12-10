@@ -468,11 +468,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &486387116 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3826366224530999112, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-  m_PrefabInstance: {fileID: 7641661260853568348}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &579581454
 GameObject:
   m_ObjectHideFlags: 0
@@ -2024,17 +2019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a86c52bf792416ea457939046b2b20c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.TestAgent
---- !u!114 &1679575629 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7396035385928307970, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-  m_PrefabInstance: {fileID: 7641661260853568348}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95e5f2c0d6c24c698267196f2227a082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.Stats.ComboStatApplier
+  elemental: 0
 --- !u!1 &1704540325
 GameObject:
   m_ObjectHideFlags: 0
@@ -2224,58 +2209,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1863013880
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1863013881}
-  - component: {fileID: 1863013882}
-  m_Layer: 6
-  m_Name: ComboChecker
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1863013881
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863013880}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 486387116}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1863013882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863013880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2c558d125ad44a595183334de278095, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.UI.PlayerComboSliderUI
-  comboApplier: {fileID: 1679575629}
-  baseComboTime: 5
-  decreaseInterval: 0.1
-  comboTimePer: 100
-  comboSlider: {fileID: 1784716096}
-  sliderMotion:
-    dur: 0.15
-    ease: 24
 --- !u!1001 &1905996159
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2770,6 +2703,10 @@ PrefabInstance:
       propertyPath: targetCamera
       value: 
       objectReference: {fileID: 1309883014}
+    - target: {fileID: 2554293019614424951, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: comboSlider
+      value: 
+      objectReference: {fileID: 1784716096}
     - target: {fileID: 7396035385928307970, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: <BaseApplyStats>k__BackingField.Array.size
       value: 3
@@ -2830,9 +2767,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1359740924685341870, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 895780379}
-    - targetCorrespondingSourceObject: {fileID: 3826366224530999112, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-      insertIndex: 0
-      addedObject: {fileID: 1863013881}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8364655869833384756, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       insertIndex: -1
