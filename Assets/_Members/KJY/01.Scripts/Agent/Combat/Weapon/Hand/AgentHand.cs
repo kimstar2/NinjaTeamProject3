@@ -55,11 +55,11 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         private void DetectHits()
         {
             attackOverlap.Detect();
-            var damage = new DamageData(2f, transform.right);
             for (int i = 0; i < attackOverlap.Count; i++)
             {
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable target) && _hitTargets.Add(target))
                 {
+                    var damage = new DamageData(2f, transform.right,target);
                     target.ApplyDamage(damage);
                     onHit?.Invoke();
                     OnAttackSuccess?.Invoke(damage);
