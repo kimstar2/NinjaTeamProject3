@@ -48,7 +48,7 @@ namespace _Members.KJY._01.Scripts.UI
             if (!IsDecrease || !_hasCombo || _removalCts != null || _sliderTween.IsActive()) return;
 
             _crtComboTime = Mathf.Max(0f, _crtComboTime - Time.deltaTime);
-            comboSlider.value = _crtComboTime > 0f ? _crtComboTime / baseComboTime : 0f;
+            comboSlider.value = _crtComboTime > 0f ? _crtComboTime / (baseComboTime - comboApplier.GetCombo() / comboTimePer) : 0f;
             if (_crtComboTime <= 0f)
                 RemoveModifiersAtIntervalAsync().Forget();
         }
@@ -68,7 +68,6 @@ namespace _Members.KJY._01.Scripts.UI
                     }
 
                     comboSlider.value = 1f;
-                    _sliderTween?.Kill();
                     _sliderTween = comboSlider.DOValue(0f,decreaseInterval);
                     await _sliderTween.ToUniTask(cancellationToken: token);
                 }

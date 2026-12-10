@@ -57,6 +57,12 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         {
             CanChange = true;
         }
+
+        private void OnDisable()
+        {
+            IsAttacking = false;
+            CanChange = true;
+        }
         
         private void HandleAttackSuccess(DamageData damageData)
         {

@@ -358,7 +358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44026edac547b49469c0906c010ba9ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Utils.Cam.PlayerMotionBlur
-  mode: 2
+  mode: 0
   cameraMovementIntensity: 1
 --- !u!1 &3437465252124839894
 GameObject:
@@ -409,12 +409,12 @@ MonoBehaviour:
   - statType: 2
     statModType: 0
     applyValue: 0.2
-  - statType: 6
-    statModType: 0
-    applyValue: 1
   - statType: 5
     statModType: 2
     applyValue: 0.1
+  - statType: 6
+    statModType: 0
+    applyValue: 1
   onAttackFeedback: {fileID: 6243283824915595336}
 --- !u!1 &3473372413209120695
 GameObject:
@@ -427,7 +427,7 @@ GameObject:
   - component: {fileID: 3153566637426700214}
   - component: {fileID: 5829338001804181659}
   - component: {fileID: 4579548435939799441}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AgentHitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -703,6 +703,58 @@ MonoBehaviour:
   zoomOut:
     dur: 1
     ease: 9
+--- !u!1 &5922630316259524505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7065641505185962496}
+  - component: {fileID: 2554293019614424951}
+  m_Layer: 6
+  m_Name: ComboChecker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7065641505185962496
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922630316259524505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3826366224530999112}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2554293019614424951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922630316259524505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2c558d125ad44a595183334de278095, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.UI.PlayerComboSliderUI
+  comboApplier: {fileID: 7396035385928307970}
+  baseComboTime: 1
+  decreaseInterval: 0.1
+  comboTimePer: 100
+  comboSlider: {fileID: 0}
+  sliderMotion:
+    dur: 0.15
+    ease: 24
 --- !u!1 &6305341405378204835
 GameObject:
   m_ObjectHideFlags: 0
@@ -1211,6 +1263,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7065641505185962496}
   - {fileID: 5375896661521979611}
   - {fileID: 3038798000975571756}
   m_Father: {fileID: 1359740924685341870}

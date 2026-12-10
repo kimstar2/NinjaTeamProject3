@@ -1,6 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Object.Detector;
-using Cysharp.Threading.Tasks;
+using _Members.KJY._01.Scripts.Utils;
 using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -10,23 +11,22 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 {
     public class AgentHand : MonoBehaviour
     {
-        [field:SerializeField] public bool IsRightHand {get; private set;}
-        [SerializeField , MinMaxRangeSlider(1f,10f)] private Vector2 attackRange;
+        [field: SerializeField] public bool IsRightHand { get; private set; }
+        [SerializeField, MinMaxRangeSlider(1f, 10f)] private Vector2 attackRange;
         [SerializeField] private BaseOverlap attackOverlap;
-        
-        [Header("Tween Setting")]   
-        [SerializeField] private float duration;
-        [SerializeField] private Ease raiseEase , returnEase;
+
+        [Header("Tween Setting")]
+        [SerializeField] private TweenMotion outwardMotion;
+        [SerializeField] private TweenMotion returnMotion;
 
         [Header("Event Setting")]
         [SerializeField] private UnityEvent onHit;
 
-        private bool _isAttacking;
-        private Vector2 _originPos;
+        private readonly HashSet<IDamageable> _hitTargets = new HashSet<IDamageable>();
+        private Vector3 _originPos;
         private Sequence _attackSequence;
-        
+
         public event Action<DamageData> OnAttackSuccess;
-        
         public event Action OnAttackMotionEnd;
         public event Action OnAttackEnd;
 
@@ -35,43 +35,44 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         public void Attack(Vector2 pos)
         {
             _attackSequence?.Kill();
-            _isAttacking = true;
-            
-            float posMagnitude = (pos - (Vector2)transform.position).magnitude;
-            
-            _attackSequence = DOTween.Sequence();
+            _hitTargets.Clear();
             transform.localPosition = _originPos;
-            _attackSequence.Append(transform.
-                DOLocalMove(Vector2.right * Mathf.Clamp(posMagnitude,attackRange.x,attackRange.y),duration)).
-                SetEase(raiseEase);
+            float distance = Vector2.Distance(pos, transform.position);
+            Vector3 end = Vector3.right * Mathf.Clamp(distance, attackRange.x, attackRange.y);
 
-            _attackSequence.AppendCallback(AttackTarget);
-            
-            _attackSequence.Append(transform.
-                DOLocalMove(_originPos ,duration)).
-                SetEase(returnEase).
-                OnComplete(() => OnAttackMotionEnd?.Invoke());
+            _attackSequence = DOTween.Sequence();
+            _attackSequence.Append(transform.DOLocalMove(end, outwardMotion.dur)
+                .SetEase(outwardMotion.ease)
+                .OnUpdate(DetectHits)
+                .OnComplete(() => OnAttackEnd?.Invoke()));
+            _attackSequence.Append(transform.DOLocalMove(_originPos, returnMotion.dur)
+                .SetEase(returnMotion.ease));
+            _attackSequence.OnComplete(() => OnAttackMotionEnd?.Invoke());
+
+            DetectHits();
         }
 
-        private void AttackTarget()
+        private void DetectHits()
         {
-            OnAttackEnd?.Invoke();
-            
             attackOverlap.Detect();
-            
-            float theta = transform.eulerAngles.z * Mathf.Deg2Rad;
-            Vector2 direction = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta));
-            
+            var damage = new DamageData(2f, transform.right);
             for (int i = 0; i < attackOverlap.Count; i++)
             {
-                if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
+                if (attackOverlap.Result[i].TryGetComponent(out IDamageable target) && _hitTargets.Add(target))
                 {
-                    var damage = new DamageData(2f, direction);
-                    damageable.ApplyDamage(damage);
+                    target.ApplyDamage(damage);
                     onHit?.Invoke();
                     OnAttackSuccess?.Invoke(damage);
                 }
             }
+        }
+
+        private void OnDisable()
+        {
+            _attackSequence?.Kill();
+            _attackSequence = null;
+            _hitTargets.Clear();
+            transform.localPosition = _originPos;
         }
     }
 }
