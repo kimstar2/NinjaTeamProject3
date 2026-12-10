@@ -1,10 +1,8 @@
-/*
-using System;
+using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using UnityEngine;
-using IDamageable = _Members.CJY.Scripts.IDamageable;
 
 public class EzrealAttack : MonoBehaviour
 {
@@ -12,10 +10,18 @@ public class EzrealAttack : MonoBehaviour
     [SerializeField] private float damage;
     private ComboStatApplier _comboStatApplier;
 
-    private void Awake()
+    private readonly HashSet<Collider2D> _hitColliders = new();
+
+    private void OnEnable()
     {
-        _comboStatApplier = owner.GetModule<ComboStatApplier>();
+        _hitColliders.Clear();
     }
+
+    private void Update()
+    {
+        OnEzralAttack();
+    }
+
 
     private void OnEzralAttack()
     {
@@ -25,12 +31,12 @@ public class EzrealAttack : MonoBehaviour
         {
             if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
             {
-                DamageData damageData = new DamageData(damage, Vector2.zero);
+                if (!_hitColliders.Add(attackOverlap.Result[i])) continue;
+                Vector2 dir  = (attackOverlap.Result[i].transform.position - transform.position).normalized;    
+                DamageData damageData = new DamageData(damage, dir);
                 damageable.ApplyDamage(damageData);
-                _comboStatApplier.ApplyCombo(damageData);
             }
         }
     }
-   
 }
-*/
+

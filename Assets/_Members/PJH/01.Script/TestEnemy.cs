@@ -10,12 +10,6 @@ namespace _Members.PJH._01.Script
 {
     public class TestEnemy : AbstractEnemy
     {
-        [SerializeField] private ChangeState stateEvent;
-        [SerializeField] private Transform _target;
-        
-        private ChangeState _myStateEvent;
-        
-        private BehaviorGraphAgent _agent;
         
         SkillModule _skillModule;
 
@@ -23,10 +17,7 @@ namespace _Members.PJH._01.Script
         {
             base.InitializeModules();
             _skillModule = GetModule<SkillModule>();
-            _agent = GetComponent<BehaviorGraphAgent>();
             
-            _myStateEvent = Instantiate(stateEvent);  
-            _agent.BlackboardReference.SetVariableValue("StateEvent", _myStateEvent);
         }
 
         protected override void HandleDead()
@@ -34,27 +25,12 @@ namespace _Members.PJH._01.Script
             Debug.Log("죽음");
         }
 
-        private void Update()
+        protected override void Update()
         {
-            if (Keyboard.current.yKey.wasPressedThisFrame && _skillModule.CanUseSkill)
-            {
-                _skillModule.Skill();
-
-            }
-
+            base.Update();
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 HandleDamageApplied(_damageData);
-            }
-            if (Keyboard.current.eKey.wasPressedThisFrame)
-            {
-                HealthCompo.TakeDamage(5);
-                
-            }
-
-            if (Keyboard.current.zKey.wasPressedThisFrame)
-            {
-                WeaponCompo.Attack(new AttackData(_target.position, true));
             }
         }
     }
