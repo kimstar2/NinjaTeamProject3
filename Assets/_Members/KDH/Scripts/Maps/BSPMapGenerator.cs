@@ -139,9 +139,7 @@ namespace _Members.KDH.Scripts.Map
             Vector2Int startVec = GetCenter(node.LeftNode);
             Vector2Int endVec = GetCenter(node.RightNode);
 
-            (Vector2Int start, Vector2Int end) = (startVec, endVec); // AI한테 이게 뭔지 물어봄
-                                                                     // 이건 Vector2Int를 두개를 담는 튜플임 사용할 떄는
-                                                                     // temp_hallway.Item1, temp_hallway.Item2 이런식으로 사용할 수 있음.
+            (Vector2Int start, Vector2Int end) = (startVec, endVec);
 
             CreateHallway(startVec, endVec);
 
@@ -194,7 +192,7 @@ namespace _Members.KDH.Scripts.Map
             _walls.Add(position);
         }
 
-        private void CreateHallway(Vector2Int start, Vector2Int end) // 길 잇는 법 AI한테 물어봄
+        private void CreateHallway(Vector2Int start, Vector2Int end)
         {
             int x = start.x;
 
@@ -271,35 +269,35 @@ namespace _Members.KDH.Scripts.Map
             return nearestNode;
         }
 
-        //private void OnDrawGizmos()
-        //{
-        //    foreach (var room in _rooms)
-        //    {
-        //        if (room.LeftNode == null && room.RightNode == null)
-        //        {
-        //            Gizmos.color = Color.green;
-        //        }
-        //        else
-        //        {
-        //            Gizmos.color = Color.cyan;
-        //        }
+        private void OnDrawGizmos()
+        {
+            foreach (var room in _rooms)
+            {
+                if (room.LeftNode == null && room.RightNode == null)
+                {
+                    Gizmos.color = Color.green;
+                }
+                else
+                {
+                    Gizmos.color = Color.cyan;
+                }
 
-        //        Gizmos.DrawCube(room.Room.center, new Vector3(room.Room.width, room.Room.height, 1));
-        //    }
+                Gizmos.DrawCube(room.Room.center, new Vector3(room.Room.width, room.Room.height, 1));
+            }
 
-        //    foreach (var road in _roads)
-        //    {
-        //        Gizmos.color = Color.cyan;
+            foreach (var road in _roads)
+            {
+                Gizmos.color = Color.cyan;
 
-        //        Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
-        //    }
+                Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
+            }
 
-        //    foreach (var wall in _walls)
-        //    {
-        //        Gizmos.color = Color.yellow;
+            foreach (var wall in _walls)
+            {
+                Gizmos.color = Color.yellow;
 
-        //        Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
-        //    }
-        //}
+                Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
+            }
+        }
     }
 }
