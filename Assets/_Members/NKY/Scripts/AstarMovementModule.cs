@@ -46,7 +46,7 @@ namespace _Members.NKY.Scripts
 
         private void FixedUpdate()
         {
-            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir.normalized * (MoveSpeed * _multi) + AddVelocity,
+            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir * (MoveSpeed * _multi) + AddVelocity,
                 acceleration * Time.fixedDeltaTime);
         }
         
