@@ -412,9 +412,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2554293019614424951, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3473372413209120695, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7396035385928307970, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8364655869833384756, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: m_Name
@@ -443,18 +451,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 687185748572476998, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: defaultWeapons.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3985727401143689178, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <MoveSpeed>k__BackingField
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
       objectReference: {fileID: 2141591007}
+    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: managedReferences[2278676351983551050].m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: managedReferences[2278676351983551051].m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: managedReferences[2278676351983551052].m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: managedReferences[2278676481933312674].m_Value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: _target
       value: 
       objectReference: {fileID: 2141591006}
+    - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <EnemyData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 0b344a90e0fbf384aa375390887df3c9, type: 2}
+    - target: {fileID: 8059269990134757773, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <BaseStats>k__BackingField.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.19
