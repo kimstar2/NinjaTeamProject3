@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolingListSO
   itemList:
   - {fileID: 11400000, guid: 7c2015839e470a842aa9a8fe7b282d53, type: 2}
+  - {fileID: 11400000, guid: 8beee5b6b5dc3304a859eb5892c45e12, type: 2}
+  - {fileID: 11400000, guid: 1abdb06fd16d4df4db5c45cf5c3464c8, type: 2}

@@ -13,8 +13,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
     {
         [field: SerializeField] public bool IsRightHand { get; private set; }
         [SerializeField, MinMaxRangeSlider(1f, 10f)] private Vector2 attackRange;
-        [SerializeField] private BaseOverlap attackOverlap;
-        // [SerializeField] private 
+        [SerializeField] private CircleOverlap attackOverlap;
+        [SerializeField] private float damage = 10f;
 
         [Header("Tween Setting")]
         [SerializeField] private TweenMotion outwardMotion;
@@ -23,9 +23,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         [Header("Event Setting")]
         [SerializeField] private UnityEvent onHit;
 
-        private readonly HashSet<IDamageable> _hitTargets = new HashSet<IDamageable>();
+        private readonly List<RaycastHit2D> _castHits = new List<RaycastHit2D>();
+        private Vector2 _previousCenter;
         private Vector3 _originPos;
-        private Sequence _attackSequence;
+        private Tween _motion;
 
         public event Action<DamageData> OnAttackSuccess;
         public event Action OnAttackMotionEnd;
@@ -35,44 +36,79 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
         public void Attack(Vector2 pos)
         {
-            _attackSequence?.Kill();
-            _hitTargets.Clear();
+            _motion?.Kill();
             transform.localPosition = _originPos;
             float distance = Vector2.Distance(pos, transform.position);
             Vector3 end = Vector3.right * Mathf.Clamp(distance, attackRange.x, attackRange.y);
 
-            _attackSequence = DOTween.Sequence();
-            _attackSequence.Append(transform.DOLocalMove(end, outwardMotion.dur)
+            _previousCenter = attackOverlap.TargetTransform.position;
+            _motion = transform.DOLocalMove(end, outwardMotion.dur)
                 .SetEase(outwardMotion.ease)
-                .OnUpdate(DetectHits)
-                .OnComplete(() => OnAttackEnd?.Invoke()));
-            _attackSequence.Append(transform.DOLocalMove(_originPos, returnMotion.dur)
-                .SetEase(returnMotion.ease));
-            _attackSequence.OnComplete(() => OnAttackMotionEnd?.Invoke());
+                .OnUpdate(CheckOutwardMotion);
 
-            DetectHits();
+            CheckOutwardMotion();
         }
 
-        private void DetectHits()
+        private void CheckOutwardMotion()
         {
+            Vector2 center = attackOverlap.TargetTransform.position;
+            IDamageable target = FindFirstTarget(center);
+            _previousCenter = center;
+            if (target == null && !_motion.IsComplete()) return;
+
+            _motion.Kill();
+            _motion = transform.DOLocalMove(_originPos, returnMotion.dur)
+                .SetEase(returnMotion.ease)
+                .OnComplete(() => OnAttackMotionEnd?.Invoke());
+
+            if (target != null)
+            {
+                var damageData = new DamageData(damage, transform.right, target);
+                target.ApplyDamage(damageData);
+                onHit?.Invoke();
+                OnAttackSuccess?.Invoke(damageData);
+            }
+            OnAttackEnd?.Invoke();
+        }
+
+        private IDamageable FindFirstTarget(Vector2 center)
+        {
+            Vector2 step = center - _previousCenter;
+            float distance = step.magnitude;
+            if (distance > 0f)
+            {
+                Vector2 direction = step / distance;
+                int count = attackOverlap.Cast(_previousCenter, direction, distance, _castHits);
+                for (int i = 0; i < count; i++)
+                {
+                    RaycastHit2D hit = _castHits[i];
+                    if (!TryGetTarget(hit.collider, out IDamageable target)) continue;
+
+                    Vector2 contactCenter = _previousCenter + direction * hit.distance;
+                    transform.position += (Vector3)(contactCenter - center);
+                    return target;
+                }
+                return null;
+            }
+
             attackOverlap.Detect();
             for (int i = 0; i < attackOverlap.Count; i++)
             {
-                if (attackOverlap.Result[i].TryGetComponent(out IDamageable target) && _hitTargets.Add(target))
-                {
-                    var damage = new DamageData(2f, transform.right,target);
-                    target.ApplyDamage(damage);
-                    onHit?.Invoke();
-                    OnAttackSuccess?.Invoke(damage);
-                }
+                if (TryGetTarget(attackOverlap.Result[i], out IDamageable target)) return target;
             }
+            return null;
+        }
+
+        private bool TryGetTarget(Collider2D col, out IDamageable target)
+        {
+            return col.TryGetComponent(out target) &&
+                (target.Owner == null || !transform.IsChildOf(target.Owner.transform));
         }
 
         private void OnDisable()
         {
-            _attackSequence?.Kill();
-            _attackSequence = null;
-            _hitTargets.Clear();
+            _motion?.Kill();
+            _motion = null;
             transform.localPosition = _originPos;
         }
     }

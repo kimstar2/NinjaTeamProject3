@@ -74,7 +74,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 
         private void HandleAttackSuccess(DamageData data)
         {
-            if (data.Target.Owner is {IsDead:true})
+            if (data.Target is { Owner: { IsDead: true } })
                 OnKillTarget?.Invoke(data);
             OnAttackSuccess?.Invoke();
             onAttacked?.Invoke(data);
