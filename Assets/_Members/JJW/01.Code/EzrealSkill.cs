@@ -13,6 +13,7 @@ namespace _Members.JJW._01.Code
         [SerializeField, Range(0f, 90f)] private float spreadAngle = 25f;
         [SerializeField] private Transform player;
         [SerializeField] private SpriteRenderer playerSprite;
+        private Animator _animator;
 
         private readonly Queue<Rigidbody2D> _availableBullets = new();
         private readonly List<(Rigidbody2D Bullet, float ReturnAt)> _activeBullets = new();
@@ -20,10 +21,16 @@ namespace _Members.JJW._01.Code
         private void Awake()
         {
             _playerController = GetComponentInParent<PlayerController>();
+            _animator = GetComponentInChildren<Animator>();
             for (int i = 0; i < 3; i++)
             {
                 _availableBullets.Enqueue(CreateBullet());
             }
+        }
+
+        public void EzrealCharge()
+        {
+            _animator.SetTrigger("EzrealCharge");
         }
 
         public void OnEzrealSkill()
