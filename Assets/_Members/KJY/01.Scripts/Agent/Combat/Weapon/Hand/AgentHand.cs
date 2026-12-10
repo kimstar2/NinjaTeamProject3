@@ -24,7 +24,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         
         private Vector2 _originPos;
         private Sequence _attackSequence;
-        public event Action OnAttackSuccess;
+        public event Action<DamageData> OnAttackSuccess;
         
         public event Action OnAttackMotionEnd;
         public event Action OnAttackEnd;
@@ -69,9 +69,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
             {
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
-                    damageable.ApplyDamage(new DamageData(2f,direction));
+                    var damage = new DamageData(2f, direction);
+                    damageable.ApplyDamage(damage);
                     onHit?.Invoke();
-                    OnAttackSuccess?.Invoke();
+                    OnAttackSuccess?.Invoke(damage);
                 }
             }
         }

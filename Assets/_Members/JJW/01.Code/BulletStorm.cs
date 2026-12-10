@@ -1,24 +1,31 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
+using _Members.KJY._01.Scripts.Player.Stats.Combo;
+using _TevLib.ModuleSystem;
+using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Members.JJW._01.Code
 {
-    public class BulletStorm : MonoBehaviour
+    public class BulletStorm : MonoModule
     {
-        private const float AttackInterval = 0.4f;
-        private const float StormDuration = 7f;
+        [field:SerializeField] public float AttackInterval { get; private set; }= 0.4f;
+        [field: SerializeField] public float StormDuration { get; private set; } = 7f;
 
         [SerializeField] private BaseOverlap attackOverlap;
         [SerializeField] private GameObject bulletStormEffect;
         [SerializeField] private float damage;
-
+        
         private float _duration;
         private float _damageDuration;
+        private ComboStatApplier _comboStatApplier;
 
-        private void Awake()
+        public override void Init(ModuleOwner owner)
         {
+            base.Init(owner);
             bulletStormEffect.SetActive(false);
+            _comboStatApplier = owner.GetModule<ComboStatApplier>();
         }
 
         public void OnBulletStorm()
@@ -67,8 +74,9 @@ namespace _Members.JJW._01.Code
             {
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
-                    damageable.ApplyDamage(new DamageData(damage, Vector2.zero));
-                    Debug.Log("F");
+                    DamageData damageData = new DamageData(damage, Vector2.zero);
+                    damageable.ApplyDamage(damageData);
+                    _comboStatApplier.ApplyCombo(damageData);
                 }
             }
         }

@@ -138,17 +138,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer.RazerAttack
   startAttackPosition: {fileID: 5333193590839546765}
-  razerPrefab: {fileID: 4765160484853180644, guid: c0e2f85335ba90c498923ed4710e390a, type: 3}
+  beamItem: {fileID: 11400000, guid: 7c2015839e470a842aa9a8fe7b282d53, type: 2}
   scale: 12
   attackOverlap: {fileID: 6431383743050052732}
   wallLayers:
     serializedVersion: 2
     m_Bits: 512
   damageRange: {x: 2, y: 6}
-  widthRange: {x: 0.12, y: 0.5}
+  widthRange: {x: 0.15, y: 0.5}
   fadeMotion:
-    dur: 0.18
-    ease: 6
+    dur: 1
+    ease: 9
   impulseSource: {fileID: 5500279523334825971}
   impulseForce: 1.5
 --- !u!1 &3600343343164631126
@@ -203,7 +203,7 @@ MonoBehaviour:
   maxChargingTime: 3
   minChargingTime: 0.25
   chargeIndicator: {fileID: 4103558179767913669}
-  chargedColor: {r: 0.25, g: 0.9, b: 1, a: 1}
+  chargedColor: {r: 1, g: 0.25098038, b: 0.29373425, a: 1}
   onStartCharging:
     m_PersistentCalls:
       m_Calls: []

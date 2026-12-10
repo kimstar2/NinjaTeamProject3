@@ -41,9 +41,7 @@ namespace _Members.KJY._01.Scripts.UI
             if (increased && isActiveAndEnabled && increaseFeedback != null)
             {
                 if (increaseFeedback.IsPlaying)
-                {
                     increaseFeedback.StopFeedbacks();
-                }
 
                 increaseFeedback.PlayFeedbacks();
             }

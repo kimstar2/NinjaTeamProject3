@@ -1,15 +1,21 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Stat;
+using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Player.Stats.Combo
 {
-    public class ComboStatApplier : MonoModule , IAfterInitModule
+    public class ComboStatApplier : MonoModule , IAfterInitModule , IDamageData
     {
         [field:SerializeField] public List<BaseApplyStat> BaseApplyStats { get; private set; } = new();
+        [SerializeField] private FeedbackPlayer onAttackFeedback;
         private readonly Dictionary<StatType,List<StatModifier>> _appliedStats = new();
+        
+        public event Action<DamageData> OnDamageData;
         
         #region Compo
 
@@ -31,16 +37,16 @@ namespace _Members.KJY._01.Scripts.Player.Stats.Combo
         
         public void AfterInit()
         {
-            _weaponHandler.OnAttackSuccess += HandleAttackSuccess;
+            _weaponHandler.OnAttackSuccess += ApplyCombo;
         }
         
         private void OnDestroy()
         {
-            _weaponHandler.OnAttackSuccess -= HandleAttackSuccess;
+            _weaponHandler.OnAttackSuccess -= ApplyCombo;
             ClearModifiers();
         }
         
-        private void HandleAttackSuccess()
+        public void ApplyCombo()
         {
             foreach (var applyStat in BaseApplyStats)
             {
@@ -51,6 +57,12 @@ namespace _Members.KJY._01.Scripts.Player.Stats.Combo
                 _appliedStats[applyStat.statType].Add(mod);
                 stat.AddModifier(mod);
             }
+            onAttackFeedback.PlayAllFeedback();
+        }     
+        public void ApplyCombo(DamageData damageData)
+        {
+            ApplyCombo();
+            OnDamageData?.Invoke(damageData);
         }
 
         private void ClearModifiers()
@@ -65,6 +77,6 @@ namespace _Members.KJY._01.Scripts.Player.Stats.Combo
             }
             _appliedStats.Clear();
         }
-        
+
     }
 }

@@ -70,7 +70,7 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
 
         private void HandleHealthChanged(float health)
         {
-            if (health == _previousHealth)
+            if (Mathf.Approximately(health, _previousHealth))
                 return;
 
             float lostHealth = Mathf.Max(0f, _previousHealth - health);
