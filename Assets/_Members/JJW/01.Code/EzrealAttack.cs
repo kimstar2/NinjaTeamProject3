@@ -12,6 +12,11 @@ public class EzrealAttack : MonoBehaviour
 
     private readonly HashSet<Collider2D> _hitColliders = new();
 
+    public void SetComboStatApplier(ComboStatApplier comboStatApplier)
+    {
+        _comboStatApplier = comboStatApplier;
+    }
+
     private void OnEnable()
     {
         _hitColliders.Clear();
@@ -33,8 +38,10 @@ public class EzrealAttack : MonoBehaviour
             {
                 if (!_hitColliders.Add(attackOverlap.Result[i])) continue;
                 Vector2 dir  = (attackOverlap.Result[i].transform.position - transform.position).normalized;    
-                DamageData damageData = new DamageData(damage, dir);
+                DamageData damageData = new DamageData(damage, dir, damageable);
                 damageable.ApplyDamage(damageData);
+                if (_comboStatApplier != null)
+                    _comboStatApplier.ApplyCombo(damageData);
             }
         }
     }
