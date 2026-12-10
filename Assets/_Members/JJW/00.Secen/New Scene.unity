@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976afea7eb5eb434580c845c14dd14f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EzrealSkill
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: -4851592274469303681, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
   speed: 25
   lifetime: 4
   spreadAngle: 25
@@ -1294,63 +1294,6 @@ PrefabInstance:
       addedObject: {fileID: 481842965}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae75c8b4fb549d74d941ed17fc41cdf3, type: 3}
---- !u!1001 &113314542611553509
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6838323307723373980, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8711796952338455580, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-      propertyPath: m_Name
-      value: TestEzBullet
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
 --- !u!212 &229671992735175868
 SpriteRenderer:
   serializedVersion: 2
@@ -2220,4 +2163,3 @@ SceneRoots:
   - {fileID: 6903542305572800601}
   - {fileID: 2137777452}
   - {fileID: 844027659}
-  - {fileID: 113314542611553509}
