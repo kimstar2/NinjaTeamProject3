@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace _Members.KDH.Scripts.Map
 {
@@ -37,6 +38,7 @@ namespace _Members.KDH.Scripts.Map
             _colliderGenerator.SetCollider();
             _spawnPointer.PlayerSpawn(_mapGenerator);
             _enemyGenerator.SpawnEnemies(_mapGenerator);
+            _enemyGenerator.ApplyMap(_tilemapGenerator);
             _obstacleGenerator.GenerateObstables();
         }
 

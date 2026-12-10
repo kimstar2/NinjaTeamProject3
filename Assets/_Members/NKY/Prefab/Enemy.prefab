@@ -39,6 +39,7 @@ Transform:
   - {fileID: 4571043150536719349}
   - {fileID: 6021352606920805981}
   - {fileID: 4984392411592227490}
+  - {fileID: 2579200221937633803}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7800789418321718268
@@ -204,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed83731ceb204fc0b3e980bffca2a6a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
-  bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
+  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
 --- !u!1 &3799623512871760154
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,10 +250,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef510ee6c88440b94d9e3801bf2f4d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
-  attackSuccessFeedback: {fileID: 0}
   firstWeapon: 3
   defaultWeapons:
   - {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
+  onAttacked:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &4908032561510899751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2579200221937633803}
+  - component: {fileID: 7586470082768081611}
+  m_Layer: 0
+  m_Name: test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2579200221937633803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4908032561510899751}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.105669975, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407074427676631617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7586470082768081611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4908032561510899751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e50a1022c8b4480898720fc7e4b7fe36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
+  <GroundMap>k__BackingField: {fileID: 0}
+  <ObstaclesMap>k__BackingField: {fileID: 0}
+  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
+  isDrawGizmo: 1
+  isCornerCheck: 1
+  nodeColor: {r: 0, g: 0, b: 0, a: 0}
+  edgeColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &5618434734103789844
 GameObject:
   m_ObjectHideFlags: 0

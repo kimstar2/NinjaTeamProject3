@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _Members.KDH.Scripts.Maps
+namespace _Members.KDH.Scripts.Map
 {
     [CreateAssetMenu(fileName = "ObstacleData", menuName = "KDH/Map/Obstacle Data", order = 0)]
     public class MapObstacleDataSO : ScriptableObject

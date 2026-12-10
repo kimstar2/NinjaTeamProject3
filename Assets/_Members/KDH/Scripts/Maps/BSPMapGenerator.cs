@@ -269,35 +269,35 @@ namespace _Members.KDH.Scripts.Map
             return nearestNode;
         }
 
-        private void OnDrawGizmos()
-        {
-            foreach (var room in _rooms)
-            {
-                if (room.LeftNode == null && room.RightNode == null)
-                {
-                    Gizmos.color = Color.green;
-                }
-                else
-                {
-                    Gizmos.color = Color.cyan;
-                }
+        //private void OnDrawGizmos()
+        //{
+        //    foreach (var room in _rooms)
+        //    {
+        //        if (room.LeftNode == null && room.RightNode == null)
+        //        {
+        //            Gizmos.color = Color.green;
+        //        }
+        //        else
+        //        {
+        //            Gizmos.color = Color.cyan;
+        //        }
 
-                Gizmos.DrawCube(room.Room.center, new Vector3(room.Room.width, room.Room.height, 1));
-            }
+        //        Gizmos.DrawCube(room.Room.center, new Vector3(room.Room.width, room.Room.height, 1));
+        //    }
 
-            foreach (var road in _roads)
-            {
-                Gizmos.color = Color.cyan;
+        //    foreach (var road in _roads)
+        //    {
+        //        Gizmos.color = Color.cyan;
 
-                Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
-            }
+        //        Gizmos.DrawCube(new Vector3(road.x + 0.5f, road.y + 0.5f, 0), Vector3.one);
+        //    }
 
-            foreach (var wall in _walls)
-            {
-                Gizmos.color = Color.yellow;
+        //    foreach (var wall in _walls)
+        //    {
+        //        Gizmos.color = Color.yellow;
 
-                Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
-            }
-        }
+        //        Gizmos.DrawCube(new Vector3(wall.x + 0.5f, wall.y + 0.5f, 0), Vector3.one);
+        //    }
+        //}
     }
 }

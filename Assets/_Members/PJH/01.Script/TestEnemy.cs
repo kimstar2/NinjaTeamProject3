@@ -40,5 +40,10 @@ namespace _Members.PJH._01.Script
                 WeaponCompo.Attack(new AttackData(_target.position, true));
             }
         }
+
+        public void SetTarget(Transform trm)
+        {
+            _target = trm;
+        }
     }
 }

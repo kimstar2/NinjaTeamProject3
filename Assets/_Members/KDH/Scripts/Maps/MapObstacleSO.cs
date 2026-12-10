@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace _Members.KDH.Scripts.Maps
+namespace _Members.KDH.Scripts.Map
 {
     [CreateAssetMenu(fileName = "MapObstacleSetting", menuName = "KDH/Map/MapObstacleSetting")]
     public class MapObstacleSO : ScriptableObject

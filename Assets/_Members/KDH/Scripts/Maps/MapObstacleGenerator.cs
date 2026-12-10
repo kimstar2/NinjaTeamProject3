@@ -1,4 +1,4 @@
-using _Members.KDH.Scripts.Maps;
+using _Members.KDH.Scripts.Map;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

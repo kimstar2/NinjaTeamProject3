@@ -244,8 +244,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 795f4a43827f2774f971628624571c9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TilemapGenerator
-  _floorTilemap: {fileID: 2278066388179804236}
-  _wallTilemap: {fileID: 5844639794888879006}
+  <FloorTilemap>k__BackingField: {fileID: 2278066388179804236}
+  <WallTilemap>k__BackingField: {fileID: 5844639794888879006}
 --- !u!1 &2962009352623704359
 GameObject:
   m_ObjectHideFlags: 0
