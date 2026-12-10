@@ -7,11 +7,19 @@ namespace _Members.PJH._01.Script.Skill
 {
     public abstract class AbstractSkill : MonoBehaviour, IPoolable
     {
+        [Header("Skill Info")]
         [field:SerializeField] public SkillDataSO SkillData { get; private set; }
         [field: SerializeField] public PoolItemSO Item {get; private set;} 
+        
         protected Animator animator;
         
-        private void Awake()
+        [Header("Radius Color")]
+        [field: SerializeField] public Color BaseColor {get; private set;}
+        [field: SerializeField] public Color MaxColor {get; private set;}
+        
+        
+        
+        protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
         }
