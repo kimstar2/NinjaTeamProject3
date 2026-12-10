@@ -69,7 +69,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         private void HandleAttackSuccess()
         {
             OnAttackSuccess?.Invoke();
-            //attackSuccessFeedback.PlayAllFeedback();
+            attackSuccessFeedback.PlayAllFeedback();
         }
 
         public void Attack(AttackData attackData)
