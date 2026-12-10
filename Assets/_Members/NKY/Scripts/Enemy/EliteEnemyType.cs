@@ -1,6 +1,6 @@
 ﻿namespace _Members.NKY.Scripts.Enemy
 {
-    public enum EliteEnemyType
+    public enum EliteEnemyElemental
     {
         Cybertic,
         Gun,
