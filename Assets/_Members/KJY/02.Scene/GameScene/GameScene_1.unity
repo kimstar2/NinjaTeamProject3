@@ -1703,9 +1703,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.UI.PlayerComboSliderUI
   comboApplier: {fileID: 1679575629}
-  baseComboTime: 1
+  baseComboTime: 5
   decreaseInterval: 0.1
-  _crtComboTime: 0
+  comboTimePer: 100
   comboSlider: {fileID: 1784716096}
   sliderMotion:
     dur: 0.15

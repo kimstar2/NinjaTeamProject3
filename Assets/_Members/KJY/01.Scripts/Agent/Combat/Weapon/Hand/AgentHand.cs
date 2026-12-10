@@ -20,25 +20,22 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
         [Header("Event Setting")]
         [SerializeField] private UnityEvent onHit;
-        
-        
+
+        private bool _isAttacking;
         private Vector2 _originPos;
         private Sequence _attackSequence;
+        
         public event Action<DamageData> OnAttackSuccess;
         
         public event Action OnAttackMotionEnd;
         public event Action OnAttackEnd;
 
-        private void Awake()
-        {
-            _originPos = transform.localPosition;
-        }
-
-        public void Init() { }
+        private void Awake() => _originPos = transform.localPosition;
 
         public void Attack(Vector2 pos)
         {
             _attackSequence?.Kill();
+            _isAttacking = true;
             
             float posMagnitude = (pos - (Vector2)transform.position).magnitude;
             
