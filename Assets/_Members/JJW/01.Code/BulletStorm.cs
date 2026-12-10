@@ -20,6 +20,7 @@ namespace _Members.JJW._01.Code
         private float _duration;
         private float _damageDuration;
         private ComboStatApplier _comboStatApplier;
+        
 
         public override void Init(ModuleOwner owner)
         {

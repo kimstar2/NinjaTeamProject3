@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6838323307723373980}
   - component: {fileID: 874586110096350410}
   - component: {fileID: -4851592274469303681}
-  - component: {fileID: 8597720172415585964}
+  - component: {fileID: -6970622742692885221}
   m_Layer: 0
   m_Name: TestEzBullet
   m_TagString: Untagged
@@ -120,40 +120,36 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!70 &8597720172415585964
-CapsuleCollider2D:
+--- !u!114 &-6970622742692885221
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8711796952338455580}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.6790371, y: 0.058192004}
-  m_Size: {x: 1.3646706, y: 5.2061486}
-  m_Direction: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bec1a03e8be449c58200f1059c79e9a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Object.Detector.BoxOverlap
+  <TargetTransform>k__BackingField: {fileID: 6838323307723373980}
+  <ContactFilter>k__BackingField:
+    useTriggers: 1
+    useLayerMask: 1
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 384
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  <MaxCount>k__BackingField: 0
+  useDebug: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  boxSize: {x: 5, y: 2.5}
+  angle: 0
+  collectAll: 0
