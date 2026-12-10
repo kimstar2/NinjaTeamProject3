@@ -164,6 +164,8 @@ MonoBehaviour:
   speed: 25
   lifetime: 4
   spreadAngle: 25
+  player: {fileID: 1296665562}
+  playerSprite: {fileID: 1984407945}
 --- !u!114 &291491213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -714,9 +716,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.AfterimageTrailJJW
   source: {fileID: 1984407945}
   afterimageMaterial: {fileID: 2100000, guid: 160ad681de17c7946a2b6a1c0bda0e0b, type: 2}
-  emissionDuration: 8
-  spawnInterval: 0.1
-  lifetime: 2
+  emissionDuration: 7
+  spawnInterval: 0.07
+  lifetime: 1
   poolSize: 30
   minDistance: 0.08
   colorOverLifetime:

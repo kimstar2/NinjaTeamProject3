@@ -25,6 +25,7 @@ namespace _Members.KJY._01.Scripts.Player
         public IDash Dasher {get; private set;}
         public Camera Camera { get; private set; }
         public AgentStats AgentStats { get; private set; }
+        public Vector2 AimDirection => (Vector2)_mPosDir;
 
         private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
