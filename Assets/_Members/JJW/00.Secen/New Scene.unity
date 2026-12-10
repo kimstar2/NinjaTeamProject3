@@ -2051,9 +2051,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef510ee6c88440b94d9e3801bf2f4d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
-  attackSuccessFeedback: {fileID: 0}
   firstWeapon: 0
   defaultWeapons: []
+  onAttacked:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7474025347922565439
 GameObject:
   m_ObjectHideFlags: 0
