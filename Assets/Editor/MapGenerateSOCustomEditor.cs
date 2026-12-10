@@ -21,7 +21,7 @@ namespace _Members.KDH.Scripts.Map
             EditorGUILayout.PropertyField(serializedObject.FindProperty("maxRandomSize"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("useRandomSeed"));
             
-            if (randomSeed.boolValue)
+            if (!randomSeed.boolValue)
             {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("seed"));
             }

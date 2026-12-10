@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e3bd6b1d2cacf140aaa2bd2c1e96cd4, type: 3}
   m_Name: TestMapObstacle1
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Maps.MapObstacleSO
-  countEachRoom: 3
+  countEachRoom: 2
   obstacles:
   - {fileID: 11400000, guid: 4a7de86192f81a847a454c04d22fd789, type: 2}
   - {fileID: 11400000, guid: 2a5a6b7ca7226f04baaaad83a0825d2e, type: 2}

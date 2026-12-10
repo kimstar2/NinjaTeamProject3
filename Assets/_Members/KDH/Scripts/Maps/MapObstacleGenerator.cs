@@ -28,20 +28,21 @@ namespace _Members.KDH.Scripts.Map
             {
                 if (room.LeftNode != null || room.RightNode != null) continue;
 
-                MapObstacleDataSO data = RandomGetObstacle();
-                int w = data.width;
-                int h = data.height;
-
-                int minX = room.Room.xMin, maxX = room.Room.xMax - w;
-                int minY = room.Room.yMin, maxY = room.Room.yMax - h;
-                if (maxX < minX || maxY < minY) continue;
-
                 var used = new HashSet<Vector2Int>();
                 int cnt = 0, tries = 0;
                 int maxTries = room.Room.width * room.Room.height * 2;
-
+                
                 while (cnt < _mapObstacleData.countEachRoom && tries++ < maxTries)
                 {
+                    MapObstacleDataSO data = RandomGetObstacle();
+                    int w = data.width;
+                    int h = data.height;
+
+                    int minX = room.Room.xMin, maxX = room.Room.xMax - w;
+                    int minY = room.Room.yMin, maxY = room.Room.yMax - h;
+
+                    if (maxX < minX || maxY < minY) continue;
+
                     var cell = new Vector2Int(Random.Range(minX, maxX + 1), Random.Range(minY, maxY + 1));
 
                     if (!CanInstall(cell, w, h, used)) continue;

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600129a78c0ad4b4282e92506171fd8d, type: 3}
   m_Name: TestObstacle1
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Maps.ObstacleData
-  width: 1
-  height: 1
+  width: 3
+  height: 3
   go: {fileID: 9051930338671431549, guid: b3816bbe3487d734696059985f315b32, type: 3}
