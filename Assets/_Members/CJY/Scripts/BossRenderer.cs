@@ -1,18 +1,14 @@
-﻿using System;
-using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using UnityEngine;
 
 namespace _Members.CJY.Scripts
 {
     public class BossRenderer : MonoBehaviour
     {
-        private SpriteRenderer _renderer;
         private Transform _parent;
 
         private void Awake()
         {
-            _renderer = GetComponent<SpriteRenderer>();
-            _parent = GetComponentInParent<Transform>();
+            _parent = transform.parent != null ? transform.parent : transform;
         }
 
         public void Flip(Vector2 flipDir)

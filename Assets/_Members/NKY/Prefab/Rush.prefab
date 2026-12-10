@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Attack.WeaponRush
   <WeaponRenderer>k__BackingField: []
-  rushSpeed: 10
+  dashEase: 9
+  rushChargeRate: 0.5
+  rushForce: 300
   rushDuration: 0.6
-  stunRate: 0.7
-  rushChargeRate: 0.8
+  stunRate: 0.2
