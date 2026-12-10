@@ -158,14 +158,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Hand.AgentHand
   <IsRightHand>k__BackingField: 1
-  attackRange: {x: 1, y: 2}
+  attackRange: {x: 1, y: 6.165804}
   attackOverlap: {fileID: 8969211085109685915}
   outwardMotion:
     dur: 0.1
-    ease: 15
+    ease: 27
   returnMotion:
-    dur: 0.1
-    ease: 1
+    dur: 0.5
+    ease: 9
   onHit:
     m_PersistentCalls:
       m_Calls:
@@ -288,14 +288,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Hand.AgentHand
   <IsRightHand>k__BackingField: 0
-  attackRange: {x: 1, y: 2}
+  attackRange: {x: 1, y: 6.165804}
   attackOverlap: {fileID: 7184662665467854001}
   outwardMotion:
     dur: 0.1
-    ease: 15
+    ease: 27
   returnMotion:
-    dur: 0.1
-    ease: 1
+    dur: 0.5
+    ease: 9
   onHit:
     m_PersistentCalls:
       m_Calls:

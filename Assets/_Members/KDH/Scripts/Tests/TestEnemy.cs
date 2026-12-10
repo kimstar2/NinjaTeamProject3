@@ -1,27 +1,28 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
 using System;
+using _Members.KJY._01.Scripts.Agent;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class TestEnemy : MonoBehaviour, IDamageable
+    public class TestEnemy : AbstractAgent
     {
         [SerializeField] private float health = 100f;
         [SerializeField] private LayerMask targetLayer;
         [SerializeField] private float detectRange;
         [SerializeField] private float speed;
 
+        public AbstractAgent Owner { get; protected set; }
         public event Action<DamageData> OnDamage;
         public event Action<DamageData> OnDead;
-        public bool IsDead => health <= 0;
 
         private Rigidbody2D _rbCompo;
 
-        private void Awake()
-        {
-            _rbCompo = GetComponent<Rigidbody2D>();
-        }
+        // private void Awake()
+        // {
+            // _rbCompo = GetComponent<Rigidbody2D>();
+        // }
 
         private void FixedUpdate()
         {
