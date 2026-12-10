@@ -14,6 +14,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         [field: SerializeField] public bool IsRightHand { get; private set; }
         [SerializeField, MinMaxRangeSlider(1f, 10f)] private Vector2 attackRange;
         [SerializeField] private BaseOverlap attackOverlap;
+        [SerializeField] private 
 
         [Header("Tween Setting")]
         [SerializeField] private TweenMotion outwardMotion;
