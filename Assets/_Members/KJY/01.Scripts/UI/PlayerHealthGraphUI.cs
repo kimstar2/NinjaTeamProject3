@@ -95,7 +95,7 @@ namespace _Members.KJY._01.Scripts.UI
             Material material = diff > 0 ? damagedMaterial : healMaterial;
             
             graphLine.material = material;
-            valueTMP.SetText($"{-diff}");
+            valueTMP.SetText($"{-diff:F2}");
 
             foreach (UIEffect uiEffect in textUiEffects)
                 uiEffect.color = material.color;

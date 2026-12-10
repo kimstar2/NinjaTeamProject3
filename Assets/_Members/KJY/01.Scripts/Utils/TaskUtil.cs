@@ -8,7 +8,7 @@ namespace _Members.KJY._01.Scripts.Utils
     {
         public static void KillToken(this CancellationTokenSource cts)
         {
-            cts.Cancel();
+                cts.Cancel();
             cts.Dispose();
             
         }   
