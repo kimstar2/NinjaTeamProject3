@@ -2,10 +2,7 @@ using System;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
-using _Members.KJY._01.Scripts.Player.Stats;
-using _Members.KJY._01.Scripts.Stat;
 using MoreMountains.Feedbacks;
-using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,28 +10,19 @@ namespace _Members.NKY.Scripts.Enemy
 {
     public abstract class AbstractEnemy : AbstractAgent
     {
-        [field:SerializeField] public EnemyDataSo EnemyData {get; private set;}
         [SerializeField] private MMF_Player hitFlash;
-        [SerializeField] private ChangeState stateEvent;
         
-        
-        public AgentStats StatsCompo { get; private set; }
         public AstarMovementModule MoveCompo { get; private set; }
         public AgentWeaponHandler WeaponCompo {get; private set;}
-        public BehaviorGraphAgent AgentGraphCompo {get; private set;}
-        
         protected DamageData _damageData = new DamageData(1, Vector2.zero);
-        private ChangeState _myStateEvent;
-        
-        private StatUnit _speedStat;
-        
+
 
         protected override void InitializeModules()
         {
             base.InitializeModules();
-            StatsCompo = GetModule<AgentStats>();
             MoveCompo = GetModule<AstarMovementModule>();
             WeaponCompo = GetModule<AgentWeaponHandler>();
+<<<<<<< HEAD
             AgentGraphCompo = GetComponent<BehaviorGraphAgent>();
             
             Init();
@@ -66,6 +54,8 @@ namespace _Members.NKY.Scripts.Enemy
             StatsCompo.Add(StatType.AttackSpeed, new StatUnit(EnemyData.attackCooldown));
             
             StatsCompo.TryGetStat(StatType.Speed, out _speedStat);
+=======
+>>>>>>> parent of 617260c (save)
         }
 
         protected override void HandleDamageApplied(DamageData dmgData)
@@ -74,12 +64,6 @@ namespace _Members.NKY.Scripts.Enemy
 
             if (hitFlash == null) return;
             hitFlash.PlayFeedbacks();
-        }
-
-        protected virtual void Update()
-        {
-            if(_speedStat != null)
-                MoveCompo.SetSpeed(_speedStat.Value);
         }
     }
 }
