@@ -86,14 +86,11 @@ namespace _Members.NKY.Scripts.Enemy
         
         protected override void HandleDead()
         {
-            Debug.Log("죽음");
-            /*AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
             AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
-                out BlackboardVariable<EnemyState> state);
-            
-            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out BlackboardVariable<ChangeState> evt);
-            Debug.Log(ReferenceEquals(evt.Value, _myStateEvent));
-            evt.Value.SendEventMessage(state.Value);*/
+                out EnemyState state);
+            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
+            evt.SendEventMessage(state);
 
         }
 
