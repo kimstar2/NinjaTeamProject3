@@ -12,6 +12,8 @@ namespace _Members.KJY._01.Scripts.Stat
     {
         public bool useDebug;
         public float baseValue;
+        public float minValue;
+        public float maxValue;
         
         protected float _value;
         
@@ -22,7 +24,7 @@ namespace _Members.KJY._01.Scripts.Stat
                 if (IsDirty || !Mathf.Approximately(baseValue, LastBaseValue)) // 변경 요청 혹은 베이스 밸류가 다를때
                 {
                     LastBaseValue = baseValue;
-                    _value = CalculateFinalValue();
+                    _value = Mathf.Clamp(CalculateFinalValue(),minValue, maxValue);
                     IsDirty = false;
                 }
                 return _value; 

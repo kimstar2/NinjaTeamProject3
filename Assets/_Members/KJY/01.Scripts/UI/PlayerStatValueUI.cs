@@ -9,6 +9,7 @@ namespace _Members.KJY._01.Scripts.UI
 {
     public class PlayerStatValueUI : MonoBehaviour
     {
+        [SerializeField] private bool useF2;
         [SerializeField] private MonoTMP statValueTMP;
         [SerializeField] private AgentStats targetStat;
         [SerializeField] private StatType statType;
@@ -37,7 +38,7 @@ namespace _Members.KJY._01.Scripts.UI
             float value = _statUnit.Value;
             bool increased = value > _previousValue;
             _previousValue = value;
-            statValueTMP.SetText($"{value}");
+            statValueTMP.SetText(useF2 ? $"{value:F2}" : $"{value}");
             if (increased && isActiveAndEnabled && increaseFeedback != null)
             {
                 if (increaseFeedback.IsPlaying)

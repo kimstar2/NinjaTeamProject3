@@ -574,7 +574,7 @@ GameObject:
   m_Component:
   - component: {fileID: 860540297974700751}
   - component: {fileID: 1385210779829836035}
-  m_Layer: 6
+  m_Layer: 1
   m_Name: OuterLit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -623,7 +623,7 @@ MonoBehaviour:
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
-  m_NormalMapQuality: 2
+  m_NormalMapQuality: 1
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 0.75
@@ -986,7 +986,7 @@ GameObject:
   m_Component:
   - component: {fileID: 217669612673618552}
   - component: {fileID: 1952706243341563472}
-  m_Layer: 6
+  m_Layer: 1
   m_Name: InnerLit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1035,7 +1035,7 @@ MonoBehaviour:
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
-  m_NormalMapQuality: 2
+  m_NormalMapQuality: 1
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 0.75
@@ -1240,6 +1240,7 @@ MonoBehaviour:
   baseComboTime: 5
   decreaseInterval: 0.1
   comboTimePer: 15
+  minComboTime: 0.75
   comboSlider: {fileID: 0}
   sliderMotion:
     dur: 0.15
@@ -1381,9 +1382,12 @@ MonoBehaviour:
   groupRect: {fileID: 0}
   rotRect: {fileID: 0}
   containerPrefab: {fileID: 271579200701076246, guid: c5abbcdeef38a1141855490c0a6a7eb2, type: 3}
-  changeTween:
-    dur: 0.5
-    ease: 24
+  enterChangeTween:
+    dur: 0.25
+    ease: 3
+  exitChangeTween:
+    dur: 0.75
+    ease: 9
 --- !u!1 &8364655869833384756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1693,22 +1697,32 @@ MonoBehaviour:
     stat:
       useDebug: 0
       baseValue: 100
+      minValue: 0
+      maxValue: 0
   - statType: 0
     stat:
       useDebug: 0
       baseValue: 100
+      minValue: 0
+      maxValue: 100
   - statType: 2
     stat:
       useDebug: 0
       baseValue: 12
+      minValue: 0
+      maxValue: 50
   - statType: 5
     stat:
       useDebug: 0
       baseValue: 0.1
+      minValue: 0
+      maxValue: 1.5
   - statType: 6
     stat:
       useDebug: 0
       baseValue: 0
+      minValue: 0
+      maxValue: Infinity
 --- !u!1 &8591347419456557695
 GameObject:
   m_ObjectHideFlags: 0
