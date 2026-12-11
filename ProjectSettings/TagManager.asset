@@ -26,7 +26,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - Laser
   - 
   - 
   - 
@@ -38,6 +38,15 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Floor
+    uniqueID: 2211949541
+    locked: 0
+  - name: Obstacle
+    uniqueID: 2620929403
+    locked: 0
+  - name: Wall
+    uniqueID: 3835354499
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

@@ -28,7 +28,7 @@ namespace _Members.KDH.Scripts.Map
             _mapGenerator.Init(_mapData);
             _tilemapGenerator.Init(_mapData.mapTileData);
             _enemyGenerator.Init(_mapData.mapEnemyData);
-            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, _mapData.mapObstacleData);
+            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, _mapData.mapObstacleData, _tilemapGenerator);
         }
 
         private void MapGenerate()
@@ -38,13 +38,13 @@ namespace _Members.KDH.Scripts.Map
             _colliderGenerator.SetCollider();
             _spawnPointer.PlayerSpawn(_mapGenerator);
             _enemyGenerator.SpawnEnemies(_mapGenerator);
-            _enemyGenerator.ApplyMap(_tilemapGenerator);
             _obstacleGenerator.GenerateObstables();
+            _enemyGenerator.ApplyMap(_tilemapGenerator);
         }
 
         private void ConnectEnemy()
         {
-            _enemyList.AddEnemis(_enemyGenerator.Enemies);
+            _enemyList.AddEnemis(_enemyGenerator.EnemyBTs);
             _elevatorGenerator.GetEnemyList(_enemyList);
             _enemyList.EnemyAllSubscribe(_elevatorGenerator, _mapGenerator);
         }

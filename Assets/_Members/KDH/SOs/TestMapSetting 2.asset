@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cdafb6681dacaa45a641933dbf571ff, type: 3}
   m_Name: TestMapSetting 2
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapSettingSO
-  mapType: 0
+  mapType: 1
   minNodeSize: 15
   mapWidth: 90
   mapHeight: 90

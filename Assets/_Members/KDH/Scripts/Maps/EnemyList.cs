@@ -1,5 +1,6 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
 using System.Collections.Generic;
+using Unity.Behavior;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
@@ -8,7 +9,7 @@ namespace _Members.KDH.Scripts.Map
     {
         public List<HealthCompo> EnemyHealthCompos { get; private set; } = new List<HealthCompo>();
 
-        public void AddEnemis(IReadOnlyList<PJH._01.Script.TestEnemy> enemis)
+        public void AddEnemis(IReadOnlyList<BehaviorGraphAgent> enemis)
         {
             EnemyHealthCompos.Clear();
 
