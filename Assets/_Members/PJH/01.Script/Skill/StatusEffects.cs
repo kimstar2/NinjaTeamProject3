@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections;
+using System.Threading;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
+using _Members.KJY._01.Scripts.Utils;
 using _TevLib.ModuleSystem;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace _Members.PJH._01.Script.Skill
@@ -12,7 +15,7 @@ namespace _Members.PJH._01.Script.Skill
         [Header("Speed Stats")]
         private StatUnit _speedStat;
         private StatModifier _slowModifier;
-        private Coroutine _slowCoroutine;
+        private CancellationTokenSource _cts;
         
         private AgentStats stats;
         
@@ -26,33 +29,36 @@ namespace _Members.PJH._01.Script.Skill
 
 
 
-        public void ApplySlow(float speedAmount, float slowDuration)
+        public void ApplySlow(float slowAmount, float slowDuration)
         {
             if (_speedStat == null || slowDuration <= 0f) return;
 
             ClearSlow();
 
-            float reduction = Mathf.Clamp01(speedAmount);
+            float reduction = Mathf.Clamp01(slowAmount);
             _slowModifier = new StatModifier(-reduction, StatModType.PercentMulti);
             _speedStat.AddModifier(_slowModifier);
             
-            _slowCoroutine = StartCoroutine(RemoveSlowAfter(slowDuration));
+            _cts = new CancellationTokenSource();
+
+            RemoveSlowAfter(slowDuration,_cts.Token).Forget();
         }
 
-        private IEnumerator RemoveSlowAfter(float duration)
+        private async UniTask RemoveSlowAfter(float duration, CancellationToken ct)
         {
-            yield return new WaitForSeconds(duration);
-            _slowCoroutine = null;
-            ClearSlow();
+            await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: ct);
+            
+            if(!ct.IsCancellationRequested)
+                ClearSlow();
         } 
 
         private void ClearSlow()
         {
-            if (_slowCoroutine != null)
-            {
-                StopCoroutine(_slowCoroutine);
-                _slowCoroutine = null;
-            }
+            var previousTokenSource = _cts;
+            
+            _cts = null;
+            
+            previousTokenSource?.KillToken();
 
             if (_slowModifier != null)
             {
