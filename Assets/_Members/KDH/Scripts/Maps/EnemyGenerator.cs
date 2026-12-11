@@ -28,6 +28,8 @@ namespace _Members.KDH.Scripts.Map
         public void SpawnEnemies(BSPMapGenerator mapGenerator)
         {
             _enemyPoints.Clear();
+            _enemyBTs.Clear();
+            _astarBakers.Clear();
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
         }
 

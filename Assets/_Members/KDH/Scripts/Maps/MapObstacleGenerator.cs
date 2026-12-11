@@ -87,7 +87,7 @@ namespace _Members.KDH.Scripts.Map
             _obstacles.Clear();
 
             foreach (var p in _blockedTiles)
-                _tilemapGenerator.WallTilemap.SetTile(p, null);
+                _tilemapGenerator.WallTilemap.SetTile(p, nullTileBase);
             _blockedTiles.Clear();
         }
 
