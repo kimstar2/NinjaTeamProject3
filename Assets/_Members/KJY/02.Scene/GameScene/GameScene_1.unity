@@ -862,13 +862,13 @@ MonoBehaviour:
       useDebug: 0
       baseValue: 100
       minValue: 0
-      maxValue: 0
+      maxValue: 100
   - statType: 0
     stat:
       useDebug: 0
-      baseValue: 0
+      baseValue: 100
       minValue: 0
-      maxValue: 0
+      maxValue: 100
   - statType: 2
     stat:
       useDebug: 0
