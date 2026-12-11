@@ -14,6 +14,8 @@ namespace _Members.PJH._01.Script.Skill
 {
     public class AreaSkill : AbstractSkill
     {
+
+        [SerializeField] private float radiusProgress;
         
         [SerializeField] private BaseOverlap hitArea;
         [SerializeField] private MMF_Player impactFeedback;
@@ -67,6 +69,12 @@ namespace _Members.PJH._01.Script.Skill
             hitCollider.Clear();
             while (_isAttacking)
             {
+                if (hitArea is CircleOverlap circle)
+                {
+                    float radius = SkillData.maxRadius * Mathf.Clamp01(radiusProgress);
+                    circle.SetRadius(radius);
+                }
+                
                 hitArea.Detect();
 
                 for (int i = 0; i < hitArea.Count; i++)

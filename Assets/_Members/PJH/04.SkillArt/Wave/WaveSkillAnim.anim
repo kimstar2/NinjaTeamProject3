@@ -32,7 +32,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.25
-        value: 3
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -42,10 +42,10 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: radius
-    path: HitOverlap
+    attribute: radiusProgress
+    path: 
     classID: 114
-    script: {fileID: 11500000, guid: b9f9745309a14c43bc7ee8f1ef993c87, type: 3}
+    script: {fileID: 11500000, guid: 5ae9272878f7c984bbb865b78591abde, type: 3}
     flags: 0
   m_PPtrCurves:
   - serializedVersion: 2
@@ -121,9 +121,9 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 617604431
-      attribute: 998010458
-      script: {fileID: 11500000, guid: b9f9745309a14c43bc7ee8f1ef993c87, type: 3}
+      path: 0
+      attribute: 1846086795
+      script: {fileID: 11500000, guid: 5ae9272878f7c984bbb865b78591abde, type: 3}
       typeID: 114
       customType: 0
       isPPtrCurve: 0
@@ -204,7 +204,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.25
-        value: 3
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -214,10 +214,10 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: radius
-    path: HitOverlap
+    attribute: radiusProgress
+    path: 
     classID: 114
-    script: {fileID: 11500000, guid: b9f9745309a14c43bc7ee8f1ef993c87, type: 3}
+    script: {fileID: 11500000, guid: 5ae9272878f7c984bbb865b78591abde, type: 3}
     flags: 0
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
@@ -230,7 +230,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1.25
+  - time: 1.4166666
     functionName: StopDamage
     data: 
     objectReferenceParameter: {fileID: 0}
