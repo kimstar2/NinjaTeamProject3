@@ -119,16 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!4 &119968215 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7313214057233376972, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-  m_PrefabInstance: {fileID: 1905996159}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &210765724 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-  m_PrefabInstance: {fileID: 7245153739548961966}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1367989856
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,7 +181,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -266,51 +256,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1595452706
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1595452707}
-  - component: {fileID: 1595452708}
-  m_Layer: 8
-  m_Name: SkillModule
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1595452707
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1595452706}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 210765724}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1595452708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1595452706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
-  skillData: {fileID: 0}
 --- !u!1001 &1905996159
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -319,18 +264,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[1].item
-      value: 
-      objectReference: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[1].parentTrm
-      value: 
-      objectReference: {fileID: 119968215}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: m_Name
       value: GameplayPool
@@ -531,19 +464,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: 'managedReferences[2278676515313943232]'
-      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[_Members.NKY.Scripts.Enemy.EnemyState,
-        Assembly-CSharp]]'
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: managedReferences[2278676515313943232].Name
-      value: EnemyState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: m_BlackboardVariableOverridesList.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
       objectReference: {fileID: 2141591007}
@@ -562,22 +482,6 @@ PrefabInstance:
     - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: managedReferences[2278676481933312674].m_Value
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: managedReferences[2278676515313943232].m_Value
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[5]'
-      value: 2278676515313943232
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: managedReferences[2278676515313943232].GUID.m_Value0
-      value: 16369890051661758933
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800789418321718268, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      propertyPath: managedReferences[2278676515313943232].GUID.m_Value1
-      value: 3112677091114520756
       objectReference: {fileID: 0}
     - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: _target
@@ -633,10 +537,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1595452707}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
 --- !u!1660057539 &9223372036854775807

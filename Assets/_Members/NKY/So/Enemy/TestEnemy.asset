@@ -13,15 +13,14 @@ MonoBehaviour:
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemyType: 0
-  isElite: 1
-  eliteElemental: 3
+  isElite: 0
+  enemyElemental: 0
   maxHealth: 100
   defense: 20
   moveSpeed: 3
   attack: 8
-  attackRange: 2
-  attackCooldown: 0.6
+  attackRange: 0
+  attackCooldown: 0
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
-  skillData: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
   detectRange: 6
   outDetectRange: 9

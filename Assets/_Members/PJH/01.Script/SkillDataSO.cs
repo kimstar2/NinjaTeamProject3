@@ -6,13 +6,6 @@ using UnityEngine;
 namespace _Members.PJH._01.Script
 {
 
-    public enum SkillType
-    {
-        Area,
-        Projectile,
-        Support
-    }
-
     public enum StatusEffectType
     {
         None,
@@ -40,7 +33,6 @@ namespace _Members.PJH._01.Script
         public int skillID;
         public string skillName;
 
-        public SkillType skillType;
         public float skillDamage;
         public float coolTime;
         public float castTime;

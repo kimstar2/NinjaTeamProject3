@@ -130,6 +130,7 @@ namespace _Members.NKY.Scripts
 
         public void SetSpeed(float speed)
         {
+            Debug.Log("1");
             MoveSpeed = speed;
         }
         public void SetAddVelocity(Vector2 velocity)

@@ -7,9 +7,5 @@ namespace _Members.KJY._01.Scripts.Agent
     public class TestAgent : AbstractAgent
     {
         [SerializeField] private EliteEnemyElemental elemental;
-
-        protected override void HandleDead()
-        {
-        }
     }
 }

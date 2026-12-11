@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Threading;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace _Members.PJH._01.Script.Skill
@@ -18,8 +16,8 @@ namespace _Members.PJH._01.Script.Skill
         [Header("Radius Color")]
         [field: SerializeField] public Color BaseColor {get; private set;}
         [field: SerializeField] public Color MaxColor {get; private set;}
-
-        private bool isSkillEnd;
+        
+        
         
         protected virtual void Awake()
         {
@@ -35,14 +33,6 @@ namespace _Members.PJH._01.Script.Skill
 
         }
 
-        public virtual async UniTask UseSkillAsync(CancellationToken token)
-        {
-            isSkillEnd = false;
-            SkillAnimation();
-            await UniTask.Yield(PlayerLoopTiming.Update, token);
-            await UniTask.WaitUntil(() => isSkillEnd, cancellationToken: token);
-        }
-
         public GameObject GameObject => gameObject;
         public void ResetItem()
         {
@@ -56,11 +46,6 @@ namespace _Members.PJH._01.Script.Skill
         public void SkillAnimation()
         {
             animator.Play(SkillData.skillAnimHash.HashValue);
-        }
-        
-        public void EndSkillAnimation()
-        {
-            isSkillEnd = true;
         }
     }
 }

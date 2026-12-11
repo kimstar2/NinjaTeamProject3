@@ -95,11 +95,6 @@ namespace _Members.KJY._01.Scripts.Player
             WeaponHandler.Attack(new AttackData(WorldMousePosition(),attacking));
         }
         
-        protected override void HandleDead()
-        {
-            
-        }
-        
         private void DashWithMoveDir()
         {
             Dasher.Dash(Mover.MoveDir);

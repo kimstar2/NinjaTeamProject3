@@ -139,7 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer.RazerAttack
   startAttackPosition: {fileID: 5333193590839546765}
   beamItem: {fileID: 11400000, guid: 7c2015839e470a842aa9a8fe7b282d53, type: 2}
-  scale: 12
+  scale: 100
   attackOverlap: {fileID: 6431383743050052732}
   wallLayers:
     serializedVersion: 2
@@ -200,8 +200,8 @@ MonoBehaviour:
   <WeaponRenderer>k__BackingField:
   - {fileID: 4103558179767913669}
   razerAttack: {fileID: 2314775745457332280}
-  maxChargingTime: 3
-  minChargingTime: 0.25
+  maxChargingTime: 1.5
+  minChargingTime: 0.15
   chargeIndicator: {fileID: 4103558179767913669}
   chargedColor: {r: 1, g: 0.25098038, b: 0.29373425, a: 1}
   onStartCharging:

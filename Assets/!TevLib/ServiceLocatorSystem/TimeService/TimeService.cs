@@ -20,9 +20,16 @@ namespace _TevLib.ServiceLocatorSystem.TimeService
 
         private void Awake()
         {
+            ServiceLocator.RegisterService<ITimeService>(this);
+            ServiceLocator.RegisterService<ITickService>(this);
             _baseFixedDeltaTime = Time.fixedDeltaTime;
         }
-        
+
+        private void OnDestroy()
+        {
+            ServiceLocator.UnregisterService<ITimeService>();
+            ServiceLocator.UnregisterService<ITickService>();
+        }
 
         private void Update()
         {

@@ -64,6 +64,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
             
             await UniTask.WaitForSeconds(stunRate);
             
+            AttackSuccess();
             EndAttack();
         }
         
@@ -98,16 +99,14 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                 overlap.Detect();
                 if(overlap.Count <= 0)
                     continue;
-
                 for (int i = 0; i < overlap.Count; ++i)
                 {
                     if(!_hits.Add(overlap.Result[i]))
                         continue;
                     if (overlap.Result[i].TryGetComponent(out IDamageable damageable))
                     {
-                        DamageData = new DamageData(5f, overlap.Result[i].transform.position, damageable);
-                        damageable.ApplyDamage(DamageData);
-                        AttackSuccess();
+                        Debug.Log("dama");
+                        damageable.ApplyDamage(new DamageData(5f, WeaponOwner.transform.position));
                     }
                 }
             }
