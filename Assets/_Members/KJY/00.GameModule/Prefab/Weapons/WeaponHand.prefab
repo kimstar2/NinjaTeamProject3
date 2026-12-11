@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3676078336990377889}
   - component: {fileID: 4492510753118516371}
+  - component: {fileID: 4387124193444856428}
   m_Layer: 0
   m_Name: WeaponHand
   m_TagString: Untagged
@@ -51,6 +52,33 @@ MonoBehaviour:
   - {fileID: 9106187629102422814}
   <LeftHand>k__BackingField: {fileID: 9010954155250083393}
   <RightHand>k__BackingField: {fileID: 1280296272934861255}
+--- !u!50 &4387124193444856428
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171256401305060065}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &3021129150628471892
 GameObject:
   m_ObjectHideFlags: 0
@@ -62,6 +90,7 @@ GameObject:
   - component: {fileID: 557312079196168409}
   - component: {fileID: 9106187629102422814}
   - component: {fileID: 1280296272934861255}
+  - component: {fileID: 8411421022099373790}
   m_Layer: 0
   m_Name: RHand
   m_TagString: Untagged
@@ -160,12 +189,13 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 1
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 8969211085109685915}
+  damage: 5
   outwardMotion:
     dur: 0.1
-    ease: 15
+    ease: 27
   returnMotion:
-    dur: 0.1
-    ease: 1
+    dur: 0.5
+    ease: 9
   onHit:
     m_PersistentCalls:
       m_Calls:
@@ -181,6 +211,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!50 &8411421022099373790
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3021129150628471892}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &6561831458598324121
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,6 +249,7 @@ GameObject:
   - component: {fileID: 6384818589045078966}
   - component: {fileID: 5276464629020529805}
   - component: {fileID: 9010954155250083393}
+  - component: {fileID: 7430066711261713152}
   m_Layer: 0
   m_Name: LHand
   m_TagString: Untagged
@@ -290,12 +348,13 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 0
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 7184662665467854001}
+  damage: 5
   outwardMotion:
     dur: 0.1
-    ease: 15
+    ease: 27
   returnMotion:
-    dur: 0.1
-    ease: 1
+    dur: 0.5
+    ease: 9
   onHit:
     m_PersistentCalls:
       m_Calls:
@@ -311,6 +370,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!50 &7430066711261713152
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6561831458598324121}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1001 &823879568928354238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -365,7 +451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: radius
-      value: 0.25
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: <ContactFilter>k__BackingField.layerMask.m_Bits
@@ -525,7 +611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: radius
-      value: 0.25
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: <ContactFilter>k__BackingField.layerMask.m_Bits

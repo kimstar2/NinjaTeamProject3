@@ -21,7 +21,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private UnityEvent<DamageData> onAttacked;
         private readonly Dictionary<WeaponType, AbstractWeapon> _weapons = new();
+        public IReadOnlyDictionary<WeaponType,AbstractWeapon> Weapons => _weapons;
+        public event Action<DamageData> OnKillTarget;
         public event Action OnAttackSuccess;
+        public event Action<WeaponDataSO> OnWeaponChanged;
         public AbstractWeapon CurrentWeapon { get; private set; }
         public ModuleOwner ModuleOwner { get; private set; }
 
@@ -36,17 +39,18 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         {
             ModuleOwner = owner;
             foreach (WeaponDataSO defaultWeapon in defaultWeapons)
-                AddWeapon(defaultWeapon.WeaponType,defaultWeapon.Weapon);
+                AddWeapon(defaultWeapon);
             ChangeWeapon(firstWeapon);
         }
 
-        public void AddWeapon(WeaponType weaponType,AbstractWeapon weapon)
+        public void AddWeapon(WeaponDataSO weaponData)
         {
-            AbstractWeapon weaponGo = Instantiate(weapon,transform);
+            AbstractWeapon weaponGo = Instantiate(weaponData.Weapon,transform);
             weaponGo.gameObject.SetActive(false);
             weaponGo.SetOwner(ModuleOwner);
+            weaponGo.SetWeaponData(weaponData);
             
-            _weapons.Add(weaponType,weaponGo);
+            _weapons.Add(weaponData.WeaponType,weaponGo);
         }
 
         public async void ChangeWeapon(WeaponType weaponType)
@@ -63,6 +67,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
                 CurrentWeapon.OnAttackSuccess += HandleAttackSuccess;
                 CurrentWeapon.Init();
                 CurrentWeapon.gameObject.SetActive(true);
+                OnWeaponChanged?.Invoke(weapon.WeaponData);
             }
             catch (OperationCanceledException) { }
             catch (Exception e)
@@ -73,6 +78,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 
         private void HandleAttackSuccess(DamageData data)
         {
+            if (data.Target is { OwnerAgent: { IsDead: true } })
+                OnKillTarget?.Invoke(data);
             OnAttackSuccess?.Invoke();
             onAttacked?.Invoke(data);
         }

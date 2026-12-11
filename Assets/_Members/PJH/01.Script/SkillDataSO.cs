@@ -5,6 +5,12 @@ using UnityEngine;
 
 namespace _Members.PJH._01.Script
 {
+    public enum SkillType
+    {
+        Area,
+        Projectile,
+        Support
+    }
 
     public enum StatusEffectType
     {
@@ -27,14 +33,19 @@ namespace _Members.PJH._01.Script
     [CreateAssetMenu(fileName = "SkillDataSO", menuName = "PJH/SO/SkillDataSO")]
     public class SkillDataSO : ScriptableObject
     {
+        [Min(0f)] public float maxRadius = 3f;
+        
+        
         public int skillID;
         public string skillName;
-
+        public SkillType skillType;
         public float skillDamage;
         public float coolTime;
         public float castTime;
         public AnimHashSO skillAnimHash;
         public PoolItemSO skillPoolItem;
+        
+        
         
         
         public OnHitEffect[] onHitEffects = System.Array.Empty<OnHitEffect>();

@@ -6,6 +6,7 @@ using UnityEngine.Events;
 
 namespace _TevLib.ServiceLocatorSystem.TimeService
 {
+    [DefaultExecutionOrder(-1000)]
     public class TimeService : MonoBehaviour, ITimeService, ITickService
     {
         [field: SerializeField, Header("Time System")] public float GameTime { get; private set; }
@@ -20,9 +21,16 @@ namespace _TevLib.ServiceLocatorSystem.TimeService
 
         private void Awake()
         {
+            ServiceLocator.RegisterService<ITimeService>(this);
+            ServiceLocator.RegisterService<ITickService>(this);
             _baseFixedDeltaTime = Time.fixedDeltaTime;
         }
-        
+
+        private void OnDestroy()
+        {
+            ServiceLocator.UnregisterService<ITimeService>();
+            ServiceLocator.UnregisterService<ITickService>();
+        }
 
         private void Update()
         {

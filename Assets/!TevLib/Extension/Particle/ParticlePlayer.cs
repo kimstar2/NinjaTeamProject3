@@ -18,7 +18,7 @@ namespace _TevLib.Extension.Particle
         protected override void Awake()
         {
             base.Awake();
-            _duration = Main.duration;
+            _duration = Main.startLifetime.constantMax;
         }
 
         private void Start()

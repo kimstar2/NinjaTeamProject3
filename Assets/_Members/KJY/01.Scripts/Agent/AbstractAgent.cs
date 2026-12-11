@@ -9,6 +9,7 @@ namespace _Members.KJY._01.Scripts.Agent
     {
         public HealthCompo HealthCompo { get; private set; }
         public Hitbox HitBox { get; private set; }
+        public bool IsDead { get; private set; }
 
         protected override void InitializeModules()
         {
@@ -35,7 +36,10 @@ namespace _Members.KJY._01.Scripts.Agent
             HealthCompo.OnDead -= HandleDead;
         }
 
-        protected abstract void HandleDead();
+        protected virtual void HandleDead()
+        {
+            IsDead = true;
+        }
         
         protected virtual void HandleDamageApplied(DamageData dmgData)
         {
