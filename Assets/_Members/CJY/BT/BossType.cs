@@ -2,7 +2,7 @@ using System;
 using Unity.Behavior;
 
 [BlackboardEnum]
-public enum BossActionType
+public enum BossType
 {
 	IDLE,
 	CHASE,
@@ -10,7 +10,6 @@ public enum BossActionType
 	SPATTACK1,
 	SPATTACK2,
 	SPATTACK3,
-	CHARGE,
 	SPATTACK4,
 	DEAD
 }

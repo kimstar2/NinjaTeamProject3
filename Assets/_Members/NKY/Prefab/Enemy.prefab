@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8407074427676631617
 Transform:
   m_ObjectHideFlags: 0
@@ -35,12 +35,13 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 949684264042270821}
-  - {fileID: 8869447311820394847}
+  - {fileID: 5198474089099797103}
   - {fileID: 4571043150536719349}
   - {fileID: 6021352606920805981}
   - {fileID: 4984392411592227490}
   - {fileID: 5480591162570458353}
   - {fileID: 8109844249979202943}
+  - {fileID: 6110264124859918587}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7800789418321718268
@@ -62,8 +63,6 @@ MonoBehaviour:
   - rid: 2278676351983551049
   - rid: 2278676351983551050
   - rid: 2278676351983551051
-  - rid: 2278676351983551052
-  - rid: 2278676481933312674
   m_OriginalGraph: {fileID: 6265597980475363334, guid: 1f8acc903d52b96469564db563bec00c, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -85,7 +84,7 @@ MonoBehaviour:
           m_Value0: 12130054993519327466
           m_Value1: 6266272408068874032
         Name: StateEvent
-        m_Value: {fileID: 0}
+        m_Value: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
     - rid: 2278676351983551049
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -110,22 +109,6 @@ MonoBehaviour:
           m_Value1: 1342072323586802014
         Name: OutDetectRange
         m_Value: 12
-    - rid: 2278676351983551052
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 13777056706665174170
-          m_Value1: 6690388267683718261
-        Name: AttackRange
-        m_Value: 4
-    - rid: 2278676481933312674
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 14163352907613072708
-          m_Value1: 4808377438791906075
-        Name: Cooldown
-        m_Value: 0.9
 --- !u!114 &7916264168462840321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,9 +121,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c23b0e4ccc41e8a9c9adf57336f999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.TestEnemy
+  <EnemyData>k__BackingField: {fileID: 11400000, guid: 0b344a90e0fbf384aa375390887df3c9, type: 2}
   hitFlash: {fileID: 0}
   stateEvent: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
-  _target: {fileID: 0}
 --- !u!58 &5658266984671285055
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -261,7 +244,7 @@ GameObject:
   - component: {fileID: 8869447311820394847}
   - component: {fileID: 8059269990134757773}
   m_Layer: 6
-  m_Name: Stat
+  m_Name: EnemyStat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -276,11 +259,11 @@ Transform:
   m_GameObject: {fileID: 3014651866914627621}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.5670004, y: 3.6820002, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8407074427676631617}
+  m_Father: {fileID: 5198474089099797103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8059269990134757773
 MonoBehaviour:
@@ -294,19 +277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d348f8708b746f09027f022e11a1a0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerStats
-  <BaseStats>k__BackingField:
-  - statType: 1
-    stat:
-      useDebug: 0
-      baseValue: 100
-  - statType: 0
-    stat:
-      useDebug: 0
-      baseValue: 100
-  - statType: 2
-    stat:
-      useDebug: 0
-      baseValue: 12
+  <BaseStats>k__BackingField: []
 --- !u!1 &3799623512871760154
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,8 +323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
   firstWeapon: 3
-  defaultWeapons:
-  - {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
+  defaultWeapons: []
   onAttacked:
     m_PersistentCalls:
       m_Calls: []
@@ -448,6 +418,83 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &5961581336077480529
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5198474089099797103}
+  m_Layer: 6
+  m_Name: Stat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5198474089099797103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5961581336077480529}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.5670004, y: 3.6820002, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8869447311820394847}
+  m_Father: {fileID: 8407074427676631617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8899379680118993841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6110264124859918587}
+  - component: {fileID: 7673875624412949565}
+  m_Layer: 8
+  m_Name: SkillModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6110264124859918587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8899379680118993841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407074427676631617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7673875624412949565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8899379680118993841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
+  skillData: {fileID: 0}
 --- !u!1001 &262821790715879354
 PrefabInstance:
   m_ObjectHideFlags: 0

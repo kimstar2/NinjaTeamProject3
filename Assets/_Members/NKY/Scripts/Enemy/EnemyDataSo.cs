@@ -1,4 +1,5 @@
 ﻿using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+using _Members.PJH._01.Script;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace _Members.NKY.Scripts.Enemy
         [Header("Types")] 
         public EnemyJobType enemyType;
         public bool isElite;
-        [ShowIf("isElite")] public EliteEnemyElemental enemyElemental;
+        [ShowIf("isElite")] public EliteEnemyElemental eliteElemental;
         
         [Header("Stats")]
         public float maxHealth;
@@ -25,6 +26,9 @@ namespace _Members.NKY.Scripts.Enemy
 
         [Header("Weapons")]
         public WeaponDataSO weaponData;
+        
+        [ShowIf("isElite"), Header("Skills")]
+        public SkillDataSO skillData;
 
         [Header("AI")] 
         public float detectRange;
