@@ -11,13 +11,9 @@ namespace _Members.PJH._01.Script
     public class TestEnemy : AbstractEnemy
     {
 
-        protected override void HandleDead()
+        protected override void Update()
         {
-            Debug.Log("죽음");
-        }
-
-        private void Update()
-        {
+            base.Update();
             if (Keyboard.current.yKey.wasPressedThisFrame && SkillCompo.CanUseSkill)
             {
                 SkillCompo.Skill();
