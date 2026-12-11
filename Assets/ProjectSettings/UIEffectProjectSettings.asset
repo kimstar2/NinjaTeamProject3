@@ -17,9 +17,15 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER SAMPLING_EDGE_ALPHA
         passType: 0
+      - keywords: COLOR_FILTER SAMPLING_EDGE_LUMINANCE
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_EDGE_LUMINANCE TRANSITION_DISSOLVE
+        passType: 0
       - keywords: COLOR_FILTER SAMPLING_PIXELATION
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_BLAZE
+        passType: 0
+      - keywords: COLOR_FILTER TRANSITION_DISSOLVE
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_SHINY
         passType: 0
@@ -28,6 +34,8 @@ ShaderVariantCollection:
       - keywords: DETAIL_SUBTRACTIVE
         passType: 0
       - keywords: EDGE_SHINY
+        passType: 0
+      - keywords: EDGE_SHINY TRANSITION_DISSOLVE
         passType: 0
       - keywords: GRADATION_COLOR2
         passType: 0
@@ -65,6 +73,10 @@ ShaderVariantCollection:
         passType: 0
       - keywords: SAMPLING_EDGE_LUMINANCE
         passType: 0
+      - keywords: SAMPLING_EDGE_LUMINANCE TRANSITION_BLAZE
+        passType: 0
+      - keywords: SAMPLING_EDGE_LUMINANCE TRANSITION_DISSOLVE
+        passType: 0
       - keywords: SAMPLING_PIXELATION
         passType: 0
       - keywords: SAMPLING_RGB_SHIFT
@@ -76,6 +88,8 @@ ShaderVariantCollection:
       - keywords: TRANSITION_BLAZE
         passType: 0
       - keywords: TRANSITION_BURN
+        passType: 0
+      - keywords: TRANSITION_DISSOLVE
         passType: 0
       - keywords: TRANSITION_MELT
         passType: 0
@@ -100,6 +114,8 @@ ShaderVariantCollection:
       - keywords: COLOR_FILTER TRANSITION_BLAZE
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_FADE
+        passType: 0
+      - keywords: SAMPLING_EDGE_LUMINANCE TRANSITION_BLAZE
         passType: 0
       - keywords: TRANSITION_BLAZE
         passType: 0

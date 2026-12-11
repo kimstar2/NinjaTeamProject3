@@ -17,6 +17,7 @@ namespace _Members.KJY._01.Scripts.UI
         [SerializeField] private float baseComboTime = 5f;
         [SerializeField] private float decreaseInterval = 0.1f;
         [SerializeField] private float comboTimePer = 200f;
+        [SerializeField] private float minComboTime;
         private float _crtComboTime;
         
         [Header("Slider Setting")]
@@ -64,7 +65,7 @@ namespace _Members.KJY._01.Scripts.UI
             if (!IsDecrease || !_hasCombo || _removalCts != null || _sliderTween.IsActive()) return;
 
             _crtComboTime = Mathf.Max(0f, _crtComboTime - Time.deltaTime);
-            comboSlider.value = _crtComboTime > 0f ? _crtComboTime / (baseComboTime - comboApplier.GetCombo() / comboTimePer) : 0f;
+            comboSlider.value = _crtComboTime > 0f ? _crtComboTime / Mathf.Max(minComboTime, baseComboTime - comboApplier.GetCombo() / comboTimePer) : 0f;
             if (_crtComboTime <= 0f)
                 RemoveModifiersAtIntervalAsync().Forget();
         }
@@ -113,7 +114,7 @@ namespace _Members.KJY._01.Scripts.UI
             if (!_hasCombo)
                 UIEffectSet(onTweenMotion, onEffectValue);
             _removalCts?.Cancel();
-            _crtComboTime = Mathf.Max(0f, baseComboTime - comboApplier.GetCombo() / comboTimePer);
+            _crtComboTime = Mathf.Max(minComboTime, baseComboTime - comboApplier.GetCombo() / comboTimePer);
             _hasCombo = true;
             SetTween();
         }

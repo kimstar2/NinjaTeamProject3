@@ -16,3 +16,4 @@ MonoBehaviour:
   <Weapon>k__BackingField: {fileID: 4492510753118516371, guid: 247ed33cdc422cf4eaa81502df26f4d4, type: 3}
   <WeaponType>k__BackingField: 0
   <WeaponImage>k__BackingField: {fileID: 21300000, guid: 07ed9acf27da4c78abaa131df8cc0212, type: 3}
+  <WeaponColor>k__BackingField: {r: 47.93726, g: 22.65308, b: 0, a: 1}
