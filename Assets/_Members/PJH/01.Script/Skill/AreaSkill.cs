@@ -37,7 +37,14 @@ namespace _Members.PJH._01.Script.Skill
         public override void UseSkill()
         {
             hasApplidHit = false;
-            StartCoroutine(CastAfterWarning());
+            CastAfterWarning(CancellationToken.None).Forget();
+        }
+
+        public override async UniTask UseSkillAsync(CancellationToken token)
+        {
+            hasApplidHit = false;
+            await CastAfterWarning(token);
+            await base.UseSkillAsync(token);
         }
 
         public void ApplyAreaHit()
@@ -78,9 +85,9 @@ namespace _Members.PJH._01.Script.Skill
 
         private void CheckSkillStatusEffect(IDamageable player)
         {
-            if (player is Hitbox hitbox && hitbox.Owner != null)
+            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
             {
-                var statusEffect = hitbox.Owner.GetModule<StatusEffects>();
+                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
 
                 if (statusEffect != null)
                 {
@@ -94,7 +101,7 @@ namespace _Members.PJH._01.Script.Skill
         }
 
 
-        private IEnumerator CastAfterWarning()
+        private async UniTask CastAfterWarning(CancellationToken token)
         {
             float duration = SkillData.castTime;
 
@@ -106,31 +113,27 @@ namespace _Members.PJH._01.Script.Skill
                 if(rangeWarning != null)
                     rangeWarning.PlayColor(BaseColor, MaxColor, SkillData.castTime);
                 
-                yield return new WaitForSeconds(SkillData.castTime);
+                await UniTask.WaitForSeconds(SkillData.castTime, cancellationToken: token);
             }
             
             if(rangeWarning != null)
                 rangeWarning.SetActiveFalse();
-            
-            base.UseSkill();
-            
-               
         }
         
         
         private void ShowRangeWarning()
         {
             if (rangeWarning == null ||
-                !rangeWarning.TryGetComponent<SpriteRenderer>(out var renderer) ||
-                renderer.sprite == null)
+                !rangeWarning.TryGetComponent<SpriteRenderer>(out var render) ||
+                render.sprite == null)
                 return;
 
             Transform warning = rangeWarning.transform;
-            Vector3 spriteSize = renderer.sprite.bounds.size;
+            Vector3 spriteSize = render.sprite.bounds.size;
             Vector3 parentScale = warning.parent.lossyScale;
             float diameter = SkillData.maxRadius * 2f;
 
-            renderer.color = BaseColor;
+            render.color = BaseColor;
             warning.position = hitArea.TargetTransform.position;
             warning.localScale = new Vector3(
                 diameter / (spriteSize.x * Mathf.Abs(parentScale.x)),

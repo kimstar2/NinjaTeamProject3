@@ -187,9 +187,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Hand.AgentHand
   <IsRightHand>k__BackingField: 1
-  attackRange: {x: 1, y: 6.165804}
+  attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 8969211085109685915}
-  damage: 10
+  damage: 5
   outwardMotion:
     dur: 0.1
     ease: 27
@@ -346,9 +346,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Hand.AgentHand
   <IsRightHand>k__BackingField: 0
-  attackRange: {x: 1, y: 6.165804}
+  attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 7184662665467854001}
-  damage: 10
+  damage: 5
   outwardMotion:
     dur: 0.1
     ease: 27
@@ -451,7 +451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: radius
-      value: 0.25
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: <ContactFilter>k__BackingField.layerMask.m_Bits
@@ -611,7 +611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: radius
-      value: 0.25
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8581059249597595941, guid: d849e676668fca9488032494053361ae, type: 3}
       propertyPath: <ContactFilter>k__BackingField.layerMask.m_Bits

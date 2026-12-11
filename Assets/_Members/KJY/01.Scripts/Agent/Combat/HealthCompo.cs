@@ -4,11 +4,13 @@ using _Members.KJY._01.Scripts.Stat;
 using _TevLib.ModuleSystem;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat
 {
     public class HealthCompo : MonoModule
     {
+        [SerializeField] private UnityEvent onHit;
         private AgentStats _agentStats;
 
         private StatUnit _maxHealth;
@@ -61,6 +63,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
         {
             if (IsDead) return;
             CurrentHealth -= damage;
+            onHit?.Invoke();
             if (IsDead)
                 OnDead?.Invoke();
         }
