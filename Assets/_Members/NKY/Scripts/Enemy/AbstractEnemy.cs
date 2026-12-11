@@ -24,8 +24,6 @@ namespace _Members.NKY.Scripts.Enemy
         public AgentWeaponHandler WeaponCompo {get; private set;}
         public SkillModule SkillCompo {get; private set;}
         public BehaviorGraphAgent AgentGraphCompo {get; private set;}
-        
-        protected DamageData _damageData = new DamageData(1, Vector2.zero);
         private ChangeState _myStateEvent;
         
         private StatUnit _speedStat;
@@ -84,6 +82,16 @@ namespace _Members.NKY.Scripts.Enemy
 
             if (hitFlash == null) return;
             hitFlash.PlayFeedbacks();
+        }
+        
+        protected override void HandleDead()
+        {
+            AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
+            AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
+                out EnemyState state);
+            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
+            evt.SendEventMessage(state);
+
         }
 
         protected virtual void Update()

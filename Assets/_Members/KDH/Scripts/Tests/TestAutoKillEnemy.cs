@@ -1,3 +1,6 @@
+using _Members.KDH.Scripts.Map;
+using _Members.KJY._01.Scripts.Agent.Combat;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,14 +8,22 @@ namespace _Members.KDH.Scripts
 {
     public class TestAutoKillEnemy : MonoBehaviour
     {
+        private List<HealthCompo> _healCompos = new List<HealthCompo>();
+
+        [SerializeField] private EnemyList enemyList;
+
+        private void Awake()
+        {
+            _healCompos = enemyList.EnemyHealthCompos;
+        }
+
         private void Update()
         {
             if (Keyboard.current.kKey.wasPressedThisFrame)
             {
-                TestEnemy[] enemies = FindObjectsByType<TestEnemy>(FindObjectsSortMode.None);
-                foreach (var enemy in enemies)
+                foreach (var enemyHealth in _healCompos)
                 {
-                    enemy.ApplyDamage(new KJY._01.Scripts.Agent.Combat.DamageData(101, Vector2.zero));
+                    enemyHealth.TakeDamage(10000);
                 }
             }
         }

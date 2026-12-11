@@ -17,20 +17,15 @@ public partial class CanUseSkillCondition : Condition
     {
         if(_skillModule == null)
             return false;
-        Debug.Log(_skillModule.CanUseSkill);
-        Debug.Log(!_skillModule.IsUsingSkill);
         return _skillModule.CanUseSkill && !_skillModule.IsUsingSkill;
     }
 
     public override void OnStart()
     {
-        Debug.Log("1");
         if(Self.Value == null)
             return;
-        Debug.Log("2");
         if(!Self.Value.TryGetComponent(out _owner))
             return;
-        Debug.Log("3");
         _skillModule = _owner.GetModule<SkillModule>();
     }
 

@@ -1,4 +1,4 @@
-using _Members.KDH.Scripts.Maps;
+using _Members.KDH.Scripts.Map;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map

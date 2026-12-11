@@ -1,34 +1,36 @@
+using _Members.KJY._01.Scripts.Agent.Combat;
 using System.Collections.Generic;
+using Unity.Behavior;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
 {
     public class EnemyList : MonoBehaviour
     {
-        public List<TestEnemy> Enemies { get; private set; } = new List<TestEnemy>();
+        public List<HealthCompo> EnemyHealthCompos { get; private set; } = new List<HealthCompo>();
 
-        public void AddEnemis(List<TestEnemy> enemis)
+        public void AddEnemis(IReadOnlyList<BehaviorGraphAgent> enemis)
         {
-            Enemies.Clear();
+            EnemyHealthCompos.Clear();
 
             foreach (var enemy in enemis)
             {
-                Enemies.Add(enemy);
+                EnemyHealthCompos.Add(enemy.GetComponentInChildren<HealthCompo>());
             }
         }
 
         public void EnemyAllSubscribe(ElevatorGenerator elevatorGenerator, BSPMapGenerator mapGenerators)
         {
-            foreach (var enemy in Enemies)
+            foreach (var enemy in EnemyHealthCompos)
             {
-                enemy.OnDead += (_) => elevatorGenerator.GetNode(mapGenerators.GetNearestNode());
+                enemy.OnDead += () => elevatorGenerator.GetNode(mapGenerators.GetNearestNode());
                 enemy.OnDead += elevatorGenerator.SpawnElevator;
             }
         }
 
         public bool IsCleared() // 적 죽을 때 마다 클리어 된 건지 채크하기
         {
-            foreach (var enemy in Enemies)
+            foreach (var enemy in EnemyHealthCompos)
             {
                 if (!enemy.IsDead)
                 {

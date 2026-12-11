@@ -1,7 +1,8 @@
-using _Members.KDH.Scripts.Maps;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace _Members.KDH.Scripts.Map
 {
@@ -10,14 +11,18 @@ namespace _Members.KDH.Scripts.Map
         private int enemyTestSize = 1; // 적들이 자신의 사이즈를 가져기
         private EnemyGenerator _enemyGenerator;
         private BSPMapGenerator _mapGenerator;
+        private TilemapGenerator _tilemapGenerator;
         private List<GameObject> _obstacles = new List<GameObject>();
+        private readonly List<Vector3Int> _blockedTiles = new();
         private MapObstacleSO _mapObstacleData;
+        [SerializeField] private TileBase nullTileBase;
 
-        public void Init(EnemyGenerator enemyGenerator, BSPMapGenerator mapGenerator, MapObstacleSO mapObstacleData)
+        public void Init(EnemyGenerator enemyGenerator, BSPMapGenerator mapGenerator, MapObstacleSO mapObstacleData, TilemapGenerator tilemapGenerator)
         {
             _enemyGenerator = enemyGenerator;
             _mapGenerator = mapGenerator;
             _mapObstacleData = mapObstacleData;
+            _tilemapGenerator = tilemapGenerator;
         }
 
         public void GenerateObstables()
@@ -51,7 +56,12 @@ namespace _Members.KDH.Scripts.Map
                     {
                         for (int dy = 0; dy < h; dy++)
                         {
-                            used.Add(new Vector2Int(cell.x + dx, cell.y + dy));
+                            var pos = new Vector2Int(cell.x + dx, cell.y + dy);
+                            used.Add(pos);
+
+                            var tilePos = new Vector3Int(pos.x, pos.y, 0);
+                            _tilemapGenerator.WallTilemap.SetTile(tilePos, nullTileBase); // null이 아니라 타일
+                            _blockedTiles.Add(tilePos);
                         }
                     }
 
@@ -73,11 +83,12 @@ namespace _Members.KDH.Scripts.Map
         private void DestroyObstacles()
         {
             foreach (var obj in _obstacles)
-            {
                 Destroy(obj);
-            }
-
             _obstacles.Clear();
+
+            foreach (var p in _blockedTiles)
+                _tilemapGenerator.WallTilemap.SetTile(p, nullTileBase);
+            _blockedTiles.Clear();
         }
 
         private bool CanInstall(Vector2Int origin, int w, int h, HashSet<Vector2Int> used)

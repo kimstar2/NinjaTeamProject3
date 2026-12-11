@@ -7,8 +7,8 @@ namespace _TevLib.TileAstar
 {
     public class PathBaker : MonoBehaviour
     {
-        [SerializeField] private Tilemap groundMap;
-        [SerializeField] private Tilemap obstaclesMap;
+        [field: SerializeField] public Tilemap GroundMap { get;  set; }
+        [field: SerializeField] public Tilemap ObstaclesMap { get; set; }
         [SerializeField] private PathBakeDataSO bakedData;
 
         [SerializeField] private bool isDrawGizmo = true;
@@ -16,9 +16,9 @@ namespace _TevLib.TileAstar
         [SerializeField] private Color nodeColor , edgeColor;
 
         [ContextMenu("Bake Map")]
-        private void BakeMap()
+        public void BakeMap()
         {
-            if (groundMap == null || obstaclesMap == null || bakedData == null)
+            if (GroundMap == null || ObstaclesMap == null || bakedData == null)
             {
                 Debug.Log("필수 에셋이 할당되어 있지 않습니다.");
                 return;
@@ -37,9 +37,9 @@ namespace _TevLib.TileAstar
         private void WritePointData()
         {
             bakedData.ClearPoint();
-            groundMap.CompressBounds();
+            GroundMap.CompressBounds();
             
-            BoundsInt mapBounds = groundMap.cellBounds;
+            BoundsInt mapBounds = GroundMap.cellBounds;
 
             for (int x = mapBounds.xMin; x < mapBounds.xMax; x++)
             {
@@ -56,14 +56,14 @@ namespace _TevLib.TileAstar
         
         private void AddPoint(Vector3Int cellPosition)
         {
-            Vector3 worldPosition = groundMap.GetCellCenterWorld(cellPosition);
+            Vector3 worldPosition = GroundMap.GetCellCenterWorld(cellPosition);
             bakedData.AddPoint(worldPosition, cellPosition);
         }
 
         private bool CanMovePosition(Vector3Int cellPosition)
         {
-            bool hasObstacle = obstaclesMap.HasTile(cellPosition); // 해당 셀에 장애물이 있는가?
-            bool hasGround = groundMap.HasTile(cellPosition); // 해당 셀에 땅이 있는가?
+            bool hasObstacle = ObstaclesMap.HasTile(cellPosition); // 해당 셀에 장애물이 있는가?
+            bool hasGround = GroundMap.HasTile(cellPosition); // 해당 셀에 땅이 있는가?
             
             return !hasObstacle && hasGround;
         }
