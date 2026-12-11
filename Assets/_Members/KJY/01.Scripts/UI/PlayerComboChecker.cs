@@ -85,8 +85,9 @@ namespace _Members.KJY._01.Scripts.UI
                         break;
                     }
 
+                    float combo = comboApplier.GetCombo();
                     comboSlider.value = 1f;
-                    _sliderTween = comboSlider.DOValue(0f,decreaseInterval);
+                    _sliderTween = combo < 1f ? comboSlider.DOValue(0f,decreaseInterval) : comboSlider.DOValue(0f,decreaseInterval/(combo/10));
                     await _sliderTween.ToUniTask(cancellationToken: token);
                 }
             }
