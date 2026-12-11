@@ -215203,6 +215203,10 @@ PrefabInstance:
       propertyPath: m_PointLightOuterRadius
       value: 54.52
       objectReference: {fileID: 0}
+    - target: {fileID: 4488643140147115586, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_TransitionRotation
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 4762755957547317740, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
