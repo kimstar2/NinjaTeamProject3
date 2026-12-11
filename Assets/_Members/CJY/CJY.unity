@@ -211,7 +211,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496049533
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4724272198870464689, guid: 5a736ee0c336eb2429867d38c1d60ed2, type: 3}
@@ -414,7 +414,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1160005067
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 005888ede18a58e4db8d069cfa3007cb, type: 3}
@@ -905,6 +905,7 @@ GameObject:
   - component: {fileID: 1088578058}
   - component: {fileID: 1088578051}
   - component: {fileID: 1088578054}
+  - component: {fileID: 1088578059}
   m_Layer: 7
   m_Name: TestBoss
   m_TagString: Untagged
@@ -1031,20 +1032,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -2376730134036478768, guid: 6d8bea88837f968489463c700373fd37, type: 2}
+  m_Graph: {fileID: -341653138482018452, guid: 6d8bea88837f968489463c700373fd37, type: 2}
   m_BlackboardVariableOverridesList:
-  - rid: 966299453860348649
-  - rid: 966299456720077464
-  - rid: 966299456720077465
-  - rid: 966299456720077466
-  - rid: 966299476396605440
-  m_OriginalGraph: {fileID: -2376730134036478768, guid: 6d8bea88837f968489463c700373fd37, type: 2}
+  - rid: 1867548222035067192
+  m_OriginalGraph: {fileID: -341653138482018452, guid: 6d8bea88837f968489463c700373fd37, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 966299453860348649
+    - rid: 1867548222035067192
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1052,38 +1049,6 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 1088578050}
-    - rid: 966299456720077464
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 11747679172214784241
-          m_Value1: 482481424160220601
-        Name: Target
-        m_Value: {fileID: 452466804}
-    - rid: 966299456720077465
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 8998463782087638081
-          m_Value1: 2728704045934913365
-        Name: AttackRange
-        m_Value: 3
-    - rid: 966299456720077466
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 10854402164233859611
-          m_Value1: 14943422195325546661
-        Name: DetectRange
-        m_Value: 7
-    - rid: 966299476396605440
-      type: {class: 'BlackboardVariable`1[[BossActionType, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 17374735752183521221
-          m_Value1: 2176033673872008118
-        Name: BossAct
-        m_Value: 0
 --- !u!114 &1088578058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,54 +1062,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.CJY.Scripts.TentacleBoss
   bossData: {fileID: 11400000, guid: ce3d4dcae59e5ea429019aadac896c45, type: 2}
-  patterns: 060000000300000002000000
-  defaultPatternTime: 1
   animator: {fileID: 34121195}
-  warnColor: {r: 1, g: 0.1, b: 0.1, a: 0.25}
-  hitColor: {r: 0.6, g: 0.2, b: 1, a: 0.6}
-  bindColor: {r: 0.2, g: 0.5, b: 1, a: 0.7}
-  hitFlashTime: 0.12
-  firstPatternDelay: 3
-  patternGap: 4
-  p1Cool: 8
-  p2Cool: 12
-  p3Cool: 15
-  p4Cool: 20
-  attackBoxSize: {x: 3, y: 1.5}
-  attackWindup: 0.5
-  attackRecover: 0.4
-  p1Angles:
-  - 90
-  - 60
-  - 120
-  p1Length: 10
-  p1Thickness: 1.6
-  p1Windup: 0.7
-  p1Interval: 0.35
-  p1DamageMulti: 1.5
-  p2Windup: 0.8
-  p2Speed: 8
-  p2TurnSpeed: 120
-  p2MaxDistance: 12
-  p2HitRadius: 0.8
-  p2StunTime: 3
-  p2HoldTime: 0.6
-  p3Count: 3
-  p3Windup: 0.5
-  p3Width: 14
-  p3Distance: 9
-  p3SweepTime: 0.5
-  p3Interval: 0.4
-  p3MoveThreshold: 0.5
-  p3StunTime: 2
-  p4DashWindup: 0.6
-  p4DashSpeed: 18
-  p4DashMaxDistance: 10
-  p4DashWidth: 1.5
-  p4SpinRadius: 3
-  p4SpinWindup: 0.35
-  p4KnockbackPower: 14
-  p4StepDelay: 0.3
+  boxHit: {fileID: 0}
+  circleHit: {fileID: 0}
+  attack: {fileID: 0}
+  patterns:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &1088578059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088578050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fdf5f5af8b372d4fa04a6cd8530d59f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.CJY.Scripts.BossPatternTester
+  boss: {fileID: 1088578058}
+  attack: {fileID: 0}
+  patterns: []
+  disableBT: 1
+  showGuide: 1
 --- !u!1 &1843809453
 GameObject:
   m_ObjectHideFlags: 0

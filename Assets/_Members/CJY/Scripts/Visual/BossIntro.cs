@@ -6,7 +6,7 @@ namespace _Members.CJY.Scripts.Visual
 {
     public class BossIntro : MonoBehaviour
     {
-        [SerializeField] private AbstractBoss boss;
+        [SerializeField] private Boss boss;
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private CanvasGroup healthBar;
 
