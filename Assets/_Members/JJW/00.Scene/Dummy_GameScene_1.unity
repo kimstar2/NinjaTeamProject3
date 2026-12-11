@@ -393,8 +393,12 @@ MonoBehaviour:
   speed: 25
   lifetime: 4
   spreadAngle: 25
+  chargeSlowAmount: 0.5
   player: {fileID: 761464033}
   playerSprite: {fileID: 7641661260853568352}
+  <ChargeZoomAmount>k__BackingField: 0.1
+  <ChargeShakeAmplitude>k__BackingField: 0.08
+  <FireShakeAmplitude>k__BackingField: 0.48
 --- !u!114 &310737362 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1477556686912772679, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
@@ -555,7 +559,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ebf12ba08aea43858d042cddfd17bb71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -604,8 +608,12 @@ MonoBehaviour:
   speed: 25
   lifetime: 4
   spreadAngle: 25
+  chargeSlowAmount: 0.5
   player: {fileID: 761464033}
   playerSprite: {fileID: 7641661260853568352}
+  <ChargeZoomAmount>k__BackingField: 0.1
+  <ChargeShakeAmplitude>k__BackingField: 0.08
+  <FireShakeAmplitude>k__BackingField: 0.48
 --- !u!1 &617752496
 GameObject:
   m_ObjectHideFlags: 0
@@ -2318,6 +2326,10 @@ PrefabInstance:
       propertyPath: targetCamera
       value: 
       objectReference: {fileID: 1309883014}
+    - target: {fileID: 2554293019614424951, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: comboSlider
+      value: 
+      objectReference: {fileID: 729105632}
     - target: {fileID: 7396035385928307970, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: <BaseApplyStats>k__BackingField.Array.size
       value: 3
