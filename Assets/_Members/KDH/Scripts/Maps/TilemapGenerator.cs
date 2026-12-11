@@ -6,13 +6,13 @@ namespace _Members.KDH.Scripts.Map
 {
     public class TilemapGenerator : MonoBehaviour
     {
-        [SerializeField] private Tilemap _floorTilemap;
-        [SerializeField] private Tilemap _wallTilemap;
-
-        private HashSet<Vector2Int> _tiles = new();
         private TileBase _roomBaseTile;
         private TileBase _roadBaseTile;
         private TileBase _wallBaseTile;
+        private HashSet<Vector2Int> _tiles = new();
+     
+        [field: SerializeField] public Tilemap FloorTilemap { get; private set; }
+        [field: SerializeField] public Tilemap WallTilemap { get; private set; }
 
         public void Init(MapTileSO data)
         {
@@ -24,8 +24,8 @@ namespace _Members.KDH.Scripts.Map
         public void GenerateTiles(BSPMapGenerator mapGenerator)
         {
             _tiles.Clear();
-            _floorTilemap.ClearAllTiles();
-            _wallTilemap.ClearAllTiles();
+            FloorTilemap.ClearAllTiles();
+            WallTilemap.ClearAllTiles();
 
             DrawRoomTiles(mapGenerator.RootNode);
             DrawRoadTiles(mapGenerator);
@@ -41,7 +41,7 @@ namespace _Members.KDH.Scripts.Map
                     continue;
                 }
 
-                _floorTilemap.SetTile((Vector3Int)road, _roadBaseTile);
+                FloorTilemap.SetTile((Vector3Int)road, _roadBaseTile);
                 _tiles.Add(road);
             }
         }
@@ -69,7 +69,7 @@ namespace _Members.KDH.Scripts.Map
                             continue;
                         }
 
-                        _floorTilemap.SetTile(new Vector3Int(x, y, 0), _roomBaseTile);
+                        FloorTilemap.SetTile(new Vector3Int(x, y, 0), _roomBaseTile);
                         _tiles.Add(new Vector2Int(x, y));
                     }
                 }
@@ -90,7 +90,7 @@ namespace _Members.KDH.Scripts.Map
                     continue;
                 }
 
-                _wallTilemap.SetTile((Vector3Int)wall, _wallBaseTile);
+                WallTilemap.SetTile((Vector3Int)wall, _wallBaseTile);
                 _tiles.Add(wall);         
             }
         }

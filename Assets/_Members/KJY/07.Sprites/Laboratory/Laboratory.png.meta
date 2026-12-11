@@ -1036,42 +1036,42 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Door_EW_Closed: 21300050
+      Door_EW_Open: 21300048
+      Door_NS_Closed: 21300054
+      Door_NS_Open: 21300052
+      Floor_Crossing: 21300012
+      Floor_Drain: 21300010
       Floor_Plain: 21300000
-      Floor_Seamed: 21300002
       Floor_Scuffed: 21300004
+      Floor_Seamed: 21300002
+      Floor_Sector: 21300014
       Floor_Service: 21300006
       Floor_Vent: 21300008
-      Floor_Drain: 21300010
-      Floor_Crossing: 21300012
-      Floor_Sector: 21300014
-      Wall_Post: 21300016
-      Wall_N: 21300018
-      Wall_E: 21300020
-      Wall_S: 21300022
-      Wall_W: 21300024
-      Wall_NS: 21300026
-      Wall_EW: 21300028
-      Wall_NE: 21300030
-      Wall_ES: 21300032
-      Wall_SW: 21300034
-      Wall_NW: 21300036
-      Wall_NES: 21300038
-      Wall_ESW: 21300040
-      Wall_NSW: 21300042
-      Wall_NEW: 21300044
-      Wall_NESW: 21300046
-      Door_EW_Open: 21300048
-      Door_EW_Closed: 21300050
-      Door_NS_Open: 21300052
-      Door_NS_Closed: 21300054
-      Lab_Sink: 21300056
-      Lab_Microscope: 21300058
-      Lab_Culture: 21300060
       Lab_Assay: 21300062
+      Lab_Cart: 21300068
       Lab_Centrifuge: 21300064
       Lab_CryoPod: 21300066
-      Lab_Cart: 21300068
+      Lab_Culture: 21300060
+      Lab_Microscope: 21300058
+      Lab_Sink: 21300056
       Lab_Stool: 21300070
+      Wall_E: 21300020
+      Wall_ES: 21300032
+      Wall_ESW: 21300040
+      Wall_EW: 21300028
+      Wall_N: 21300018
+      Wall_NE: 21300030
+      Wall_NES: 21300038
+      Wall_NESW: 21300046
+      Wall_NEW: 21300044
+      Wall_NS: 21300026
+      Wall_NSW: 21300042
+      Wall_NW: 21300036
+      Wall_Post: 21300016
+      Wall_S: 21300022
+      Wall_SW: 21300034
+      Wall_W: 21300024
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

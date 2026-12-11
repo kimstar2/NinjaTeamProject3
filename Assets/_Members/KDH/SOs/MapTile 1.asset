@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b1d796faa9de924bbdd7f78e5c87c41, type: 3}
-  m_Name: TestMapTile1
+  m_Name: MapTile 1
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapTileSO
-  roomTile: {fileID: 11400000, guid: bf879e947f6a4fb438df05575537b50c, type: 2}
-  roadTile: {fileID: 11400000, guid: bf879e947f6a4fb438df05575537b50c, type: 2}
-  wallTile: {fileID: 11400000, guid: 9d1dc745f48fdab44a683a9189f4ad5a, type: 2}
+  roomTile: {fileID: 11400000, guid: a06ad8ed15295dbe838a5c9041dea76e, type: 2}
+  roadTile: {fileID: 11400000, guid: a06ad8ed15295dbe838a5c9041dea76e, type: 2}
+  wallTile: {fileID: 11400000, guid: ccec951188b6a2e499078d419d90177e, type: 2}

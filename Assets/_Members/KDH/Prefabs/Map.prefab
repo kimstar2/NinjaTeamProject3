@@ -244,8 +244,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 795f4a43827f2774f971628624571c9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TilemapGenerator
-  _floorTilemap: {fileID: 2278066388179804236}
-  _wallTilemap: {fileID: 5844639794888879006}
+  <FloorTilemap>k__BackingField: {fileID: 2278066388179804236}
+  <WallTilemap>k__BackingField: {fileID: 5844639794888879006}
 --- !u!1 &2962009352623704359
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,9 +561,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingLayerID: 1796696919
+  m_SortingLayer: -1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -660,6 +660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6464141af5bc2fb4791b4571eee19ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapObstacleGenerator
+  nullTileBase: {fileID: 11400000, guid: 9d1dc745f48fdab44a683a9189f4ad5a, type: 2}
 --- !u!1 &8119916062892030315
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,9 +871,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingLayerID: 1796696919
+  m_SortingLayer: -1
+  m_SortingOrder: 100
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

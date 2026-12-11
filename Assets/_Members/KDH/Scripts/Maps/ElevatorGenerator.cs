@@ -26,7 +26,7 @@ namespace _Members.KDH.Scripts.Map
             _enemyList = enemyList;
         }
 
-        public void SpawnElevator(DamageData _)
+        public void SpawnElevator()
         {
             if (_enemyList.IsCleared())
             {

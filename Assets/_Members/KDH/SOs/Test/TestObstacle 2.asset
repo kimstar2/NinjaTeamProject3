@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 600129a78c0ad4b4282e92506171fd8d, type: 3}
-  m_Name: TestObstacle1
+  m_Name: TestObstacle 2
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Maps.ObstacleData
-  width: 3
-  height: 3
-  go: {fileID: 9051930338671431549, guid: b3816bbe3487d734696059985f315b32, type: 3}
+  width: 6
+  height: 2
+  go: {fileID: 9051930338671431549, guid: 9d046b5fddeb3cb4f84596e72b161bfa, type: 3}
