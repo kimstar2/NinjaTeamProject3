@@ -13,7 +13,7 @@ namespace _Members.PJH._01.Script
         
         [SerializeField] private SkillDataSO skillData;
         private IPoolingService _poolService;
-        public bool CanUseSkill { get; private set;}
+        public bool CanUseSkill => currentTime >= lastSkillTime + skillData.coolTime;
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
@@ -32,17 +32,6 @@ namespace _Members.PJH._01.Script
         private void Update()
         {
             currentTime += Time.deltaTime;
-            
-            if (currentTime >= lastSkillTime + skillData.coolTime)
-            {
-                CanUseSkill = true;
-            }
-            else
-            {
-                CanUseSkill = false;
-            }
-
-                
         }
 
         public void Skill()
@@ -64,6 +53,7 @@ namespace _Members.PJH._01.Script
             skill.gameObject.transform.position = transform.position;
             await skill.UseSkillAsync(token);
             lastSkillTime = Time.time;
+            
             IsUsingSkill = false;
         }
 
