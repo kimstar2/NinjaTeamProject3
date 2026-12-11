@@ -24,12 +24,13 @@ public partial class CanUseSkillCondition : Condition
 
     public override void OnStart()
     {
+        Debug.Log("1");
         if(Self.Value == null)
             return;
-        
+        Debug.Log("2");
         if(!Self.Value.TryGetComponent(out _owner))
             return;
-        
+        Debug.Log("3");
         _skillModule = _owner.GetModule<SkillModule>();
     }
 

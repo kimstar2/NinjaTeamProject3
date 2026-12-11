@@ -32,6 +32,7 @@ namespace _Members.KJY._01.Scripts.Player
 
         private StatUnit _speedStat;
         
+        
         protected override void InitializeModules()
         {
             base.InitializeModules();
