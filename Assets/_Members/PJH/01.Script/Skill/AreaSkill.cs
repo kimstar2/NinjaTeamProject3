@@ -78,9 +78,9 @@ namespace _Members.PJH._01.Script.Skill
 
         private void CheckSkillStatusEffect(IDamageable player)
         {
-            if (player is Hitbox hitbox && hitbox.Owner != null)
+            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
             {
-                var statusEffect = hitbox.Owner.GetModule<StatusEffects>();
+                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
 
                 if (statusEffect != null)
                 {

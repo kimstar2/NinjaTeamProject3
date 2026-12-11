@@ -10,7 +10,6 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
     public class PlayerHealthVignette : MonoBehaviour
     {
         [SerializeField] private HealthCompo playerHealth;
-        [Tooltip("왼쪽은 체력 0%, 오른쪽은 100%입니다. 색상 키는 테두리 색, 알파 키는 기본 강도를 정합니다.")]
         [SerializeField] private Gradient vignetteByHealth = new Gradient
         {
             colorKeys = new[]
@@ -20,6 +19,9 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
             },
             alphaKeys = new[] { new GradientAlphaKey(0.45f, 0f), new GradientAlphaKey(0f, 1f) }
         };
+
+        [SerializeField] private float boostDivide;
+        [SerializeField] private float recoveryInstanceMulti;
         [SerializeField] private TweenMotion recovery = new TweenMotion { dur = 0.45f, ease = Ease.OutQuad };
 
         private Vignette _vignette;
@@ -82,13 +84,13 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
         {
             float maxHealth = playerHealth.MaxHealth;
             Color tint = vignetteByHealth.Evaluate(maxHealth > 0f ? Mathf.Clamp01(health / maxHealth) : 0f);
-            float baseline = tint.a;
+            float baseline = tint.a * recoveryInstanceMulti;
             tint.a = 1f;
             _vignette.color.value = tint;
 
             StopRecovery();
             float boost = maxHealth > 0f ? lostHealth / maxHealth : 0f;
-            _vignette.intensity.value = Mathf.Clamp01(baseline + boost);
+            _vignette.intensity.value = Mathf.Clamp01(baseline + boost) / boostDivide;
             if (_vignette.intensity.value > baseline)
             {
                 _recoveryTween = DOTween.To(() => _vignette.intensity.value,

@@ -2,8 +2,10 @@
 using System.Threading;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _Members.KJY._01.Scripts.Utils;
+using Coffee.UIEffects;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,15 +20,29 @@ namespace _Members.KJY._01.Scripts.UI
         private float _crtComboTime;
         
         [Header("Slider Setting")]
+        [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private Slider comboSlider;
         [SerializeField] private TweenMotion sliderMotion;
         private Tween _sliderTween;
-        
         private CancellationTokenSource _removalCts;
+
+        [Header("Effect Setting")]
+        [HorizontalLine(color:EColor.Gray)]
+        [SerializeField] private UIEffect[] uiEffects;
+        [SerializeField] private float onEffectValue;
+        [SerializeField] private TweenMotion onTweenMotion;
+        [SerializeField] private TweenMotion offTweenMotion;
+        private Tween[] _effectTween;
+        
         private bool _hasCombo;
 
         public bool IsDecrease { get; private set; } = true;
-        
+
+        private void Awake()
+        {
+            _effectTween = new Tween[uiEffects.Length];
+        }
+
         private void Start()
         {
             comboApplier.OnCombo += HandleAttack;
@@ -63,6 +79,7 @@ namespace _Members.KJY._01.Scripts.UI
                 {
                     if (!comboApplier.RemoveModifiers())
                     {
+                        UIEffectSet(offTweenMotion,0f);
                         _hasCombo = false;
                         break;
                     }
@@ -78,9 +95,23 @@ namespace _Members.KJY._01.Scripts.UI
                 _removalCts = null;
             }
         }
-        
+
+        private void UIEffectSet(TweenMotion tm, float value)
+        {
+            for (int i = 0; i < uiEffects.Length; i++)
+            {
+                _effectTween[i]?.Kill();
+                
+                var i1 = i; // 노란줄 제거용
+                _effectTween[i] = DOTween.To(() => uiEffects[i1].transitionWidth, x => uiEffects[i1].transitionWidth = x, value , onTweenMotion.dur)
+                    .SetEase(tm.ease);
+            }
+        }
+
         private void HandleAttack()
         {
+            if (!_hasCombo)
+                UIEffectSet(onTweenMotion, onEffectValue);
             _removalCts?.Cancel();
             _crtComboTime = Mathf.Max(0f, baseComboTime - comboApplier.GetCombo() / comboTimePer);
             _hasCombo = true;

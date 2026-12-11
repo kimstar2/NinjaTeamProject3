@@ -102,7 +102,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         private bool TryGetTarget(Collider2D col, out IDamageable target)
         {
             return col.TryGetComponent(out target) &&
-                (target.Owner == null || !transform.IsChildOf(target.Owner.transform));
+                (target.OwnerAgent == null || !transform.IsChildOf(target.OwnerAgent.transform));
         }
 
         private void OnDisable()

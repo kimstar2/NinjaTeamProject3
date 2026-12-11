@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using NaughtyAttributes;
+using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 {
@@ -8,5 +9,9 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         [field: SerializeField] public string WeaponName { get; private set; }
         [field: SerializeField] public AbstractWeapon Weapon { get; private set; }
         [field: SerializeField] public WeaponType WeaponType{ get; private set; }
+        
+        [field:Header("View Setting")]
+        [field:HorizontalLine(color:EColor.Gray)]
+        [field: SerializeField] public Sprite WeaponImage { get; private set; }
     }
 }

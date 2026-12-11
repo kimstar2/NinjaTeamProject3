@@ -47,7 +47,7 @@ namespace _Members.KJY._01.Scripts.Player
             
             onKillFeedback?.PlayAllFeedback();
             _moveTween?.Kill();
-            _moveTween = _moduleOwner.transform.DOMove(damageData.Target.Owner.transform.position, tweenMotion.dur)
+            _moveTween = _moduleOwner.transform.DOMove(damageData.Target.OwnerAgent.transform.position, tweenMotion.dur)
                 .SetEase(tweenMotion.ease)
                 .OnComplete(() =>
                 {

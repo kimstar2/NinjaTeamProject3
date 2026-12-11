@@ -13,10 +13,12 @@ namespace _Members.KJY._01.Scripts.Player
         [SerializeField] private Slider mainHealthBar;
         [SerializeField] private TweenMotion mainTwMotion;
         [SerializeField] private Slider subHealthBar;
-        [SerializeField] private TweenMotion subTwMotion;
+        [SerializeField] private TweenMotion subDamageTwMotion;
+        [SerializeField] private TweenMotion subHealTwMotion;
         private HealthCompo _healthCompo;
         private Tween _mainHealthBarTw;
         private Tween _subHealthBarTw;
+        private float _beforeHealthPer = 1.1f;
 
         public override void Init(ModuleOwner owner)
         {
@@ -38,7 +40,8 @@ namespace _Members.KJY._01.Scripts.Player
             
             float healthPer = curHealth / _healthCompo.MaxHealth;
             _mainHealthBarTw = mainHealthBar.DOValue(healthPer, mainTwMotion.dur).SetEase(mainTwMotion.ease);
-            _subHealthBarTw = subHealthBar.DOValue(healthPer, subTwMotion.dur).SetEase(subTwMotion.ease);
+            _subHealthBarTw = healthPer > _beforeHealthPer ? subHealthBar.DOValue(healthPer, subHealTwMotion.dur).SetEase(subHealTwMotion.ease) : subHealthBar.DOValue(healthPer, subDamageTwMotion.dur).SetEase(subDamageTwMotion.ease);
+            _beforeHealthPer = healthPer;
         }
 
         private void OnDestroy()

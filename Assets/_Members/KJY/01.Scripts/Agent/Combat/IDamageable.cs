@@ -5,7 +5,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
 {
     public interface IDamageable
     {
-        public AbstractAgent Owner { get; }
+        public AbstractAgent OwnerAgent { get; }
         event Action<DamageData> OnDamage;
         void ApplyDamage(DamageData damageData);
     }

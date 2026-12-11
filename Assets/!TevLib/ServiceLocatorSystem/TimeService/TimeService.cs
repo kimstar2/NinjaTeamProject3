@@ -6,6 +6,7 @@ using UnityEngine.Events;
 
 namespace _TevLib.ServiceLocatorSystem.TimeService
 {
+    [DefaultExecutionOrder(-1000)]
     public class TimeService : MonoBehaviour, ITimeService, ITickService
     {
         [field: SerializeField, Header("Time System")] public float GameTime { get; private set; }
