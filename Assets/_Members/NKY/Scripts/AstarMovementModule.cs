@@ -21,6 +21,7 @@ namespace _Members.NKY.Scripts
         public Vector2 MoveDir { get; private set; }
         public PathAgent PathCompo { get; private set; }
         public Vector2 AddVelocity { get; private set; }
+        
         private Vector2 currentPoint;
         private bool followToDest;
         private Vector3 nextDir;
@@ -129,6 +130,7 @@ namespace _Members.NKY.Scripts
 
         public void SetSpeed(float speed)
         {
+            Debug.Log("1");
             MoveSpeed = speed;
         }
         public void SetAddVelocity(Vector2 velocity)

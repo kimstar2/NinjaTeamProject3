@@ -6,6 +6,8 @@ namespace _Members.KDH.Scripts.Map
     public class EnemyGenerator : MonoBehaviour
     {
         public List<TestEnemy> Enemies { get; private set; } = new List<TestEnemy>();
+        private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
+        public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
         
         private MapEnemySO _data;
         private int _spawnLength;
@@ -18,6 +20,7 @@ namespace _Members.KDH.Scripts.Map
 
         public void SpawnEnemies(BSPMapGenerator mapGenerator)
         {
+            _enemyPoints.Clear();
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
         }
 
@@ -40,6 +43,8 @@ namespace _Members.KDH.Scripts.Map
                     {
                         var enemy = Instantiate(GetRandomEnemy(), new Vector2(x, y), Quaternion.identity);
                         Enemies.Add(enemy.GetComponent<TestEnemy>());
+
+                        _enemyPoints.Add(new Vector2Int((int)enemy.transform.position.x, (int)enemy.transform.position.y));
                     }
                 }
             }

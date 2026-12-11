@@ -17,11 +17,17 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         
         public bool IsAttacking { get; protected set; }
         public bool CanChange { get; protected set; } = true;
+        public WeaponDataSO WeaponData {get; private set;}
 
         public virtual void Init() { }
         public virtual void SetOwner(ModuleOwner moduleOwner)
         {
             WeaponOwner = moduleOwner;
+        }
+        
+        public void SetWeaponData(WeaponDataSO weaponData)
+        {
+            WeaponData = weaponData;
         }
 
         public abstract void Attack(AttackData data);

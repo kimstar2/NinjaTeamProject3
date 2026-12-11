@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: BackdropJJW
-  m_Shader: {fileID: -6465566751694194690, guid: b5beff5a823049f458f6ba001336a3fb, type: 3}
+  m_Shader: {fileID: 4800000, guid: 26fce950d1344bbaa5c385b7b2923e0c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -57,7 +57,6 @@ Material:
     - _EffectAmount: 0
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _BaseTint: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 1}
     - _EffectTint: {r: 0.2509804, g: 0.9372549, b: 0.5607843, a: 0.4}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

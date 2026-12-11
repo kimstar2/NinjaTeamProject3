@@ -43,7 +43,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
                     AttackSuccess();
-                    DamageData = new DamageData(2f, data.WorldMousePos);
+                    DamageData = new DamageData(2f, data.WorldMousePos,damageable);
                     damageable.ApplyDamage(DamageData);
                 }
             }

@@ -105,6 +105,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                         continue;
                     if (overlap.Result[i].TryGetComponent(out IDamageable damageable))
                     {
+                        Debug.Log("dama");
                         damageable.ApplyDamage(new DamageData(5f, WeaponOwner.transform.position));
                     }
                 }

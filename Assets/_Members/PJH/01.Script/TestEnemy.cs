@@ -2,6 +2,7 @@
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.NKY.Scripts;
 using _Members.NKY.Scripts.Enemy;
+using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,12 +10,14 @@ namespace _Members.PJH._01.Script
 {
     public class TestEnemy : AbstractEnemy
     {
-        [SerializeField] private Transform _target;
+        
         SkillModule _skillModule;
+
         protected override void InitializeModules()
         {
             base.InitializeModules();
             _skillModule = GetModule<SkillModule>();
+            
         }
 
         protected override void HandleDead()
@@ -22,22 +25,12 @@ namespace _Members.PJH._01.Script
             Debug.Log("죽음");
         }
 
-        private void Update()
+        protected override void Update()
         {
-            if (Keyboard.current.yKey.wasPressedThisFrame && _skillModule.CanUseSkill)
-            {
-                _skillModule.Skill();
-
-            }
-
+            base.Update();
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 HandleDamageApplied(_damageData);
-            }
-
-            if (Keyboard.current.zKey.wasPressedThisFrame)
-            {
-                WeaponCompo.Attack(new AttackData(_target.position, true));
             }
         }
     }

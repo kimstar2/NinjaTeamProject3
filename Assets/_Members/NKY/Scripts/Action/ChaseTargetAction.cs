@@ -30,7 +30,7 @@ namespace _Members.NKY.Scripts.Action
 
             if (target == null || _agent == null)
                 return Status.Failure;
-            
+
             if (_cts != null && !_cts.IsCancellationRequested)
             {
                 return Status.Running;
@@ -65,7 +65,8 @@ namespace _Members.NKY.Scripts.Action
             }
             finally
             {
-                _isCompleted = true;
+                if (_cts != null && _cts.Token == token)
+                    _isCompleted = true;
             }
         }
 

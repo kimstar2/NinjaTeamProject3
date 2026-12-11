@@ -1,3 +1,4 @@
+using _Members.KDH.Scripts.Maps;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
@@ -15,9 +16,6 @@ namespace _Members.KDH.Scripts.Map
         [Min(0.3f)] public float splitMinRatio;
         [Range(0, 0.5f)] public float minRandomSize = default;
         [Range(0.5f, 1)] public float maxRandomSize = 0.5f;
-        public GameObject bossMap;
-        public GameObject boss;
-        // TODO
 
         [Header("Seed Settings")]
         public int seed;
@@ -26,6 +24,6 @@ namespace _Members.KDH.Scripts.Map
         [Header("Details")]
         public MapTileSO mapTileData;
         public MapEnemySO mapEnemyData;
-
+        public MapObstacleSO mapObstacleData;
     }
 }

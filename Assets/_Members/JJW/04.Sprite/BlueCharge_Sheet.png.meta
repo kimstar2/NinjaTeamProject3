@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 1ac66aaf253c2db4599f2b49e733edc5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -922350865336960639
+    second: BlueCharge_Sheet_0
+  - first:
+      213: 8007319833147333380
+    second: BlueCharge_Sheet_1
+  - first:
+      213: -4783620275375242069
+    second: BlueCharge_Sheet_2
+  - first:
+      213: -7488033484426778216
+    second: BlueCharge_Sheet_3
+  - first:
+      213: 4750309644605675501
+    second: BlueCharge_Sheet_4
+  - first:
+      213: 2177602684301652874
+    second: BlueCharge_Sheet_5
+  - first:
+      213: -829205758453776207
+    second: BlueCharge_Sheet_6
+  - first:
+      213: 3775898491043245685
+    second: BlueCharge_Sheet_7
+  - first:
+      213: -7680145080291883828
+    second: BlueCharge_Sheet_8
+  - first:
+      213: 1870573486957983453
+    second: BlueCharge_Sheet_9
+  - first:
+      213: -3016673566722166133
+    second: BlueCharge_Sheet_10
+  - first:
+      213: -9175985753664092803
+    second: BlueCharge_Sheet_11
+  - first:
+      213: -6663432033580938167
+    second: BlueCharge_Sheet_12
+  - first:
+      213: 6193252033343676771
+    second: BlueCharge_Sheet_13
+  - first:
+      213: -4110808423368591668
+    second: BlueCharge_Sheet_14
+  - first:
+      213: -8366835887391679616
+    second: BlueCharge_Sheet_15
+  - first:
+      213: -1888449542678124080
+    second: BlueCharge_Sheet_16
+  - first:
+      213: -8320075857755500901
+    second: BlueCharge_Sheet_17
+  - first:
+      213: -4167389269243103885
+    second: BlueCharge_Sheet_18
+  - first:
+      213: 440954017363996092
+    second: BlueCharge_Sheet_19
+  - first:
+      213: -3787033021387032693
+    second: BlueCharge_Sheet_20
+  - first:
+      213: -1113775693465254831
+    second: BlueCharge_Sheet_21
+  - first:
+      213: -7908334054045154139
+    second: BlueCharge_Sheet_22
+  - first:
+      213: 8843654816807187111
+    second: BlueCharge_Sheet_23
+  - first:
+      213: 1519044912143165468
+    second: BlueCharge_Sheet_24
+  - first:
+      213: -368337964672635794
+    second: BlueCharge_Sheet_25
+  - first:
+      213: -5056723089335869335
+    second: BlueCharge_Sheet_26
+  - first:
+      213: -2633804136583875638
+    second: BlueCharge_Sheet_27
+  - first:
+      213: -5315091691089734135
+    second: BlueCharge_Sheet_28
+  - first:
+      213: -5283803849510982562
+    second: BlueCharge_Sheet_29
+  - first:
+      213: -1838940538179937746
+    second: BlueCharge_Sheet_30
+  - first:
+      213: -1714490479909853667
+    second: BlueCharge_Sheet_31
+  - first:
+      213: -1748599368038624307
+    second: BlueCharge_Sheet_32
+  - first:
+      213: -4414992060309940339
+    second: BlueCharge_Sheet_33
+  - first:
+      213: 1406981180124967983
+    second: BlueCharge_Sheet_34
+  - first:
+      213: 7719175468470018644
+    second: BlueCharge_Sheet_35
+  - first:
+      213: -3808187125982504372
+    second: BlueCharge_Sheet_36
+  - first:
+      213: 8722734345179992856
+    second: BlueCharge_Sheet_37
+  - first:
+      213: 8287358501103067214
+    second: BlueCharge_Sheet_38
+  - first:
+      213: 3091203405725893415
+    second: BlueCharge_Sheet_39
+  - first:
+      213: 5059572697638589750
+    second: BlueCharge_Sheet_40
+  - first:
+      213: -8103517426265911253
+    second: BlueCharge_Sheet_41
+  - first:
+      213: -971459950004234151
+    second: BlueCharge_Sheet_42
+  - first:
+      213: -2155296974820741362
+    second: BlueCharge_Sheet_43
+  - first:
+      213: -4538673583353809229
+    second: BlueCharge_Sheet_44
+  - first:
+      213: 3376494226330085514
+    second: BlueCharge_Sheet_45
+  - first:
+      213: 3707128467258689006
+    second: BlueCharge_Sheet_46
+  - first:
+      213: 949909900482106641
+    second: BlueCharge_Sheet_47
+  - first:
+      213: 9033982157740850451
+    second: BlueCharge_Sheet_48
+  - first:
+      213: -3058038394083254907
+    second: BlueCharge_Sheet_49
+  - first:
+      213: -5239241614303411972
+    second: BlueCharge_Sheet_50
+  - first:
+      213: 7343574437913770591
+    second: BlueCharge_Sheet_51
+  - first:
+      213: 5678132930451656221
+    second: BlueCharge_Sheet_52
+  - first:
+      213: -3285949771916957657
+    second: BlueCharge_Sheet_53
+  - first:
+      213: 8109967925166797587
+    second: BlueCharge_Sheet_54
+  - first:
+      213: 2652325350101296718
+    second: BlueCharge_Sheet_55
+  - first:
+      213: -3191961493800881987
+    second: BlueCharge_Sheet_56
+  - first:
+      213: 332520316155691859
+    second: BlueCharge_Sheet_57
+  - first:
+      213: -7332058925966450186
+    second: BlueCharge_Sheet_58
+  - first:
+      213: -969580931636148994
+    second: BlueCharge_Sheet_59
+  - first:
+      213: -2187210538573241030
+    second: BlueCharge_Sheet_60
+  - first:
+      213: -6655782850773863963
+    second: BlueCharge_Sheet_61
+  - first:
+      213: -7690391555971636300
+    second: BlueCharge_Sheet_62
+  - first:
+      213: 1247194317818479309
+    second: BlueCharge_Sheet_63
+  - first:
+      213: 8143246044350573887
+    second: BlueCharge_Sheet_64
+  - first:
+      213: -7113666464567622273
+    second: BlueCharge_Sheet_65
+  - first:
+      213: 1953795717628485707
+    second: BlueCharge_Sheet_66
+  - first:
+      213: 762964891424840264
+    second: BlueCharge_Sheet_67
+  - first:
+      213: 5544364694546401398
+    second: BlueCharge_Sheet_68
+  - first:
+      213: 493473606637535527
+    second: BlueCharge_Sheet_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189f05956c62333f0800000000000000
+      internalID: -922350865336960639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40bdfa1b6f6bf1f60800000000000000
+      internalID: 8007319833147333380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba407e944ba2d9db0800000000000000
+      internalID: -4783620275375242069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899e28e1839251890800000000000000
+      internalID: -7488033484426778216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de755db147d7ce140800000000000000
+      internalID: 4750309644605675501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83bcbb9a16683e10800000000000000
+      internalID: 2177602684301652874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b087a981c11e74f0800000000000000
+      internalID: -829205758453776207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ee09a0cafa66430800000000000000
+      internalID: 3775898491043245685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc40db99db4aa6590800000000000000
+      internalID: -7680145080291883828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6f468fcac95f910800000000000000
+      internalID: 1870573486957983453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82f634cf5f9226d0800000000000000
+      internalID: -3016673566722166133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d758ec0d29958a080800000000000000
+      internalID: -9175985753664092803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c037daedbb683a0800000000000000
+      internalID: -6663432033580938167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3616aeb39e9d2f550800000000000000
+      internalID: 6193252033343676771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc67e69d48973f6c0800000000000000
+      internalID: -4110808423368591668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b570ef61703eb80800000000000000
+      internalID: -8366835887391679616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9eb687521eac5e0800000000000000
+      internalID: -1888449542678124080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlueCharge_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e0e2ac617298c80800000000000000
+      internalID: -8320075857755500901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 513652754b11d3f4e80e9ec498034eea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":3.0},"gridSpriteSize":{"x":96.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      BlueCharge_Sheet_0: -922350865336960639
+      BlueCharge_Sheet_1: 8007319833147333380
+      BlueCharge_Sheet_10: -3016673566722166133
+      BlueCharge_Sheet_11: -9175985753664092803
+      BlueCharge_Sheet_12: -6663432033580938167
+      BlueCharge_Sheet_13: 6193252033343676771
+      BlueCharge_Sheet_14: -4110808423368591668
+      BlueCharge_Sheet_15: -8366835887391679616
+      BlueCharge_Sheet_16: -1888449542678124080
+      BlueCharge_Sheet_17: -8320075857755500901
+      BlueCharge_Sheet_2: -4783620275375242069
+      BlueCharge_Sheet_3: -7488033484426778216
+      BlueCharge_Sheet_4: 4750309644605675501
+      BlueCharge_Sheet_5: 2177602684301652874
+      BlueCharge_Sheet_6: -829205758453776207
+      BlueCharge_Sheet_7: 3775898491043245685
+      BlueCharge_Sheet_8: -7680145080291883828
+      BlueCharge_Sheet_9: 1870573486957983453
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

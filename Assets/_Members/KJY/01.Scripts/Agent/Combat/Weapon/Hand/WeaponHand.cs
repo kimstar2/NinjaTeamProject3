@@ -13,8 +13,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         public override void SetOwner(ModuleOwner moduleOwner)
         {
             base.SetOwner(moduleOwner);
-            LeftHand.Init();
-            RightHand.Init();
 
             LeftHand.OnAttackMotionEnd += HandleAttackMotionEnd;
             RightHand.OnAttackMotionEnd += HandleAttackMotionEnd;
@@ -57,6 +55,12 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         
         private void HandleAttackMotionEnd()
         {
+            CanChange = true;
+        }
+
+        private void OnDisable()
+        {
+            IsAttacking = false;
             CanChange = true;
         }
         
