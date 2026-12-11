@@ -4,6 +4,7 @@ using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
+using _Members.PJH._01.Script;
 using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace _Members.NKY.Scripts.Enemy
         public AgentStats StatsCompo { get; private set; }
         public AstarMovementModule MoveCompo { get; private set; }
         public AgentWeaponHandler WeaponCompo {get; private set;}
+        public SkillModule SkillCompo {get; private set;}
         public BehaviorGraphAgent AgentGraphCompo {get; private set;}
         
         protected DamageData _damageData = new DamageData(1, Vector2.zero);
@@ -36,6 +38,9 @@ namespace _Members.NKY.Scripts.Enemy
             MoveCompo = GetModule<AstarMovementModule>();
             WeaponCompo = GetModule<AgentWeaponHandler>();
             AgentGraphCompo = GetComponent<BehaviorGraphAgent>();
+            
+            if(EnemyData.isElite)
+                SkillCompo =  GetModule<SkillModule>();
             
             Init();
         }
@@ -53,6 +58,11 @@ namespace _Members.NKY.Scripts.Enemy
             
             WeaponCompo.AddWeapon(EnemyData.weaponData);
             WeaponCompo.ChangeWeapon(EnemyData.weaponData.WeaponType);
+
+            if (EnemyData.isElite && SkillCompo != null)
+            {
+                SkillCompo.Init(EnemyData.skillData);
+            }
         }
         
 
@@ -60,7 +70,7 @@ namespace _Members.NKY.Scripts.Enemy
         {
             StatsCompo.Add(StatType.MaxHealth, new StatUnit(EnemyData.maxHealth));
             StatsCompo.Add(StatType.Health, new StatUnit(EnemyData.maxHealth));
-            //StatsCompo.Add(StatType., new StatUnit(enemyData.defense)); // ���� ����
+            //StatsCompo.Add(StatType., new StatUnit(enemyData.defense)); //          
             StatsCompo.Add(StatType.Speed, new StatUnit(EnemyData.moveSpeed));
             StatsCompo.Add(StatType.AttackPower, new StatUnit(EnemyData.attack));
             StatsCompo.Add(StatType.AttackSpeed, new StatUnit(EnemyData.attackCooldown));

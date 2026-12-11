@@ -14,13 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemyType: 0
   isElite: 0
-  enemyElemental: 0
+  eliteElemental: 0
   maxHealth: 100
   defense: 20
   moveSpeed: 3
   attack: 8
-  attackRange: 0
-  attackCooldown: 0
+  attackRange: 4
+  attackCooldown: 2
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
+  skillData: {fileID: 0}
   detectRange: 6
   outDetectRange: 9
