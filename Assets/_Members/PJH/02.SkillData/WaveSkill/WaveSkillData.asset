@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
   m_Name: WaveSkillData
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
-  maxRadius: 3
+  maxRadius: 0.8
   skillID: 1002
   skillName: Wave
+  skillType: 0
   skillDamage: 20
   coolTime: 2
-  castTime: 2
+  castTime: 1.2
   skillAnimHash: {fileID: 11400000, guid: 913d18947ef7665499fc4ad5f01d793b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
   onHitEffects:

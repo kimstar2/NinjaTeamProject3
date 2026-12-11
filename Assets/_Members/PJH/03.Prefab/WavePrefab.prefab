@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.32, y: 1.32, z: 1.32}
+  m_LocalScale: {x: 1.59, y: 1.59, z: 1.59}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8158740900598157081}
@@ -258,7 +258,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4, y: 4}
+  m_Size: {x: 0.36, y: 0.36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -643,6 +643,5 @@ MonoBehaviour:
   <Item>k__BackingField: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
   <BaseColor>k__BackingField: {r: 1, g: 1, b: 0, a: 0.32941177}
   <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.49019608}
-  rangeWarning: {fileID: 4660002237489845919}
   hitArea: {fileID: 3015931960241867249}
   impactFeedback: {fileID: -1745577185824607051}
