@@ -83,30 +83,14 @@ namespace _Members.PJH._01.Script.Skill
                     {
                         if (!hitCollider.Add(hitArea.Result[i])) continue;
                         Vector2 dir = (hitArea.Result[i].transform.position - transform.position).normalized;
-                        player.ApplyDamage(new DamageData(SkillData.skillDamage,dir));
-                        CheckSkillStatusEffect(player);
+                        ApplySkillHit(player, dir);
                     }
                 }
                 await UniTask.NextFrame(ct); 
             }
         }
 
-        private void CheckSkillStatusEffect(IDamageable player)
-        {
-            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
-            {
-                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
-
-                if (statusEffect != null)
-                {
-                    foreach (var effect in SkillData.onHitEffects)
-                    {
-                        if (effect.type == StatusEffectType.Slow)
-                            statusEffect.ApplySlow(effect.slowAmount, effect.duration);
-                    }
-                }
-            }
-        }
+        
 
 
         private async UniTask CastAfterWarning(CancellationToken token)
