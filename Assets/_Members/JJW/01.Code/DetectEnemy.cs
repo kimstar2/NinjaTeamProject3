@@ -1,51 +1,62 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using _Members.KJY._01.Scripts.Agent;
 using _Members.CJY.Scripts;
+using _Members.JJW._01.Code;
+using _Members.KJY._01.Scripts.Agent;
+using _Members.KJY._01.Scripts.Object.Detector;
+using UnityEngine;
 
+[RequireComponent(typeof(CircleOverlap))]
 public class DetectEnemy : MonoBehaviour
 {
-    [SerializeField] private float radius = 15f;
-    [SerializeField] private LayerMask enemyMask;
-    [SerializeField] private LayerMask bossMask;
+    [SerializeField] private CircleOverlap hitArea;
 
-    public Collider2D[] Hits {get; private set;}
-    public Transform[] Targets { get; private set; } = System.Array.Empty<Transform>();
+    public Collider2D[] Hits { get; private set; } = Array.Empty<Collider2D>();
+    public Transform[] Targets { get; private set; } = Array.Empty<Transform>();
+    internal MissileTarget[] Selected { get; private set; } = Array.Empty<MissileTarget>();
 
     public void OnDetectEnemy()
     {
-        Vector2 center = transform.position;
-        int targetMask = enemyMask.value | bossMask.value;
-        Hits = Physics2D.OverlapCircleAll(transform.position, radius, targetMask);
+        Vector2 center = hitArea.TargetTransform.position;
+        hitArea.Detect();
 
-        var enemies = new HashSet<Transform>();
+        // 버퍼가 가득 차면 반경 안의 모든 후보를 다시 받아 거리순으로 고른다.
+        if (hitArea.Count == hitArea.Result.Length)
+        {
+            var allHits = new List<Collider2D>(hitArea.Count * 2);
+            Physics2D.OverlapCircle(center, hitArea.Radius, hitArea.ContactFilter, allHits);
+            Hits = allHits.ToArray();
+        }
+        else
+        {
+            Hits = new Collider2D[hitArea.Count];
+            Array.Copy(hitArea.Result, Hits, hitArea.Count);
+        }
 
-
+        var caster = GetComponentInParent<AbstractAgent>();
+        var enemies = new Dictionary<Transform, MissileTarget>();
         foreach (var hit in Hits)
         {
             var agent = hit.GetComponentInParent<AbstractAgent>();
             if (agent != null)
             {
-                if (!agent.IsDead)
-                    enemies.Add(agent.transform);
+                if (agent != caster && !enemies.ContainsKey(agent.transform))
+                    enemies.Add(agent.transform, new MissileTarget(agent));
 
                 continue;
             }
 
             var boss = hit.GetComponentInParent<BossHealth>();
-            if (boss != null && !boss.IsDead)
-                enemies.Add(boss.transform);
+            if (boss != null && !enemies.ContainsKey(boss.transform))
+                enemies.Add(boss.transform, new MissileTarget(boss, hit));
         }
-        Targets = enemies
-            .OrderBy(enemy => ((Vector2)enemy.position - center).sqrMagnitude)
+
+        Selected = enemies.Values
+            .Where(target => target.IsAlive)
+            .OrderBy(target => (target.Center - center).sqrMagnitude)
             .Take(10)
             .ToArray();
-
-        void OnDrawGizmosSelected()
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, radius);
-        }
+        Targets = Array.ConvertAll(Selected, target => target.Root);
     }
 }
