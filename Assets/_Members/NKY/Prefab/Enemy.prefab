@@ -203,9 +203,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
-  agentRadius: 5
-  body: {fileID: 5658266984671285055}
-  showDebug: 1
 --- !u!1 &2262585331751361872
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,37 +325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d348f8708b746f09027f022e11a1a0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerStats
-  <BaseStats>k__BackingField:
-  - statType: 1
-    stat:
-      useDebug: 0
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
-  - statType: 0
-    stat:
-      useDebug: 0
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
-  - statType: 2
-    stat:
-      useDebug: 0
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
-  - statType: 3
-    stat:
-      useDebug: 0
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
-  - statType: 4
-    stat:
-      useDebug: 0
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
+  <BaseStats>k__BackingField: []
 --- !u!1 &3240163197411363484
 GameObject:
   m_ObjectHideFlags: 0
