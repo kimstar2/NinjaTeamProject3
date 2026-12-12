@@ -15,7 +15,13 @@ namespace _TevLib.FeedbackSystem.Feedbacks
         private float _endTime;
 
         public override bool IsPlaying => Time.time < _endTime;
-        
+
+        public void PlaySound(SoundClipSO sound)
+        {
+            soundClip = sound;
+            PlayFeedback();
+        }
+
         public override void PlayFeedback()
         {
             if (soundClip == null)
