@@ -1,11 +1,15 @@
+using System.Diagnostics;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
 {
     public class MapLoader : MonoBehaviour
     {
+        public static MapSettingSOList MapList;
+
         [Header("Data")]
-        [SerializeField] private MapSettingSO _mapData;
+        [SerializeField] private MapSettingSOList _mapList;
+        [SerializeField] private MapSettingSO _defaultMapData;
 
         [Header("Components")]
         [SerializeField] private BSPMapGenerator _mapGenerator;
@@ -19,27 +23,35 @@ namespace _Members.KDH.Scripts.Map
 
         private void Start()
         {
-            MapLoad();
+            MapList = _mapList;
+            MapLoad(_defaultMapData);
         }
 
         private void Initalize()
         {
-            _mapGenerator.Init(_mapData);
-            _tilemapGenerator.Init(_mapData.mapTileData);
-            _enemyGenerator.Init(_mapData.mapEnemyData);
-            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, _mapData.mapObstacleData, _tilemapGenerator);
+            _mapGenerator.Init(_defaultMapData);
+            _tilemapGenerator.Init(_defaultMapData.mapTileData);
+            _enemyGenerator.Init(_defaultMapData.mapEnemyData);
+            _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, _defaultMapData.mapObstacleData, _tilemapGenerator);
         }
 
-        private void MapGenerate()
+        private void MapGenerate(MapSettingSO mapData)
         {
-            _mapGenerator.GenerateMap();
-            _tilemapGenerator.ClearAllTiles();
-            _obstacleGenerator.GenerateObstables();
-            _tilemapGenerator.GenerateTiles(_mapGenerator);
-            _spawnPointer.PlayerSpawn(_mapGenerator);
-            _enemyGenerator.SpawnEnemies(_mapGenerator);
-            _colliderGenerator.SetCollider();
-            _enemyGenerator.ApplyMap(_tilemapGenerator);
+            if (mapData.mapType == MapType.enemyStage)
+            {
+                _mapGenerator.GenerateMap();
+                _tilemapGenerator.ClearAllTiles();
+                _obstacleGenerator.GenerateObstables();
+                _tilemapGenerator.GenerateTiles(_mapGenerator);
+                _spawnPointer.PlayerSpawn(_mapGenerator);
+                _enemyGenerator.SpawnEnemies(_mapGenerator);
+                _colliderGenerator.SetCollider();
+                _enemyGenerator.ApplyMap(_tilemapGenerator);
+            }
+            else
+            {
+
+            }
         }
 
         private void ConnectEnemy()
@@ -49,10 +61,11 @@ namespace _Members.KDH.Scripts.Map
             _enemyList.EnemyAllSubscribe(_elevatorGenerator, _mapGenerator);
         }
 
-        public void MapLoad()
+        public void MapLoad(MapSettingSO mapData)
         {
+            _defaultMapData = mapData;
             Initalize();
-            MapGenerate();
+            MapGenerate(mapData);
             ConnectEnemy();
         }
     }

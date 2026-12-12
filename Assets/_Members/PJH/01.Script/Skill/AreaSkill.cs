@@ -25,30 +25,27 @@ namespace _Members.PJH._01.Script.Skill
         private bool _isAttacking;
         private bool hasApplidHit;
 
-        protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
-        {
-            Vector3 parentScale = warning.parent.lossyScale;
-            float diameter = SkillData.maxRadius * 2f;
+        private RangeWarning rangeWarning;
 
-            warning.position = hitArea.TargetTransform.position;
-            warning.localScale = new Vector3(
-                diameter / (spriteSize.x * Mathf.Abs(parentScale.x)),
-                diameter / (spriteSize.y * Mathf.Abs(parentScale.y)),
-                1f);
+
+        protected override void Awake()
+        {
+            base.Awake();
+            rangeWarning = GetComponentInChildren<RangeWarning>();
+
         }
+
 
         public override void UseSkill()
         {
-            UseSkillAsync(destroyCancellationToken).Forget();
+            hasApplidHit = false;
+            CastAfterWarning(CancellationToken.None).Forget();
         }
 
         public override async UniTask UseSkillAsync(CancellationToken token)
         {
             hasApplidHit = false;
-
-            if (!await CastAfterWarning(token))
-                return;
-
+            await CastAfterWarning(token);
             await base.UseSkillAsync(token);
         }
 
@@ -86,19 +83,73 @@ namespace _Members.PJH._01.Script.Skill
                     {
                         if (!hitCollider.Add(hitArea.Result[i])) continue;
                         Vector2 dir = (hitArea.Result[i].transform.position - transform.position).normalized;
-                        ApplySkillHit(player, dir);
+                        player.ApplyDamage(new DamageData(SkillData.skillDamage,dir));
+                        CheckSkillStatusEffect(player);
                     }
                 }
                 await UniTask.NextFrame(ct); 
             }
         }
 
-        
+        private void CheckSkillStatusEffect(IDamageable player)
+        {
+            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
+            {
+                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
 
+                if (statusEffect != null)
+                {
+                    foreach (var effect in SkillData.onHitEffects)
+                    {
+                        if (effect.type == StatusEffectType.Slow)
+                            statusEffect.ApplySlow(effect.slowAmount, effect.duration);
+                    }
+                }
+            }
+        }
+
+
+        private async UniTask CastAfterWarning(CancellationToken token)
+        {
+            float duration = SkillData.castTime;
+
+
+            if (duration > 0f)
+            {
+                ShowRangeWarning();
+                
+                if(rangeWarning != null)
+                    rangeWarning.PlayColor(BaseColor, MaxColor, SkillData.castTime);
+                
+                await UniTask.WaitForSeconds(SkillData.castTime, cancellationToken: token);
+            }
+            
+            if(rangeWarning != null)
+                rangeWarning.SetActiveFalse();
+        }
         
         
-        
-   
+        private void ShowRangeWarning()
+        {
+            if (rangeWarning == null ||
+                !rangeWarning.TryGetComponent<SpriteRenderer>(out var render) ||
+                render.sprite == null)
+                return;
+
+            Transform warning = rangeWarning.transform;
+            Vector3 spriteSize = render.sprite.bounds.size;
+            Vector3 parentScale = warning.parent.lossyScale;
+            float diameter = SkillData.maxRadius * 2f;
+
+            render.color = BaseColor;
+            warning.position = hitArea.TargetTransform.position;
+            warning.localScale = new Vector3(
+                diameter / (spriteSize.x * Mathf.Abs(parentScale.x)),
+                diameter / (spriteSize.y * Mathf.Abs(parentScale.y)),
+                1f);
+
+            rangeWarning.SetActiveTrue();
+        }
 
         
         

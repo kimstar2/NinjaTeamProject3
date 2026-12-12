@@ -200,7 +200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a17653581486db4b90e0ffbda2c7deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.EnemyList
-  <EnemyHealthCompos>k__BackingField: []
 --- !u!1 &2556558843632963675
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,7 +403,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84f5eb74d1341e846b5430b18f852f23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapLoader
-  _mapData: {fileID: 0}
+  _mapList: {fileID: 11400000, guid: 1af8e78e0170bcb4f9aac299834e200a, type: 2}
+  _defaultMapData: {fileID: 0}
   _mapGenerator: {fileID: 8892195656276793281}
   _tilemapGenerator: {fileID: 4298409468063721732}
   _colliderGenerator: {fileID: 2751407031692250911}
@@ -661,7 +661,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6464141af5bc2fb4791b4571eee19ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapObstacleGenerator
-  nullTileBase: {fileID: 11400000, guid: 95e1073b2f9bd334d906c51b5ae4df61, type: 2}
+  nullTileBase: {fileID: 11400000, guid: 9d1dc745f48fdab44a683a9189f4ad5a, type: 2}
 --- !u!1 &8119916062892030315
 GameObject:
   m_ObjectHideFlags: 0

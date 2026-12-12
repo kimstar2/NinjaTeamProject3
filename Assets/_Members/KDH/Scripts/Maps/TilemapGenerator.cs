@@ -22,15 +22,12 @@ namespace _Members.KDH.Scripts.Map
             _wallBaseTile = data.wallTile;
         }
 
-        public void ClearAllTiles()
+        public void GenerateTiles(BSPMapGenerator mapGenerator)
         {
             _tiles.Clear();
             FloorTilemap.ClearAllTiles();
             WallTilemap.ClearAllTiles();
-        }
 
-        public void GenerateTiles(BSPMapGenerator mapGenerator)
-        {
             DrawRoomTiles(mapGenerator.RootNode);
             DrawRoadTiles(mapGenerator);
             DrawWallTiles(mapGenerator);

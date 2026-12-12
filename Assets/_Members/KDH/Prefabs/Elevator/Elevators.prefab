@@ -62,6 +62,10 @@ PrefabInstance:
       value: Right Elevator
       objectReference: {fileID: 0}
     - target: {fileID: 1561867884680720206, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: mapType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1561867884680720206, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
       propertyPath: elevators
       value: 
       objectReference: {fileID: 1558946887181345321}

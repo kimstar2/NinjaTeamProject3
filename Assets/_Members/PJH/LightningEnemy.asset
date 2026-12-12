@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
-  m_Name: FirballEnemy
+  m_Name: LightningEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemyType: 0
   isElite: 1
@@ -22,6 +22,6 @@ MonoBehaviour:
   attackRange: 4
   attackCooldown: 2
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
-  skillData: {fileID: 11400000, guid: 5817c5e83188c204f8cead69bdf0b22a, type: 2}
+  skillData: {fileID: 11400000, guid: 7b6a9506f945e9946b152a44ef4433dc, type: 2}
   detectRange: 6
   outDetectRange: 9

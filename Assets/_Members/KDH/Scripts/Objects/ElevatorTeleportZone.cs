@@ -16,6 +16,7 @@ namespace _Members.KDH.Scripts.Object
         private CancellationTokenSource _token;
 
         [Header("Components")]
+        [SerializeField] private MapType mapType;
         [SerializeField] private Elevator elevator;
         [SerializeField] private ElevatorAll elevators;
         [SerializeField] private ElevatorDoorController consoleElevator;
@@ -65,7 +66,7 @@ namespace _Members.KDH.Scripts.Object
 
                 PlayerController player = FindFirstObjectByType<PlayerController>();
                 elevators?.ExtinctionAll(elevator);
-                _mapLoader.MapLoad();
+                _mapLoader.MapLoad(MapLoader.MapList.GetRandomMap(mapType));
                 gameObject.transform.position = player.gameObject.transform.position;
                 _hasTeleported = true;
 
