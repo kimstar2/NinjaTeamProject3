@@ -176,11 +176,22 @@ MonoBehaviour:
   onSecond:
     m_PersistentCalls:
       m_Calls: []
---- !u!4 &264624956 stripped
+--- !u!4 &100815892 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 6657171793178459237, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+  m_CorrespondingSourceObject: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
   m_PrefabInstance: {fileID: 1401086623}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &249537642 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1685089514802943016, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+  m_PrefabInstance: {fileID: 1401086623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab66a81134a7a1b46aa4e5637a1662df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.ElevatorGenerator
 --- !u!1 &415516773
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,7 +304,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 100815892}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &497864729
@@ -512,6 +524,11 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 6930ac5d186c284418c47da7b3c96771, type: 2}
+--- !u!1 &619152152 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8364655869833384756, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+  m_PrefabInstance: {fileID: 1468506093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &660900912
 GameObject:
   m_ObjectHideFlags: 0
@@ -544,8 +561,20 @@ Transform:
   - {fileID: 983558093}
   - {fileID: 1637654064}
   - {fileID: 1059625891}
+  - {fileID: 1029489079}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &881164382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8892195656276793281, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+  m_PrefabInstance: {fileID: 1401086623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e9be9032cb25b84b95a6b37622b87c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.BSPMapGenerator
 --- !u!1001 &983558092
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -597,6 +626,10 @@ PrefabInstance:
     - target: {fileID: 1222888002952865261, guid: b2386935fc182f743a53d6a3d9c02346, type: 3}
       propertyPath: m_Name
       value: Minimap Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 3927878267979125641, guid: b2386935fc182f743a53d6a3d9c02346, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 520
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -706,6 +739,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7313214057233376972, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
   m_PrefabInstance: {fileID: 985477215}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1025526785 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 842241789224523117, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+  m_PrefabInstance: {fileID: 1401086623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a17653581486db4b90e0ffbda2c7deb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.EnemyList
 --- !u!1 &1029489078
 GameObject:
   m_ObjectHideFlags: 0
@@ -733,12 +777,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1029489078}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 660900913}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1029489080
 MonoBehaviour:
@@ -752,7 +796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c2dfc7f76f8dfe4b9701035a3b1ea6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.FieldOfView
-  target: {fileID: 264624956}
+  target: {fileID: 1468506095}
   rayCount: 100
   viewDistance: 50
   targetLayer:
@@ -783,7 +827,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 10301, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -814,7 +858,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1029489078}
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1059625886
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,7 +1015,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 492400602}
     m_Modifications:
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -991,15 +1035,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1012,6 +1056,18 @@ PrefabInstance:
     - target: {fileID: 396771753792605193, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685089514802943016, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+      propertyPath: destroyBoxSize.x
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685089514802943016, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+      propertyPath: destroyBoxSize.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1685089514802943016, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+      propertyPath: destroyObjectLayer.m_Bits
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 4610043333163372171, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: m_Name
@@ -1241,7 +1297,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1359740924685341870, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1709388236}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8364655869833384756, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1468506103}
   m_SourcePrefab: {fileID: 100100000, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
 --- !u!114 &1468506094 stripped
 MonoBehaviour:
@@ -1281,6 +1340,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95e5f2c0d6c24c698267196f2227a082, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.Stats.ComboStatApplier
+--- !u!114 &1468506103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619152152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d0ebea8e97419644a07d8cf0f4f16fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.TestAutoKillEnemy
+  elevatorGenerator: {fileID: 249537642}
+  mapGenerator: {fileID: 881164382}
+  enemyList: {fileID: 1025526785}
 --- !u!1 &1555276711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1457,7 +1531,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.2528302, g: 0.2528302, b: 0.2528302, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1486,7 +1560,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 471
+    m_Bits: 2098135
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -3003,8 +3077,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1404654404}
   - {fileID: 492400602}
-  - {fileID: 1401086623}
   - {fileID: 660900913}
   - {fileID: 1555276712}
   - {fileID: 984943027}
-  - {fileID: 1029489079}
