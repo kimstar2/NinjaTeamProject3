@@ -10,12 +10,12 @@ namespace _Members.CJY.Scripts
         public string Desc;
         public LayerMask AttackTarget;
         
-        [Header("Stat")]
+        [Header("Stats")]
         public int HP;
         public float Speed;
-        
         public float DetectRange;
         public float AttackRange;
         public float AttackPower;
+        public float PatternCool;
     }
 }

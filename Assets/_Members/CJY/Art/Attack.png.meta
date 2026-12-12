@@ -1,88 +1,25 @@
 fileFormatVersion: 2
-guid: b01465f17d136a545911efc9e5fe030f
+guid: 0529c4bfef02d6b4fb19b70498adc1d6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2503992082558401399
-    second: boom_0
+      213: -7008412969330441016
+    second: Attack_0
   - first:
-      213: 9111150600016823862
-    second: boom_1
+      213: -7763475090823894447
+    second: Attack_1
   - first:
-      213: 5437214347655066729
-    second: boom_2
+      213: 302641331129538988
+    second: Attack_2
   - first:
-      213: 6833750909587655342
-    second: boom_3
+      213: -6329420634031446844
+    second: Attack_3
   - first:
-      213: -6157566862397466490
-    second: boom_4
+      213: -910092549403018386
+    second: Attack_4
   - first:
-      213: 6927279314453926954
-    second: boom_5
-  - first:
-      213: -8994576315946692409
-    second: boom_6
-  - first:
-      213: -2562049552109183989
-    second: boom_7
-  - first:
-      213: -8704068670747757520
-    second: boom_8
-  - first:
-      213: 4525384175090441893
-    second: boom_9
-  - first:
-      213: 1663730615441722115
-    second: boom_10
-  - first:
-      213: 8530872263456394864
-    second: boom_11
-  - first:
-      213: -2270827172882514648
-    second: boom_12
-  - first:
-      213: 5587169252079540320
-    second: boom_13
-  - first:
-      213: -4380119760172914283
-    second: boom_14
-  - first:
-      213: -1310613619718599681
-    second: boom_15
-  - first:
-      213: -8230037915832632556
-    second: boom_16
-  - first:
-      213: 551234570329752634
-    second: boom_17
-  - first:
-      213: -3657422495081768039
-    second: boom_18
-  - first:
-      213: 4838656829470075353
-    second: boom_19
-  - first:
-      213: -6943156433986449034
-    second: boom_20
-  - first:
-      213: -7527834095012581979
-    second: boom_21
-  - first:
-      213: 8941873198621312867
-    second: boom_22
-  - first:
-      213: 7909550162688966401
-    second: boom_23
-  - first:
-      213: 3753109762924888445
-    second: boom_24
-  - first:
-      213: -5839936911095591931
-    second: boom_25
-  - first:
-      213: 2018017033314512488
-    second: boom_26
+      213: 221524225039350300
+    second: Attack_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -129,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 8
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -191,7 +128,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: boom_0
+      name: Attack_0
       rect:
         serializedVersion: 2
         x: 0
@@ -206,14 +143,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 77bb8494887ffb220800000000000000
-      internalID: 2503992082558401399
+      spriteID: 8c481db598d1dbe90800000000000000
+      internalID: -7008412969330441016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boom_1
+      name: Attack_1
       rect:
         serializedVersion: 2
         x: 128
@@ -228,14 +165,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6360711a23f417e70800000000000000
-      internalID: 9111150600016823862
+      spriteID: 15a29dc9988924490800000000000000
+      internalID: -7763475090823894447
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boom_2
+      name: Attack_2
       rect:
         serializedVersion: 2
         x: 256
@@ -250,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 96433af34add47b40800000000000000
-      internalID: 5437214347655066729
+      spriteID: ca9d35cefa2333400800000000000000
+      internalID: 302641331129538988
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boom_3
+      name: Attack_3
       rect:
         serializedVersion: 2
         x: 384
@@ -272,14 +209,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eaa8979de3c56de50800000000000000
-      internalID: 6833750909587655342
+      spriteID: 4c42782d7716928a0800000000000000
+      internalID: -6329420634031446844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boom_4
+      name: Attack_4
       rect:
         serializedVersion: 2
         x: 512
@@ -294,14 +231,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6881516109deb8aa0800000000000000
-      internalID: -6157566862397466490
+      spriteID: e6b7a10f5a3be53f0800000000000000
+      internalID: -910092549403018386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boom_5
+      name: Attack_5
       rect:
         serializedVersion: 2
         x: 640
@@ -316,52 +253,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a2410fd85d3a22060800000000000000
-      internalID: 6927279314453926954
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: boom_6
-      rect:
-        serializedVersion: 2
-        x: 768
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c01bd6fe78dc2380800000000000000
-      internalID: -8994576315946692409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: boom_7
-      rect:
-        serializedVersion: 2
-        x: 896
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b0c5595b185c17cd0800000000000000
-      internalID: -2562049552109183989
+      spriteID: c1a3d96eb13031300800000000000000
+      internalID: 221524225039350300
       vertices: []
       indices: 
       edges: []
@@ -370,7 +263,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ab8cd7e81cd90ef4a83854f7adec8831
+    spriteID: 3656a126f8cb0de44b7abf43a1be9a6b
     internalID: 0
     vertices: []
     indices: 
@@ -380,16 +273,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":74.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      boom_0: 2503992082558401399
-      boom_1: 9111150600016823862
-      boom_2: 5437214347655066729
-      boom_3: 6833750909587655342
-      boom_4: -6157566862397466490
-      boom_5: 6927279314453926954
-      boom_6: -8994576315946692409
-      boom_7: -2562049552109183989
+      Attack_0: -7008412969330441016
+      Attack_1: -7763475090823894447
+      Attack_2: 302641331129538988
+      Attack_3: -6329420634031446844
+      Attack_4: -910092549403018386
+      Attack_5: 221524225039350300
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
