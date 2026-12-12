@@ -622,8 +622,8 @@ MonoBehaviour:
   m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 1
+  m_NormalMapDistance: 30
+  m_NormalMapQuality: 0
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 0.75
@@ -696,13 +696,16 @@ MonoBehaviour:
   <BaseApplyStats>k__BackingField:
   - statType: 2
     statModType: 0
-    applyValue: 0.2
+    applyValue: 0.1
   - statType: 5
     statModType: 2
-    applyValue: 0.1
+    applyValue: 0.025
   - statType: 6
     statModType: 0
     applyValue: 1
+  - statType: 4
+    statModType: 2
+    applyValue: 0.01
   onAttackFeedback: {fileID: 6243283824915595336}
 --- !u!1 &3473372413209120695
 GameObject:
@@ -1034,8 +1037,8 @@ MonoBehaviour:
   m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 1
+  m_NormalMapDistance: 30
+  m_NormalMapQuality: 0
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 0.75
@@ -1698,7 +1701,7 @@ MonoBehaviour:
       useDebug: 0
       baseValue: 100
       minValue: 0
-      maxValue: 0
+      maxValue: 100
   - statType: 0
     stat:
       useDebug: 0
@@ -1710,19 +1713,25 @@ MonoBehaviour:
       useDebug: 0
       baseValue: 12
       minValue: 0
-      maxValue: 50
+      maxValue: 20
   - statType: 5
     stat:
       useDebug: 0
       baseValue: 0.1
       minValue: 0
-      maxValue: 1.5
+      maxValue: 0.75
   - statType: 6
     stat:
       useDebug: 0
       baseValue: 0
       minValue: 0
       maxValue: Infinity
+  - statType: 4
+    stat:
+      useDebug: 0
+      baseValue: 5
+      minValue: 0
+      maxValue: 75
 --- !u!1 &8591347419456557695
 GameObject:
   m_ObjectHideFlags: 0
@@ -6720,8 +6729,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc71fc712d042d096e4f1cddbe24cd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.HealthTaker
-  takeDamage: 5
-  takeInterval: 1
+  takeDamage: 1
+  takeInterval: 0.3
   startTaking: 1
 --- !u!1 &9198370884595217244
 GameObject:

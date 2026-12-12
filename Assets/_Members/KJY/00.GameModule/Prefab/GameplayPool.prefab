@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2835961044918510582
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5570238668626059552}
+  m_Layer: 0
+  m_Name: VFX Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5570238668626059552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2835961044918510582}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7313214057233376972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4921339007032592926
 GameObject:
   m_ObjectHideFlags: 0
@@ -29,7 +60,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5570238668626059552}
+  - {fileID: 2078314659283061360}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4287265139778204389
@@ -46,9 +79,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolingService
   poolingList: {fileID: 11400000, guid: 38cdd9fd48fe97444a3ddd70136ab264, type: 2}
   poolItemSetterList:
-  - parentTrm: {fileID: 7313214057233376972}
+  - parentTrm: {fileID: 5570238668626059552}
     item: {fileID: 11400000, guid: 7c2015839e470a842aa9a8fe7b282d53, type: 2}
-  - parentTrm: {fileID: 7313214057233376972}
+  - parentTrm: {fileID: 5570238668626059552}
     item: {fileID: 11400000, guid: 8beee5b6b5dc3304a859eb5892c45e12, type: 2}
-  - parentTrm: {fileID: 7313214057233376972}
+  - parentTrm: {fileID: 5570238668626059552}
     item: {fileID: 11400000, guid: 1abdb06fd16d4df4db5c45cf5c3464c8, type: 2}
+  - parentTrm: {fileID: 5570238668626059552}
+    item: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
+  - parentTrm: {fileID: 7313214057233376972}
+    item: {fileID: 11400000, guid: 010a7abcbe1625d4bb972ec5917d81e8, type: 2}
+--- !u!1 &8674906067052286194
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2078314659283061360}
+  m_Layer: 0
+  m_Name: Agent Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2078314659283061360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8674906067052286194}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7313214057233376972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

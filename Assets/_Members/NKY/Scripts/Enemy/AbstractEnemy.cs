@@ -2,6 +2,7 @@ using System;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
 using _Members.PJH._01.Script;
@@ -45,13 +46,7 @@ namespace _Members.NKY.Scripts.Enemy
 
         private void Init()
         {
-            _myStateEvent = Instantiate(stateEvent);  
-            AgentGraphCompo.BlackboardReference.SetVariableValue("StateEvent", _myStateEvent);
-            AgentGraphCompo.BlackboardReference.SetVariableValue("DetectRange", EnemyData.detectRange);
-            AgentGraphCompo.BlackboardReference.SetVariableValue("OutDetectRange", EnemyData.outDetectRange);
-            AgentGraphCompo.BlackboardReference.SetVariableValue("AttackRange", EnemyData.attackRange);
-            AgentGraphCompo.BlackboardReference.SetVariableValue("Cooldown", EnemyData.attackCooldown);
-
+            InitializeBlackboard();
             InitStats();
             
             WeaponCompo.AddWeapon(EnemyData.weaponData);
@@ -61,6 +56,16 @@ namespace _Members.NKY.Scripts.Enemy
             {
                 SkillCompo.Init(EnemyData.skillData);
             }
+        }
+
+        protected virtual void InitializeBlackboard()
+        {
+            _myStateEvent = Instantiate(stateEvent);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("StateEvent", _myStateEvent);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("DetectRange", EnemyData.detectRange);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("OutDetectRange", EnemyData.outDetectRange);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("AttackRange", EnemyData.attackRange);
+            AgentGraphCompo.BlackboardReference.SetVariableValue("Cooldown", EnemyData.attackCooldown);
         }
         
 
@@ -86,13 +91,11 @@ namespace _Members.NKY.Scripts.Enemy
         
         protected override void HandleDead()
         {
-            AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
-            AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
-                out EnemyState state);
-            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
-            evt.SendEventMessage(state);
-
+            base.HandleDead();
+            SendState(EnemyState.DEAD);
         }
+
+        public virtual void SendState(EnemyState state) => _myStateEvent.SendEventMessage(state);
 
         protected virtual void Update()
         {

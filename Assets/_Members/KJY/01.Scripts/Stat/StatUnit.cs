@@ -48,6 +48,7 @@ namespace _Members.KJY._01.Scripts.Stat
         public StatUnit(float baseValue) : this() // 기본생성자 호출
         {
             this.baseValue = baseValue;
+            maxValue = float.MaxValue;
         }
         
         public virtual void AddModifier(StatModifier mod)

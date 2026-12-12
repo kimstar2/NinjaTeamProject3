@@ -9,13 +9,15 @@ namespace _Members.KJY._01.Scripts.Agent
     {
         public HealthCompo HealthCompo { get; private set; }
         public Hitbox HitBox { get; private set; }
-        public bool IsDead { get; private set; }
+        public AgentRenderer AgentRenderer { get; private set; }
+        public bool IsDead { get; protected set; }
 
         protected override void InitializeModules()
         {
             base.InitializeModules();
             HealthCompo = GetModule<HealthCompo>();
             HitBox = GetModule<Hitbox>();
+            AgentRenderer = GetModule<AgentRenderer>();
         }
         
         public void AfterInit()
