@@ -1573,7 +1573,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 2098135
+    m_Bits: 6294487
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2304,6 +2304,22 @@ PrefabInstance:
     - target: {fileID: 5268790719430329285, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322429933145198552, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322429933145198552, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322429933145198552, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322429933145198552, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5535850521435697855, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchorMax.y
