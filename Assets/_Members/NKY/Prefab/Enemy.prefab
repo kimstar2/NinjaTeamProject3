@@ -325,6 +325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
   firstWeapon: 3
+  firstWeaponInstance: {fileID: 0}
   defaultWeapons: []
   onAttacked:
     m_PersistentCalls:

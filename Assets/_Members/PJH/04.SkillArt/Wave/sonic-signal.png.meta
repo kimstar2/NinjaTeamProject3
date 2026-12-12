@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: f5034816da173774d9ce6f86014f2e2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -36108949287961005
+    second: sonic-signal_0
+  - first:
+      213: -1317617649985963949
+    second: sonic-signal_1
+  - first:
+      213: -8817068673828559442
+    second: sonic-signal_2
+  - first:
+      213: -605901563614006602
+    second: sonic-signal_3
+  - first:
+      213: -8046166553080291499
+    second: sonic-signal_4
+  - first:
+      213: -8557368332622019462
+    second: sonic-signal_5
+  - first:
+      213: -6333804278662712195
+    second: sonic-signal_6
+  - first:
+      213: -392986711860669586
+    second: sonic-signal_7
+  - first:
+      213: 7180187547669802906
+    second: sonic-signal_8
+  - first:
+      213: -8572712074682461769
+    second: sonic-signal_9
+  - first:
+      213: -5112609988379197890
+    second: sonic-signal_10
+  - first:
+      213: -5936441287550831492
+    second: sonic-signal_11
+  - first:
+      213: -8043550414290078952
+    second: sonic-signal_12
+  - first:
+      213: 9026465119594152221
+    second: sonic-signal_13
+  - first:
+      213: -2288338675695851561
+    second: sonic-signal_14
+  - first:
+      213: 1674674173890774000
+    second: sonic-signal_15
+  - first:
+      213: 7801124642537912211
+    second: sonic-signal_16
+  - first:
+      213: 726639207676238101
+    second: sonic-signal_17
+  - first:
+      213: -7064284837576894311
+    second: sonic-signal_18
+  - first:
+      213: -7571758680880053987
+    second: sonic-signal_19
+  - first:
+      213: 6213403524159492481
+    second: sonic-signal_20
+  - first:
+      213: 3158787560879553194
+    second: sonic-signal_21
+  - first:
+      213: -7310129836701946292
+    second: sonic-signal_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sonic-signal_0
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 1131
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e7a781a17bf7ff0800000000000000
+      internalID: -36108949287961005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_1
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1135
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3583dc67ab1e6bde0800000000000000
+      internalID: -1317617649985963949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_2
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 1121
+        width: 62
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5693881ca73a580800000000000000
+      internalID: -8817068673828559442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_3
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 1122
+        width: 60
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2fee3fcb76797f0800000000000000
+      internalID: -605901563614006602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_4
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 858
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f15008626465090800000000000000
+      internalID: -8046166553080291499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_5
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 847
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7443e127de1e3980800000000000000
+      internalID: -8557368332622019462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_6
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 837
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74b575019ec918a0800000000000000
+      internalID: -6333804278662712195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_7
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 827
+        width: 138
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63981eeaa4db8af0800000000000000
+      internalID: -392986711860669586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_8
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 819
+        width: 154
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9faa87488625a360800000000000000
+      internalID: 7180187547669802906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_9
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 556
+        width: 168
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b199dac9cb970980800000000000000
+      internalID: -8572712074682461769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_10
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 550
+        width: 180
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e3b87ad4c5c09b0800000000000000
+      internalID: -5112609988379197890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_11
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 544
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74f1910a168d9da0800000000000000
+      internalID: -5936441287550831492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_12
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 540
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8133b47c3819f5090800000000000000
+      internalID: -8043550414290078952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_13
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 536
+        width: 208
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d110dd6b332744d70800000000000000
+      internalID: 9026465119594152221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_14
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 277
+        width: 214
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d76c5d39103e30e0800000000000000
+      internalID: -2288338675695851561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_15
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 275
+        width: 218
+        height: 218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3c741d943ad3710800000000000000
+      internalID: 1674674173890774000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_16
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 274
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397b40fb789234c60800000000000000
+      internalID: 7801124642537912211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_17
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 274
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519d96d628a851a00800000000000000
+      internalID: 726639207676238101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_18
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 274
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9981d005e5e96fd90800000000000000
+      internalID: -7064284837576894311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_19
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 18
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d110a2db895bbe690800000000000000
+      internalID: -7571758680880053987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_20
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 18
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181dfafc5917a3650800000000000000
+      internalID: 6213403524159492481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_21
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 18
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaaf527fc8446db20800000000000000
+      internalID: 3158787560879553194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sonic-signal_22
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 18
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e656de4a33d8a90800000000000000
+      internalID: -7310129836701946292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sonic-signal_0: -36108949287961005
+      sonic-signal_1: -1317617649985963949
+      sonic-signal_10: -5112609988379197890
+      sonic-signal_11: -5936441287550831492
+      sonic-signal_12: -8043550414290078952
+      sonic-signal_13: 9026465119594152221
+      sonic-signal_14: -2288338675695851561
+      sonic-signal_15: 1674674173890774000
+      sonic-signal_16: 7801124642537912211
+      sonic-signal_17: 726639207676238101
+      sonic-signal_18: -7064284837576894311
+      sonic-signal_19: -7571758680880053987
+      sonic-signal_2: -8817068673828559442
+      sonic-signal_20: 6213403524159492481
+      sonic-signal_21: 3158787560879553194
+      sonic-signal_22: -7310129836701946292
+      sonic-signal_3: -605901563614006602
+      sonic-signal_4: -8046166553080291499
+      sonic-signal_5: -8557368332622019462
+      sonic-signal_6: -6333804278662712195
+      sonic-signal_7: -392986711860669586
+      sonic-signal_8: 7180187547669802906
+      sonic-signal_9: -8572712074682461769
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
