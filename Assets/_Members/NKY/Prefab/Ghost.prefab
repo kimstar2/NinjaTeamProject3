@@ -48,15 +48,11 @@ MonoBehaviour:
   - statType: 1
     stat:
       useDebug: 0
-      baseValue: 1
-      minValue: 0
-      maxValue: 1
+      baseValue: 0.1
   - statType: 0
     stat:
       useDebug: 0
-      baseValue: 1
-      minValue: 0
-      maxValue: 1
+      baseValue: 0.1
 --- !u!1 &8499360270079782234
 GameObject:
   m_ObjectHideFlags: 0

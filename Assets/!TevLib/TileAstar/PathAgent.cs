@@ -9,8 +9,6 @@ namespace _TevLib.TileAstar
     public class PathAgent : MonoBehaviour
     { 
         [SerializeField] private PathBakeDataSO bakedData;
-        [SerializeField] private float agentRadius = 0.4f; 
-        [SerializeField] private Collider2D body;
 
         private readonly SemaphoreSlim _gate = new SemaphoreSlim(1, 1);
         private CancellationTokenSource _cts;
@@ -20,11 +18,6 @@ namespace _TevLib.TileAstar
         public bool PathPending => _isCalculating;
         public bool HasPath { get; private set; }
         public bool IsPathStale { get; private set; }
-        
-        private void Awake()
-        {
-            bakedData.InitializeBakeData();
-        }
 
         private (List<Vector3> waypoints, bool isSuccess) CalculatePathWorker(
             PathBakeDataSO mapData,
@@ -171,17 +164,14 @@ namespace _TevLib.TileAstar
 
                 // 메인 스레드에서 먼저 최종 목적지까지 직선 이동 가능 여부 확인
                 Vector2 startWorld = transform.position;
-
-                if (bakedData.GetNodeIfExist(destination, out NodeData destNode)
-                    && CanMoveStraight(startWorld, destNode.worldPosition, obstacleLayer))
+                Vector2 destWorld = CellToWorld(destination);
+                if (CanMoveStraight(startWorld, destWorld, obstacleLayer))
                 {
                     pointArr.Clear();
-                    pointArr.Add(destNode.worldPosition); // 타일 중앙
+                    pointArr.Add(destWorld);
                     HasPath = true;
                     IsPathStale = false;
                     _lastDestination = destination;
-                    LogPath("직선", pointArr); // 첫 번째 (직선 이동)
-                    LogPath("A*", pointArr);
                     return pointArr.Count;
                 }
 
@@ -201,15 +191,15 @@ namespace _TevLib.TileAstar
                 if (isSuccess && waypoints.Count > 0)
                 {
                     pointArr.Clear();
-
-                    if (mapDataSnapshot.GetNodeIfExist(startPosition, out NodeData startNode)
-                        && !CanMoveStraight(transform.position, waypoints[0], obstacleLayer))
+                    for (int i = 0; i < waypoints.Count; i++)
                     {
-                        pointArr.Add(startNode.worldPosition);
+                        pointArr.Add(waypoints[i]);
                     }
 
-                    for (int i = 0; i < waypoints.Count; i++)
-                        pointArr.Add(waypoints[i]);
+                    HasPath = true;
+                    IsPathStale = false;
+                    _lastDestination = destination;
+                    return pointArr.Count;
                 }
 
                 HasPath = false;
@@ -241,22 +231,7 @@ namespace _TevLib.TileAstar
             if (distance <= 0.0001f)
                 return true;
 
-            Vector2 offset = (Vector2)body.bounds.center - (Vector2)transform.position;
-            
-            RaycastHit2D hit = Physics2D.CircleCast(start, agentRadius, dir / distance, distance, obstacleMask);
-            
-            if (showDebug)
-            {
-                _hasCast = true;
-                _castStart = start + offset;
-                _castEnd = end + offset;
-                _castSize = body.bounds.size;
-                _blocked = hit.collider != null;
-                _hitCenter = hit.centroid;
-                Debug.Log($"[Cast] {start} -> {end}, size={_castSize}, mask={obstacleMask.value}, " +
-                          $"hit={(_blocked ? hit.collider.name : "없음")}", this);
-            }
-            
+            RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
             return hit.collider == null;
         }
 
@@ -267,53 +242,6 @@ namespace _TevLib.TileAstar
             _gate.Dispose();
         }
 
-        #region Debug
-        
-        [Header("Debug")]
-        [SerializeField] private bool showDebug = true;
-
-        private Vector2 _castStart, _castEnd, _castSize, _hitCenter;
-        private bool _hasCast, _blocked;
-        private readonly List<Vector2> _debugPath = new List<Vector2>();
-
-        private void LogPath(string type, List<Vector2> path)
-        {
-            if (!showDebug) return;
-
-            _debugPath.Clear();
-            _debugPath.Add(transform.position);
-            _debugPath.AddRange(path);
-            Debug.Log($"[Path:{type}] {string.Join(" -> ", _debugPath)}", this);
-        }
-
-        private void OnDrawGizmos()
-        {
-            if (!showDebug) return;
-
-            if (_hasCast)
-            {
-                Gizmos.color = _blocked ? Color.red : Color.green;
-                Gizmos.DrawWireCube(_castStart, _castSize);
-                Gizmos.DrawWireCube(_castEnd, _castSize);
-
-                Vector2 h = _castSize * 0.5f;
-                Vector2[] corners = { new(-h.x, -h.y), new(-h.x, h.y), new(h.x, -h.y), new(h.x, h.y) };
-                foreach (Vector2 c in corners)
-                    Gizmos.DrawLine(_castStart + c, _castEnd + c);
-
-                if (_blocked)
-                {
-                    Gizmos.color = Color.yellow; // 처음 부딪힌 위치
-                    Gizmos.DrawWireCube(_hitCenter, _castSize);
-                }
-            }
-
-            Gizmos.color = Color.cyan;
-            for (int i = 1; i < _debugPath.Count; i++)
-                Gizmos.DrawLine(_debugPath[i - 1], _debugPath[i]);
-        }
-
-        #endregion
         #region Helper method
 
         public static Vector3Int WorldToCell(Vector3 worldPosition)
