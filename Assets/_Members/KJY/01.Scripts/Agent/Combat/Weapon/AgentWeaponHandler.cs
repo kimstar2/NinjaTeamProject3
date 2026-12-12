@@ -15,6 +15,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
     public class AgentWeaponHandler : RotateObject , IInitModule
     {
         [SerializeField] private WeaponType firstWeapon;
+        [SerializeField] private AbstractWeapon firstWeaponInstance;
         [SerializeField] private List<WeaponDataSO> defaultWeapons;
         
         [Header("Event Setting")]
@@ -30,6 +31,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 
         private void Awake()
         {
+            if (firstWeaponInstance != null || CurrentWeapon != null) return;
             GameObject nullWeapon = new GameObject();
             nullWeapon.transform.SetParent(transform);
             CurrentWeapon = nullWeapon.AddComponent<NullWeapon>();
@@ -40,12 +42,15 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
             ModuleOwner = owner;
             foreach (WeaponDataSO defaultWeapon in defaultWeapons)
                 AddWeapon(defaultWeapon);
-            ChangeWeapon(firstWeapon);
+            if (_weapons.ContainsKey(firstWeapon))
+                ChangeWeapon(firstWeapon);
         }
 
         public void AddWeapon(WeaponDataSO weaponData)
         {
-            AbstractWeapon weaponGo = Instantiate(weaponData.Weapon,transform);
+            AbstractWeapon weaponGo = weaponData.WeaponType == firstWeapon && firstWeaponInstance != null
+                ? firstWeaponInstance
+                : Instantiate(weaponData.Weapon, transform);
             weaponGo.gameObject.SetActive(false);
             weaponGo.SetOwner(ModuleOwner);
             weaponGo.SetWeaponData(weaponData);
@@ -57,12 +62,16 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         {
             try
             {
-                await UniTask.WaitUntil(() => CurrentWeapon is {CanChange: true});
+                if (firstWeaponInstance == null || CurrentWeapon != null)
+                    await UniTask.WaitUntil(() => CurrentWeapon is {CanChange: true});
 
                 if (!_weapons.TryGetValue(weaponType, out AbstractWeapon weapon)) return;
                 
-                CurrentWeapon.gameObject.SetActive(false);
-                CurrentWeapon.OnAttackSuccess -= HandleAttackSuccess;
+                if (CurrentWeapon != null)
+                {
+                    CurrentWeapon.gameObject.SetActive(false);
+                    CurrentWeapon.OnAttackSuccess -= HandleAttackSuccess;
+                }
                 CurrentWeapon = weapon;
                 CurrentWeapon.OnAttackSuccess += HandleAttackSuccess;
                 CurrentWeapon.Init();

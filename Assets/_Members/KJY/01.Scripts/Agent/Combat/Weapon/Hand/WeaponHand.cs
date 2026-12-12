@@ -1,5 +1,7 @@
 ﻿using System;
 using _TevLib.ModuleSystem;
+using _Members.KJY._01.Scripts.Player.Stats;
+using _Members.KJY._01.Scripts.Stat;
 using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
@@ -9,10 +11,13 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         [field:SerializeField] public AgentHand LeftHand { get; private set; }
         [field:SerializeField] public AgentHand RightHand { get; private set; }
         private bool _rightIsLast;
+        [SerializeField] private bool useOwnerAttackPower;
+        private AgentStats _stats;
 
         public override void SetOwner(ModuleOwner moduleOwner)
         {
             base.SetOwner(moduleOwner);
+            if (useOwnerAttackPower) _stats = moduleOwner.GetModule<AgentStats>();
 
             LeftHand.OnAttackMotionEnd += HandleAttackMotionEnd;
             RightHand.OnAttackMotionEnd += HandleAttackMotionEnd;
@@ -40,10 +45,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
             CanChange = false;
             IsAttacking = true;
             
-            if (_rightIsLast)
-                LeftHand.Attack(data.WorldMousePos);
-            else
-                RightHand.Attack(data.WorldMousePos);
+            AgentHand hand = _rightIsLast ? LeftHand : RightHand;
+            hand.Attack(data.WorldMousePos, _stats?.GetStatOrDefault(StatType.AttackPower));
             _rightIsLast = !_rightIsLast;
         }
         

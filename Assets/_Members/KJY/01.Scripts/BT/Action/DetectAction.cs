@@ -1,6 +1,6 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Enemy;
-using _Members.NKY.Scripts.Enemy;
+using _Members.KJY._01.Scripts.Agent;
 using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
@@ -19,24 +19,24 @@ public partial class DetectAction : Action
         if (enemy == null || enemy.TargetDetector == null) return Status.Failure;
         
         enemy.TargetDetector.Detect();
-
-        
-        if (enemy.TargetDetector.Count == 0) return Status.Failure;
         
         float bestDistance = float.MaxValue;
         GameObject bestTarget = null;
         for (int i = 0; i < enemy.TargetDetector.Count; ++i)
         {
-            float sqr = (enemy.TargetDetector.Result[i].transform.position - enemy.transform.position).sqrMagnitude;
+            var agent = enemy.TargetDetector.Result[i].GetComponentInParent<AbstractAgent>();
+            if (agent == null || agent == enemy || agent.IsDead) continue;
+            float sqr = ((Vector2)(agent.transform.position - enemy.transform.position)).sqrMagnitude;
+            if (sqr > enemy.EnemyData.detectRange * enemy.EnemyData.detectRange) continue;
             if (!(sqr < bestDistance)) continue;
             
             bestDistance = sqr;
-            bestTarget = enemy.TargetDetector.Result[i].gameObject;
+            bestTarget = agent.gameObject;
         }
         
         TargetGO.Value = bestTarget;
         
-        return Status.Success;
+        return bestTarget != null ? Status.Success : Status.Failure;
     }
 }
 

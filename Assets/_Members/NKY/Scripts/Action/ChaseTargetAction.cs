@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using _Members.KJY._01.Scripts.Agent.Enemy;
 using _Members.NKY.Scripts.Enemy;
 using Cysharp.Threading.Tasks;
 using Unity.Behavior;
@@ -15,76 +16,35 @@ namespace _Members.NKY.Scripts.Action
         [SerializeReference] public BlackboardVariable<GameObject> Self;
         [SerializeReference] public BlackboardVariable<GameObject> Target;
 
-        private AbstractEnemy _agent;
-
-        private CancellationTokenSource _cts;
-
-        private bool _isCompleted;
-        private bool _isSuccess;
+        private AbstractEnemy _enemy;
+        private CancellationTokenSource _movement;
 
         protected override Status OnStart()
         {
-            _agent = Self?.Value?.GetComponent<AbstractEnemy>();
-
-            GameObject target = Target?.Value;
-
-            if (target == null || _agent == null)
+            if (Self?.Value == null || !Self.Value.TryGetComponent(out _enemy) || _enemy.MoveCompo == null)
                 return Status.Failure;
 
-            if (_cts != null && !_cts.IsCancellationRequested)
-            {
-                return Status.Running;
-            }
-
-            _cts = new CancellationTokenSource();
-
-            _isCompleted = false;
-            _isSuccess = false;
-
-            ChaseAsync(target, _cts.Token).Forget();
-
+            if (!ShouldChase()) return Status.Success;
+            _movement = new CancellationTokenSource();
+            _enemy.MoveCompo.StartTargetMove(Target.Value, _movement.Token).Forget();
             return Status.Running;
         }
 
-        private async UniTaskVoid ChaseAsync(
-            GameObject target,
-            CancellationToken token)
+        private bool ShouldChase()
         {
-            try
-            {
-                await _agent.MoveCompo.StartTargetMove(target, token);
-            }
-            catch (OperationCanceledException)
-            {
-                _isSuccess = false;
-            }
-            catch (Exception e)
-            {
-                Debug.LogException(e);
-                _isSuccess = false;
-            }
-            finally
-            {
-                if (_cts != null && _cts.Token == token)
-                    _isCompleted = true;
-            }
+            GameObject target = Target?.Value;
+            return target != null && target.activeInHierarchy && !_enemy.IsDead &&
+                (!(_enemy is DetectableEnemy basic) || basic.GetCombatState(target) == EnemyState.CHASE);
         }
 
-        protected override Status OnUpdate()
-        {
-            if (!_isCompleted)
-                return Status.Running;
-
-            return _isSuccess ? Status.Success : Status.Failure;
-        }
+        protected override Status OnUpdate() => ShouldChase() ? Status.Running : Status.Success;
 
         protected override void OnEnd()
         {
-            _cts?.Cancel();
-            _agent.MoveCompo.StopAstarMove();
-            _cts?.Dispose();
-            _cts = null;
+            _movement?.Cancel();
+            _movement?.Dispose();
+            _movement = null;
+            if (_enemy != null) _enemy.MoveCompo?.StopAstarMove();
         }
     }
 }
-
