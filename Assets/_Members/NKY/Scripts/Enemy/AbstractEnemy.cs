@@ -76,14 +76,16 @@ namespace _Members.NKY.Scripts.Enemy
 
         private void InitStats()
         {
-            StatsCompo.Add(StatType.MaxHealth, new StatUnit(EnemyData.maxHealth));
-            StatsCompo.Add(StatType.Health, new StatUnit(EnemyData.maxHealth));
-            //StatsCompo.Add(StatType., new StatUnit(enemyData.defense)); //          
-            StatsCompo.Add(StatType.Speed, new StatUnit(EnemyData.moveSpeed));
-            StatsCompo.Add(StatType.AttackPower, new StatUnit(EnemyData.attack));
-            StatsCompo.Add(StatType.AttackSpeed, new StatUnit(EnemyData.attackCooldown));
-            
-            StatsCompo.TryGetStat(StatType.Speed, out _speedStat);
+            if(StatsCompo.TryGetStat(StatType.MaxHealth, out StatUnit maxHealthStat))
+                maxHealthStat.baseValue = EnemyData.maxHealth;
+            if(StatsCompo.TryGetStat(StatType.Health, out StatUnit healthStat))
+                healthStat.baseValue = EnemyData.maxHealth;
+            if(StatsCompo.TryGetStat(StatType.Speed, out _speedStat))
+                _speedStat.baseValue = EnemyData.moveSpeed;
+            if(StatsCompo.TryGetStat(StatType.AttackSpeed, out StatUnit attackSpeedStat))
+                attackSpeedStat.baseValue = EnemyData.attackCooldown;
+            if(StatsCompo.TryGetStat(StatType.AttackPower, out StatUnit attackPowerStat))
+                attackPowerStat.baseValue = EnemyData.attack;
         }
 
         protected override void HandleDamageApplied(DamageData dmgData)
