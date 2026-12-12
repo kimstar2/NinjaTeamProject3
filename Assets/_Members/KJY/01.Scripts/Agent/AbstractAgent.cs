@@ -11,6 +11,7 @@ namespace _Members.KJY._01.Scripts.Agent
         public Hitbox HitBox { get; private set; }
         public AgentRenderer AgentRenderer { get; private set; }
         public bool IsDead { get; protected set; }
+        public Vector2 FacingDirection { get; protected set; }
 
         protected override void InitializeModules()
         {

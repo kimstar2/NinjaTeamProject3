@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolItemSO
   itemName: ENEMY01
   prefab: {fileID: 49885505432281182, guid: 562dfda2b1836d346975c7d6b69d7d5e, type: 3}
-  count: 0
+  count: 5

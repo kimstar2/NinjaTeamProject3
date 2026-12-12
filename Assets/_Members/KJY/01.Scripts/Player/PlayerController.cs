@@ -25,9 +25,8 @@ namespace _Members.KJY._01.Scripts.Player
         public IDash Dasher {get; private set;}
         public Camera Camera { get; private set; }
         public AgentStats AgentStats { get; private set; }
-        public Vector2 AimDirection => (Vector2)_mPosDir;
+        public Vector2 AimDirection => FacingDirection;
 
-        private Vector2 _mPosDir;
         private bool CanMove => !Dasher.IsDashing;
 
         private StatUnit _speedStat;
@@ -103,7 +102,7 @@ namespace _Members.KJY._01.Scripts.Player
         
         private void DashWithMouseDir()
         {
-            Dasher.Dash(_mPosDir);
+            Dasher.Dash(FacingDirection);
         }
         
         #endregion
@@ -115,8 +114,8 @@ namespace _Members.KJY._01.Scripts.Player
         
         private void SetAngle()
         {
-            _mPosDir = ((Vector3)WorldMousePosition() - transform.position).normalized;
-            float zAngle = AgentUtil.GetZAngle(_mPosDir);
+            FacingDirection = ((Vector3)WorldMousePosition() - transform.position).normalized;
+            float zAngle = AgentUtil.GetZAngle(FacingDirection);
             float lerpAngle = Mathf.LerpAngle(WeaponHandler.transform.localEulerAngles.z, zAngle,1 - Mathf.Pow(1 - Time.fixedDeltaTime * rotAcc, 3));
             // 1 - mathf.Pow ~~ 이거는 easeOutCubic 함수임
             WeaponHandler.SetZAngle(lerpAngle);
