@@ -1,15 +1,13 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
-<<<<<<< HEAD
-using _Members.KJY._01.Scripts.Agent.Enemy;
 using _Members.NKY.Scripts.Enemy;
-=======
->>>>>>> parent of 7f4332f (Enemy and Feedback)
+using _Members.NKY.Scripts.Interface;
 using _TevLib.ModuleSystem;
+using DG.Tweening;
 using Unity.Behavior;
-using Unity.Properties;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
+using Unity.Properties;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "AttackEnemy", story: "[Self] Attack [Target] on [Cooldown] out [NextAttackTime]", category: "Action", id: "36cf77f991545ae3aee916ec715bd2f6")]
@@ -19,57 +17,42 @@ public partial class AttackEnemyAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Target;
     [SerializeReference] public BlackboardVariable<float> Cooldown;
     [SerializeReference] public BlackboardVariable<float> NextAttackTime;
+    
+    private ModuleOwner _owner;
+    private AgentWeaponHandler _weaponHandler;
 
-    private AgentWeaponHandler _handler;
-    private DetectableEnemy _basicEnemy;
-    private AbstractWeapon _attackingWeapon;
-    private bool _finished;
+    private bool _canAttack = true;
 
     protected override Status OnStart()
     {
-        if (Self?.Value == null || !Self.Value.TryGetComponent(out ModuleOwner owner))
+        if(!_canAttack)
+            return Status.Failure;
+            
+        if(Self.Value == null || !Self.Value.TryGetComponent(out _owner))
+            return Status.Failure;
+        
+        if(Target.Value == null)
             return Status.Failure;
 
-        _handler = owner.GetModule<AgentWeaponHandler>();
-        _basicEnemy = owner as DetectableEnemy;
-        _finished = false;
-        return OnUpdate();
+        _weaponHandler = _owner.GetModule<AgentWeaponHandler>();
+        
+        if(_weaponHandler == null || _weaponHandler.CurrentWeapon == null)
+            return Status.Failure;
+
+        Attack();
+        
+        return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if (_finished) return Status.Success;
-        if (_attackingWeapon != null) return Status.Running;
-
-        GameObject target = Target?.Value;
-        if (_basicEnemy != null && _basicEnemy.GetCombatState(target) != EnemyState.ATTACK)
+        if(_canAttack)
             return Status.Success;
-        if (target == null || _handler == null || _handler.CurrentWeapon == null)
-            return Status.Failure;
-        if (Time.time < NextAttackTime.Value || _handler.CurrentWeapon.IsAttacking)
-            return Status.Running;
-
-        Vector2 direction = target.transform.position - _handler.transform.position;
-        _handler.SetZAngle(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-        _attackingWeapon = _handler.CurrentWeapon;
-        _attackingWeapon.OnEndAttack += FinishAttack;
-        NextAttackTime.Value = Time.time + Cooldown.Value;
-        _handler.Attack(new AttackData(target.transform.position, true));
-        return _finished ? Status.Success : Status.Running;
-    }
-
-    private void FinishAttack()
-    {
-        NextAttackTime.Value = Time.time + Cooldown.Value;
-        _finished = true;
+        return Status.Running;
     }
 
     protected override void OnEnd()
     {
-<<<<<<< HEAD
-        if (_attackingWeapon != null)
-            _attackingWeapon.OnEndAttack -= FinishAttack;
-        _attackingWeapon = null;
         if (_weaponHandler?.CurrentWeapon != null)
         {
             _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
@@ -82,8 +65,6 @@ public partial class AttackEnemyAction : Action
         }
 
         _canAttack = true;
-=======
->>>>>>> parent of 7f4332f (Enemy and Feedback)
     }
 
     private void Attack()
@@ -105,3 +86,4 @@ public partial class AttackEnemyAction : Action
         _canAttack = true;
     }
 }
+

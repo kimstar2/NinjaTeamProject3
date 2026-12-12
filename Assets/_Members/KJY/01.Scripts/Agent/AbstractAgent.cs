@@ -46,7 +46,7 @@ namespace _Members.KJY._01.Scripts.Agent
         
         protected virtual void HandleDamageApplied(DamageData dmgData)
         {
-            HealthCompo.TakeDamage(dmgData.Damage);
+            HealthCompo.TakeDamage(dmgData);
         }
     }
 }

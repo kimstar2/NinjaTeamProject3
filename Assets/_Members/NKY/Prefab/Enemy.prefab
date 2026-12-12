@@ -46,6 +46,7 @@ Transform:
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   - {fileID: 6324407610576702870}
   - {fileID: 4272168475916086293}
 =======
@@ -59,6 +60,10 @@ Transform:
 >>>>>>> parent of 450798d (save)
 =======
 >>>>>>> parent of 7f4332f (Enemy and Feedback)
+=======
+  - {fileID: 6324407610576702870}
+  - {fileID: 4272168475916086293}
+>>>>>>> parent of 450798d (save)
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7800789418321718268

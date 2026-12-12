@@ -25,11 +25,16 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
             else
                 _zoom.Kill();
 
+            IsPlaying = true;
             float hitSize = _restingSize / (1f + zoomPercent / 100f);
             _zoom = DOTween.Sequence();
             _zoom.Append(TweenSize(hitSize, zoomIn));
             _zoom.Append(TweenSize(_restingSize, zoomOut));
-            _zoom.OnComplete(() => _zoom = null);
+            _zoom.OnComplete(() =>
+            {
+                IsPlaying = false;
+                _zoom = null;
+            });
         }
 
         private Tween TweenSize(float size, TweenMotion motion)
@@ -48,6 +53,7 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
             _zoom = null;
             if (targetCamera != null)
                 targetCamera.Lens.OrthographicSize = _restingSize;
+            IsPlaying = false;
         }
     }
 }

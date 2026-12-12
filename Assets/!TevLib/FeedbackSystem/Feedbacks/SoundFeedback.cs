@@ -12,6 +12,10 @@ namespace _TevLib.FeedbackSystem.Feedbacks
         [SerializeField] private SoundClipSO soundClip;
         [SerializeField] private int channel = 0;
         
+        private float _endTime;
+
+        public override bool IsPlaying => Time.time < _endTime;
+        
         public override void PlayFeedback()
         {
             if (soundClip == null)
@@ -19,9 +23,12 @@ namespace _TevLib.FeedbackSystem.Feedbacks
                 Debug.LogWarning("[SoundFeedback] Sound clip is null");
                 return;
             }
-            
+
             if (soundClip.audioType == AudioType.Sfx)
+            {
                 ServiceLocator.GetService<IAudioService>().PlaySfx(soundClip , channel);
+                _endTime =  Time.time + soundClip.clip.length;
+            }
             else if (soundClip.audioType == AudioType.Bgm)
                 ServiceLocator.GetService<IAudioService>().PlayBgm(soundClip);
         }
@@ -29,7 +36,10 @@ namespace _TevLib.FeedbackSystem.Feedbacks
         public override void StopFeedback()
         {
             if (soundClip.audioType == AudioType.Sfx)
+            {
                 ServiceLocator.GetService<IAudioService>().StopSfx(channel);
+                _endTime = 0;
+            }
             else if (soundClip.audioType == AudioType.Bgm)
                 ServiceLocator.GetService<IAudioService>().StopBgm();
         }

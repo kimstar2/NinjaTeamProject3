@@ -1,0 +1,52 @@
+﻿using System;
+using _Members.KJY._01.Scripts.Agent;
+using _Members.KJY._01.Scripts.Agent.Combat;
+using _TevLib.Extension.Particle;
+using _TevLib.ModuleSystem;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+
+namespace _Members.NKY.Scripts.Enemy.Ghost
+{
+    public class Ghost : AbstractAgent, IPoolable
+    {
+        [field:SerializeField] public PoolItemSO Item { get; private set; }
+        [SerializeField] private PoolItemSO effectItem;
+        public GameObject GameObject => gameObject;
+        
+        public EnemyDataSo Data {get; private set;}
+        private SpriteRenderer _sr;
+
+        public override void Awake()
+        {
+            base.Awake();
+            _sr = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        public void SetData(EnemyDataSo data)
+        {
+            Data = data;
+
+            _sr.sprite = data.enemySprite;
+        }
+
+        protected override void HandleDead()
+        {
+            base.HandleDead();
+            
+            if(!ServiceLocator.GetService<IPoolingService>().Pop(effectItem).GameObject.
+                   TryGetComponent(out ParticlePlayer effect))
+                return;
+            effect.SetPositionAndPlay(transform.position);
+
+            ServiceLocator.GetService<IPoolingService>().Push(this);
+        }
+
+        public void ResetItem()
+        {
+            
+        }
+    }
+}

@@ -34,7 +34,7 @@ namespace _Members.NKY.Scripts.Action
         {
             GameObject target = Target?.Value;
             return target != null && target.activeInHierarchy && !_enemy.IsDead &&
-                (!(_enemy is DetectableEnemy basic) || basic.GetCombatState(target) == EnemyState.CHASE);
+                   (!(_enemy is DetectableEnemy basic) || basic.GetCombatState(target) == EnemyState.CHASE);
         }
 
         protected override Status OnUpdate() => ShouldChase() ? Status.Running : Status.Success;
