@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5815239786139050514}
   - component: {fileID: 7081970057421009261}
   - component: {fileID: 1904573754373322967}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: Map1_Obstacle 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
