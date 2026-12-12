@@ -33,7 +33,7 @@ namespace _Members.KJY._01.Scripts.Agent
             HealthCompo.OnDead += HandleDead;
         }
 
-        private void OnDestroy()
+        protected virtual void OnDestroy()
         {
             HitBox.OnDamage -= HandleDamageApplied;
             HealthCompo.OnDead -= HandleDead;
