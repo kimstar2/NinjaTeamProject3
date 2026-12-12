@@ -23,6 +23,7 @@ MonoBehaviour:
   maxRandomSize: 0.8
   seed: 0
   useRandomSeed: 1
+  boss: {fileID: 0}
   mapTileData: {fileID: 11400000, guid: 13d09565ef08ced4db574490698454ac, type: 2}
   mapEnemyData: {fileID: 11400000, guid: ac6597dd65ef614429ce703b172ec407, type: 2}
   mapObstacleData: {fileID: 11400000, guid: d33abb5ef804672489ef944b7f4b8515, type: 2}

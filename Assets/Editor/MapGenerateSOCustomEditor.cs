@@ -10,17 +10,27 @@ namespace _Members.KDH.Scripts.Map
             serializedObject.Update();
 
             var randomSeed = serializedObject.FindProperty("useRandomSeed");
+            var mapType = serializedObject.FindProperty("mapType");
+
             EditorGUILayout.PropertyField(serializedObject.FindProperty("mapType"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("minNodeSize"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("mapWidth"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("mapHeight"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("mapDepth"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("roadDepth"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("splitMinRatio"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("minRandomSize"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("maxRandomSize"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("useRandomSeed"));
-            
+
+            if (mapType.enumValueIndex == 0)
+            {
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("minNodeSize"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("mapWidth"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("mapHeight"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("mapDepth"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("roadDepth"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("splitMinRatio"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("minRandomSize"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("maxRandomSize"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("useRandomSeed"));
+            }
+            else
+            {
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("boss"));
+            }
+
             if (!randomSeed.boolValue)
             {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("seed"));
@@ -28,7 +38,9 @@ namespace _Members.KDH.Scripts.Map
 
             EditorGUILayout.PropertyField(serializedObject.FindProperty("mapTileData"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("mapEnemyData"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("mapObstacleData"));
+            
+            if (mapType.enumValueIndex == 0)
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("mapObstacleData"));
 
             serializedObject.ApplyModifiedProperties();
         }

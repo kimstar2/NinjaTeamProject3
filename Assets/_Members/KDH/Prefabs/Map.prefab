@@ -404,7 +404,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84f5eb74d1341e846b5430b18f852f23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapLoader
-  _mapData: {fileID: 0}
+  _mapList: {fileID: 11400000, guid: 1af8e78e0170bcb4f9aac299834e200a, type: 2}
+  _defaultMapData: {fileID: 0}
   _mapGenerator: {fileID: 8892195656276793281}
   _tilemapGenerator: {fileID: 4298409468063721732}
   _colliderGenerator: {fileID: 2751407031692250911}

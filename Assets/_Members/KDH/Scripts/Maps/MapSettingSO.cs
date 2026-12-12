@@ -1,4 +1,3 @@
-using _Members.KDH.Scripts.Map;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
@@ -20,6 +19,9 @@ namespace _Members.KDH.Scripts.Map
         [Header("Seed Settings")]
         public int seed;
         public bool useRandomSeed;
+
+        [Header("Boss Settings")]
+        public GameObject boss;
 
         [Header("Details")]
         public MapTileSO mapTileData;
