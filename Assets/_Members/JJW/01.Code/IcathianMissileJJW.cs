@@ -59,7 +59,6 @@ namespace _Members.JJW._01.Code
             _renderer.sprite = _missileSprite;
             _impact = false;
             _trail.emitting = false;
-            _trail.Clear();
         }
 
         internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher)
@@ -80,6 +79,8 @@ namespace _Members.JJW._01.Code
             transform.position = _start;
             transform.right = spread;
             transform.localScale = Vector3.one * 0.8f;
+            // 풀에서 꺼낸 미사일의 이전 위치가 발사대와 이어지지 않도록 이동 후 초기화한다.
+            _trail.Clear();
             _trail.emitting = true;
         }
 
@@ -92,9 +93,8 @@ namespace _Members.JJW._01.Code
             return 0.36f * launch + 0.64f * dash;
         }
 
-        internal bool Advance(int damage, ComboStatApplier combo, out bool landed)
+        internal bool Advance(int damage, ComboStatApplier combo)
         {
-            landed = false;
             float elapsed = Time.time - _startTime;
             if (_impact)
             {
@@ -126,8 +126,7 @@ namespace _Members.JJW._01.Code
             if (progress < 1f)
                 return true;
 
-            landed = _target.TryHit(damage, direction.normalized, combo);
-            if (!landed)
+            if (!_target.TryHit(damage, direction.normalized, combo))
                 return false;
 
             _impact = true;
