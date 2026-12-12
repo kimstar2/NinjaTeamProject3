@@ -17,6 +17,12 @@ namespace _Members.PJH._01.Script.Skill
         private StatModifier _slowModifier;
         private CancellationTokenSource _cts;
         
+        [Header("Stun Stats")]
+        private float _stunUntil;
+
+        public bool IsStunned { get; private set; }
+        private CancellationTokenSource _stunCts;
+        
         private AgentStats stats;
         
         public void AfterInit()
@@ -25,6 +31,18 @@ namespace _Members.PJH._01.Script.Skill
             
             if(stats != null)
                 stats.TryGetStat(StatType.Speed, out _speedStat);
+        }
+
+
+
+        public void ApplyStun(float duration)
+        {
+            ClearStun();
+
+            _stunCts = new CancellationTokenSource();
+            IsStunned = true;
+            
+            RemoveStunAfter(duration, _stunCts.Token).Forget();
         }
 
 
@@ -44,6 +62,16 @@ namespace _Members.PJH._01.Script.Skill
             RemoveSlowAfter(slowDuration,_cts.Token).Forget();
         }
 
+        private async UniTask RemoveStunAfter(float duration, CancellationToken ct)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: ct);
+
+            if (!ct.IsCancellationRequested)
+                ClearStun();
+        }
+
+        
+
         private async UniTask RemoveSlowAfter(float duration, CancellationToken ct)
         {
             await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: ct);
@@ -51,6 +79,15 @@ namespace _Members.PJH._01.Script.Skill
             if(!ct.IsCancellationRequested)
                 ClearSlow();
         } 
+        
+        private void ClearStun()
+        {
+            var previousTokenSource = _stunCts;
+
+            _stunCts = null;
+            IsStunned = false;
+            previousTokenSource?.KillToken();
+        }
 
         private void ClearSlow()
         {
@@ -70,6 +107,7 @@ namespace _Members.PJH._01.Script.Skill
         private void OnDisable()
         {
             ClearSlow();
+            ClearStun();
         }
     }
 }
