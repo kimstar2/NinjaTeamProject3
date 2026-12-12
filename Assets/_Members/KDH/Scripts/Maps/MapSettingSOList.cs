@@ -20,7 +20,7 @@ namespace _Members.KDH.Scripts.Map
 
                 if (tries >= 100)
                 {
-                    Debug.Log("너무 많은 반복문을 돌았습니다.");
+                    Debug.Log("너무 많은 반복문을 돌았습니다");
                     return list[0];
                 }
             }
