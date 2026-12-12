@@ -87,8 +87,6 @@ MonoBehaviour:
     item: {fileID: 11400000, guid: 1abdb06fd16d4df4db5c45cf5c3464c8, type: 2}
   - parentTrm: {fileID: 5570238668626059552}
     item: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
-  - parentTrm: {fileID: 7313214057233376972}
-    item: {fileID: 11400000, guid: 010a7abcbe1625d4bb972ec5917d81e8, type: 2}
 --- !u!1 &8674906067052286194
 GameObject:
   m_ObjectHideFlags: 0

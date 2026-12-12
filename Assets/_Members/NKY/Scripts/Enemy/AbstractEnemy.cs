@@ -53,7 +53,7 @@ namespace _Members.NKY.Scripts.Enemy
             SkillCompo.OnStartSkill += AttackCancel;
         }
 
-        private void Init()
+        protected virtual void Init()
         {
             _myStateEvent = Instantiate(stateEvent);  
             AgentGraphCompo.BlackboardReference.SetVariableValue("StateEvent", _myStateEvent);
