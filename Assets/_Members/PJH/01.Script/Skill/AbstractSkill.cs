@@ -43,6 +43,80 @@ namespace _Members.PJH._01.Script.Skill
             await UniTask.WaitUntil(() => isSkillEnd, cancellationToken: token);
         }
 
+<<<<<<< HEAD
+=======
+        protected virtual void SetWarningShape(Transform warning, Vector2 spriteSize)
+        {
+        }
+
+        protected async UniTask<bool> CastAfterWarning(CancellationToken token)
+        {
+            if (token.IsCancellationRequested)
+            {
+                EndDestroy();
+                return false;
+            }
+
+            float duration = SkillData.castTime;
+            if (duration <= 0f)
+                return true;
+
+            if (rangeWarning != null &&
+                rangeWarning.TryGetComponent<SpriteRenderer>(out var renderer) &&
+                renderer.sprite != null)
+            {
+                SetWarningShape(rangeWarning.transform, renderer.sprite.bounds.size);
+                rangeWarning.SetActiveTrue();
+                rangeWarning.PlayColor(BaseColor, MaxColor, duration);
+            }
+
+            bool canceled = await UniTask
+                .WaitForSeconds(duration, cancellationToken: token)
+                .SuppressCancellationThrow();
+
+            if (!this || !isActiveAndEnabled)
+                return false;
+
+            if (rangeWarning != null)
+                rangeWarning.SetActiveFalse();
+
+            if (canceled || token.IsCancellationRequested)
+            {
+                EndDestroy();
+                return false;
+            }
+
+            return true;
+        }
+
+        private void CheckSkillStatusEffect(IDamageable player)
+        {
+            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
+            {
+                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
+
+                if (statusEffect != null)
+                {
+                    foreach (var effect in SkillData.onHitEffects)
+                    {
+                        if (effect.type == StatusEffectType.Slow)
+                            statusEffect.ApplySlow(effect.slowAmount, effect.duration);
+                        else if(effect.type == StatusEffectType.Stun)
+                            statusEffect.ApplyStun(effect.duration);
+                    }
+                }
+                
+                
+            }
+        }
+        
+        protected void ApplySkillHit(IDamageable target, Vector2 direction)
+        {
+            target.ApplyDamage(new DamageData(SkillData.skillDamage, direction));
+            CheckSkillStatusEffect(target);
+        }
+
+>>>>>>> base2
         public GameObject GameObject => gameObject;
         public void ResetItem()
         {
