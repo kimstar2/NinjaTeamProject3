@@ -7,7 +7,7 @@ namespace _Members.KDH.Scripts.Map
 {
     public class EnemyList : MonoBehaviour
     {
-        [field: SerializeField] public List<HealthCompo> EnemyHealthCompos { get; private set; } = new List<HealthCompo>();
+        public List<HealthCompo> EnemyHealthCompos { get; private set; } = new List<HealthCompo>();
 
         public void AddEnemis(IReadOnlyList<BehaviorGraphAgent> enemis)
         {
