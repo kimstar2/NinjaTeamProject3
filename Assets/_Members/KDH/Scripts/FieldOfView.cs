@@ -1,4 +1,3 @@
-using _Members.KDH.Scripts.System;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts
@@ -37,10 +36,10 @@ namespace _Members.KDH.Scripts
             for (int i = 0; i <= rayCount; i++)
             {
                 Vector3 vertex;
-                RaycastHit2D raycastHit2D = Physics2D.Raycast(_origin, Utilities.GetVectorFromAngle(angle), viewDistance, targetLayer);
+                RaycastHit2D raycastHit2D = Physics2D.Raycast(_origin, GetVectorFromAngle(angle), viewDistance, targetLayer);
                 if (raycastHit2D.collider == null)
                 {
-                    vertex = _origin + Utilities.GetVectorFromAngle(angle) * viewDistance;
+                    vertex = _origin + GetVectorFromAngle(angle) * viewDistance;
                 }
                 else
                 {
@@ -65,6 +64,23 @@ namespace _Members.KDH.Scripts
             mesh.vertices = vertices;
             mesh.uv = uv;
             mesh.triangles = triangles;
+
+        }
+
+        public static Vector3 GetVectorFromAngle(float angle)
+        {
+            float angleRad = angle * (Mathf.PI / 180f);
+            return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad));
+
+        }
+
+        public static float GetAngleFromVectorFloat(Vector3 dir)
+        {
+            dir = dir.normalized;
+            float n = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            if (n < 0) n += 360;
+
+            return n;
         }
     }
 }

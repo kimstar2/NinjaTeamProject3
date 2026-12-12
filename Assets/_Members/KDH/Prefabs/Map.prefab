@@ -200,7 +200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a17653581486db4b90e0ffbda2c7deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.EnemyList
-  <EnemyHealthCompos>k__BackingField: []
 --- !u!1 &2556558843632963675
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,7 +661,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6464141af5bc2fb4791b4571eee19ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapObstacleGenerator
-  nullTileBase: {fileID: 11400000, guid: 95e1073b2f9bd334d906c51b5ae4df61, type: 2}
+  nullTileBase: {fileID: 11400000, guid: 9d1dc745f48fdab44a683a9189f4ad5a, type: 2}
 --- !u!1 &8119916062892030315
 GameObject:
   m_ObjectHideFlags: 0
