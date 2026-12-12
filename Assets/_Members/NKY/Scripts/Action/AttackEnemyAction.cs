@@ -1,5 +1,6 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+using _Members.NKY.Scripts.Enemy;
 using _TevLib.ModuleSystem;
 using DG.Tweening;
 using Unity.Behavior;
@@ -51,6 +52,18 @@ public partial class AttackEnemyAction : Action
 
     protected override void OnEnd()
     {
+        if (_weaponHandler?.CurrentWeapon != null)
+        {
+            _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
+        
+            // 무기가 아직 공격 중이라면 취소 호출 (IAsyncWeapon 인터페이스 활용)
+            if (_weaponHandler.CurrentWeapon is IAsyncWeapon asyncWeapon)
+            {
+                asyncWeapon.CancelToken();
+            }
+        }
+
+        _canAttack = true;
     }
 
     private void Attack()
