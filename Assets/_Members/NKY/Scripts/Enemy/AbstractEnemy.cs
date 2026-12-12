@@ -102,16 +102,13 @@ namespace _Members.NKY.Scripts.Enemy
         protected override void HandleDead()
         {
             base.HandleDead();
-<<<<<<< HEAD
             SendState(EnemyState.DEAD);
-=======
             ChangeGraphState(EnemyState.DEAD);
 
 
             GhostCompo.ChangeData(EnemyData);
             HitBox.HitboxCollider.enabled = false;
             HealthCompo.OnHit -= Hit;
->>>>>>> NKY
         }
 
         public virtual void SendState(EnemyState state) => _myStateEvent.SendEventMessage(state);

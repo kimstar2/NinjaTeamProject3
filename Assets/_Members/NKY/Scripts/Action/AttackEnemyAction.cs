@@ -1,9 +1,6 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
-<<<<<<< HEAD
 using _Members.KJY._01.Scripts.Agent.Enemy;
-=======
->>>>>>> NKY
 using _Members.NKY.Scripts.Enemy;
 using _TevLib.ModuleSystem;
 using Unity.Behavior;
@@ -66,11 +63,9 @@ public partial class AttackEnemyAction : Action
 
     protected override void OnEnd()
     {
-<<<<<<< HEAD
         if (_attackingWeapon != null)
             _attackingWeapon.OnEndAttack -= FinishAttack;
         _attackingWeapon = null;
-=======
         if (_weaponHandler?.CurrentWeapon != null)
         {
             _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
@@ -102,6 +97,5 @@ public partial class AttackEnemyAction : Action
 
         NextAttackTime.Value = Time.time + Cooldown.Value;
         _canAttack = true;
->>>>>>> NKY
     }
 }
