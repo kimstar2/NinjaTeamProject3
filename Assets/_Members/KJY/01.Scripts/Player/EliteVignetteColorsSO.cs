@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Player
 {
-    [CreateAssetMenu(menuName = "KJY/Elite Vignette Colors", fileName = "EliteVignetteColors")]
+    [CreateAssetMenu(menuName = "KJY/Elite Element Colors", fileName = "EliteElementColors")]
     public class EliteVignetteColorsSO : ScriptableObject
     {
         [Serializable]

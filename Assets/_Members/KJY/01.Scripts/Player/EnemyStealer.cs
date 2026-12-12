@@ -16,7 +16,7 @@ namespace _Members.KJY._01.Scripts.Player
         [SerializeField] private FeedbackPlayer onKillFeedback;
         [SerializeField] private TweenMotion tweenMotion;
         [SerializeField] private EliteVignetteColorsSO eliteColors;
-        [SerializeField] private PlayerHealthVignette vignette;
+        [SerializeField] private EliteKillLensFlare lensFlare = new();
         [SerializeField] private ComboChromaticAberration chromaticAberration;
         private ModuleOwner _moduleOwner;
         private AgentWeaponHandler _agentWeaponHandler;
@@ -42,6 +42,7 @@ namespace _Members.KJY._01.Scripts.Player
 
         private void OnDisable()
         {
+            lensFlare.Stop();
             _moveTween?.Kill();
             _moveTween = null;
         }
@@ -58,7 +59,7 @@ namespace _Members.KJY._01.Scripts.Player
                 if (data != null && data.isElite && eliteColors != null &&
                     eliteColors.TryGetColor(data.eliteElemental, out Color color))
                 {
-                    vignette?.PlayKillTint(color);
+                    lensFlare.Play(color);
                 }
             }
 

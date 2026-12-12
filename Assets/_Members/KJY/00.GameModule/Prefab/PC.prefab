@@ -301,6 +301,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.EnemyStealer
   onKillFeedback: {fileID: 4469422169143625893}
   eliteColors: {fileID: 11400000, guid: 91e9eb92f89649e8a254ee1bc05613b2, type: 2}
+  lensFlare:
+    volume: {fileID: 0}
+    intensity: 1
+    regularMultiplier: 2
+    fade:
+      dur: 0.4
+      ease: 6
   tweenMotion:
     dur: 0.1
     ease: 9

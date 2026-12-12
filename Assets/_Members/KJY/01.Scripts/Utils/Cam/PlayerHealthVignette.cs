@@ -23,19 +23,12 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
         [SerializeField] private float boostDivide;
         [SerializeField] private float recoveryInstanceMulti;
         [SerializeField] private TweenMotion recovery = new TweenMotion { dur = 0.45f, ease = Ease.OutQuad };
-        [SerializeField, Range(0f, 1f)] private float killIntensity = 0.35f;
-        [SerializeField] private TweenMotion killFade = new TweenMotion { dur = 0.4f, ease = Ease.OutQuad };
 
         private Vignette _vignette;
         private Color _originalColor;
         private float _originalIntensity;
         private float _previousHealth;
         private Tween _recoveryTween;
-        private Color _healthColor;
-        private float _healthIntensity;
-        private Color _killColor;
-        private float _killWeight;
-        private Tween _killTween;
 
         private void Start()
         {
@@ -70,8 +63,6 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
                 playerHealth.OnHealthChanged -= HandleHealthChanged;
 
             StopRecovery();
-            _killTween?.Kill();
-            _killWeight = 0f;
             if (_vignette != null)
             {
                 _vignette.color.value = _originalColor;
@@ -95,49 +86,19 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
             Color tint = vignetteByHealth.Evaluate(maxHealth > 0f ? Mathf.Clamp01(health / maxHealth) : 0f);
             float baseline = tint.a * recoveryInstanceMulti;
             tint.a = 1f;
-            _healthColor = tint;
+            _vignette.color.value = tint;
 
             StopRecovery();
             float boost = maxHealth > 0f ? lostHealth / maxHealth : 0f;
             float divisor = boostDivide > 0f ? boostDivide : 1f;
-            _healthIntensity = Mathf.Clamp01(Mathf.Clamp01(baseline + boost) / divisor);
-            ApplyVignette();
-            if (_healthIntensity > baseline)
+            _vignette.intensity.value = Mathf.Clamp01(baseline + boost) / divisor;
+            if (_vignette.intensity.value > baseline)
             {
-                _recoveryTween = DOVirtual.Float(_healthIntensity, baseline, recovery.dur, value =>
-                    {
-                        _healthIntensity = value;
-                        ApplyVignette();
-                    })
+                _recoveryTween = DOTween.To(() => _vignette.intensity.value,
+                        value => _vignette.intensity.value = value, baseline, recovery.dur)
                     .SetEase(recovery.ease)
-                    .SetUpdate(false)
                     .OnComplete(() => _recoveryTween = null);
             }
-        }
-
-        public void PlayKillTint(Color color)
-        {
-            if (!isActiveAndEnabled || _vignette == null)
-                return;
-
-            _killTween?.Kill();
-            _killColor = color;
-            _killWeight = 1f;
-            ApplyVignette();
-            _killTween = DOVirtual.Float(1f, 0f, killFade.dur, weight =>
-                {
-                    _killWeight = weight;
-                    ApplyVignette();
-                })
-                .SetEase(killFade.ease)
-                .SetUpdate(true)
-                .OnKill(() => _killTween = null);
-        }
-
-        private void ApplyVignette()
-        {
-            _vignette.color.value = Color.Lerp(_healthColor, _killColor, _killWeight);
-            _vignette.intensity.value = Mathf.Lerp(_healthIntensity, Mathf.Max(_healthIntensity, killIntensity), _killWeight);
         }
 
         private void StopRecovery()
