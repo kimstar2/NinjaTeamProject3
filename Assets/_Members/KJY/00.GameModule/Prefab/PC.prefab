@@ -298,8 +298,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24c4c0087442413084281ff965caaf78, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.StealEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.EnemyStealer
   onKillFeedback: {fileID: 4469422169143625893}
+  eliteColors: {fileID: 11400000, guid: 91e9eb92f89649e8a254ee1bc05613b2, type: 2}
   tweenMotion:
     dur: 0.1
     ease: 9

@@ -215428,6 +215428,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 617752497}
     m_Modifications:
+    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: vignette
+      value:
+      objectReference: {fileID: 870820218}
+    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: chromaticAberration
+      value:
+      objectReference: {fileID: 870820220}
     - target: {fileID: 1332868942694670327, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: subHealthBar
       value: 
