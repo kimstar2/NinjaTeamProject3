@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
 {
-    // 패턴1 
+    // 패턴1
     public class TentacleVineSlam : BossPattern
     {
         [SerializeField] private float[] angles = { 90f, 60f, 120f };
@@ -15,23 +15,18 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
         public override IEnumerator Play()
         {
+            Transform target = Target;
             Vector2 size = new(length, thickness);
 
             for (int i = 0; i < angles.Length; i++)
             {
-                if (Target == null) yield break;
+                if (target == null) yield break;
 
-                Boss.PlayAnim(i % 2 == 0 ? "Pattern1_R" : "Pattern1_L");
-
-                Vector2 center = Target.position;
-                float angle = angles[i];
-
-                SpriteRenderer warn = Track(BossTelegraph.Box(center, size, angle, warnColor));
+                Vector2 center = target.position;
+                Boss.RenderCompo.PlayAnim(BossAnim.PATTERN1);
                 yield return new WaitForSeconds(windup);
-                Untrack(warn);
 
-                HitBox(center, size, angle, Damage(damageMulti));
-                yield return Flash(BossTelegraph.Box(center, size, angle, hitColor));
+                HitBox(center, size, angles[i], Damage(damageMulti));
                 yield return new WaitForSeconds(interval);
             }
         }

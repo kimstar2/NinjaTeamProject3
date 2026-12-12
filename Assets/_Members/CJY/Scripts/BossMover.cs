@@ -4,6 +4,8 @@ namespace _Members.CJY.Scripts
 {
     public class BossMover : MonoBehaviour
     {
+        public float CurrentSpeed => _rigid.linearVelocity.magnitude;
+        
         private Rigidbody2D _rigid;
         private Vector2 _moveDir;
         private float _speed;
