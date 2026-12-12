@@ -18,12 +18,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   HP: 500
-  Speed: 2
-  DetectRange: 11
+  Speed: 4
+  DetectRange: 13
   AttackRange: 5
   AttackPower: 10
-  AttackSpeed: 4
-  AttackCool: 0.5
-  Attack2Cool: 0.3
-  SPAttackCool: 2
-  ChargeCool: 10
+  PatternCool: 0

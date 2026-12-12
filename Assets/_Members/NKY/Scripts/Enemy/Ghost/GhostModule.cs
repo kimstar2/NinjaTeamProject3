@@ -26,11 +26,9 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             if(!data.isElite) return;
             
             _enemyData = data;
-
-            SpawnGhost();
         }
 
-        private void SpawnGhost()
+        public void SpawnGhost()
         {
             if(!ServiceLocator.GetService<IPoolingService>().Pop(ghostPool).GameObject.
                    TryGetComponent(out Ghost ghost))
