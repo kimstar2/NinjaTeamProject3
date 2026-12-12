@@ -1,9 +1,10 @@
 using System.Collections.Generic;
-using _Members.KJY._01.Scripts.Agent;
+using _Members.KJY._01.Scripts.Player;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace _Members.JJW._01.Code
 {
@@ -17,29 +18,48 @@ namespace _Members.JJW._01.Code
         [SerializeField, Min(0f)] private float chargeTime = 0.06f;
         [SerializeField, Min(0.01f)] private float waveInterval = 0.08f;
 
-        [Header("Sound")]
-        [SerializeField] private AudioClip launchSound;
-        [SerializeField] private AudioClip hitSound;
-        [SerializeField, Range(0f, 1f)] private float soundVolume = 0.55f;
-
         private const int WaveCount = 3;
         private const float FlashDuration = 0.065f;
-        private AudioSource _audio;
         private float _flashStart;
         private readonly List<IcathianMissileJJW> _flying = new(30);
-        private AbstractAgent _caster;
+        private PlayerController _caster;
         private ComboStatApplier _combo;
         private IPoolingService _pool;
+        private Pool _localPool;
+        private GameObject _poolRoot;
         private MissileTarget[] _targets;
         private int _wave;
         private float _nextWaveTime;
 
-        private void Awake()
+        private void OnEnable()
         {
-            _caster = GetComponentInParent<AbstractAgent>();
-            _audio = gameObject.AddComponent<AudioSource>();
-            _audio.playOnAwake = false;
-            _audio.spatialBlend = 0f;
+            BindPlayer();
+        }
+
+        private void OnTransformParentChanged()
+        {
+            if (!isActiveAndEnabled)
+                return;
+
+            EndCast();
+            BindPlayer();
+        }
+
+        private void BindPlayer()
+        {
+            _caster = GetComponentInParent<PlayerController>();
+            if (_caster == null)
+                return;
+
+            transform.localPosition = Vector3.zero;
+            transform.localScale = Vector3.one;
+            FollowAim();
+        }
+
+        private void FollowAim()
+        {
+            var handler = _caster.WeaponHandler;
+            transform.rotation = handler != null ? handler.transform.rotation : _caster.transform.rotation;
         }
 
         // MagicMissile의 MMF Player가 X를 누른 프레임에 호출한다.
@@ -52,9 +72,11 @@ namespace _Members.JJW._01.Code
             if (detector.Selected.Length == 0)
                 return;
 
-            _pool = ServiceLocator.GetService<IPoolingService>();
-            if (_pool == null)
-                return;
+            if (_poolRoot == null)
+            {
+                _localPool = null;
+                _pool = ServiceLocator.GetService<IPoolingService>();
+            }
 
             _combo = _caster.GetModule<ComboStatApplier>();
             _targets = detector.Selected;
@@ -68,16 +90,19 @@ namespace _Members.JJW._01.Code
             leftFire.enabled = rightFire.enabled = true;
         }
 
-        private void Update()
+        // PlayerController.Update에서 보간된 조준 각도를 양쪽 발사대에 반영한다.
+        private void LateUpdate()
         {
-            if (_targets == null)
-                return;
-
             if (_caster == null || _caster.IsDead)
             {
-                EndCast();
+                if (_targets != null)
+                    EndCast();
                 return;
             }
+
+            FollowAim();
+            if (_targets == null)
+                return;
 
             if (_wave < WaveCount && Time.time >= _nextWaveTime)
             {
@@ -93,22 +118,15 @@ namespace _Members.JJW._01.Code
             }
 
             UpdateFlash();
-            bool waveHit = false;
             for (int i = _flying.Count - 1; i >= 0; i--)
             {
                 var missile = _flying[i];
-                bool active = missile.Advance(damagePerMissile, _combo, out bool landed);
-                waveHit |= landed;
-                if (active)
+                if (missile.Advance(damagePerMissile, _combo))
                     continue;
 
                 _flying.RemoveAt(i);
-                _pool.Push(missile);
+                ReturnMissile(missile);
             }
-
-            // 한 차수에 여러 명이 맞아도 타격음은 한 번만 재생한다.
-            if (waveHit && hitSound != null)
-                _audio.PlayOneShot(hitSound, soundVolume);
 
             if (_wave == WaveCount && _flying.Count == 0)
                 EndCast();
@@ -131,6 +149,46 @@ namespace _Members.JJW._01.Code
             leftFire.color = rightFire.color = new Color(1f, 1f, 1f, 1f - progress);
         }
 
+        private IcathianMissileJJW RentMissile()
+        {
+            if (_localPool == null)
+            {
+                // 공용 풀에 등록된 씬은 기존 풀을 사용한다.
+                var item = _pool?.Pop(missileItem);
+                if (item is IcathianMissileJJW missile)
+                    return missile;
+
+                if (item != null)
+                {
+                    _pool.Push(item);
+                    Debug.LogError("미사일 풀에 다른 프리팹이 등록되어 있습니다.", this);
+                    return null;
+                }
+
+                // 미등록 씬에서도 같은 TevLib 풀을 쓴다. 발사체는 플레이어와 독립적으로 이동한다.
+                _poolRoot = new GameObject("MagicMissile Pool");
+                if (_poolRoot.scene != gameObject.scene)
+                    SceneManager.MoveGameObjectToScene(_poolRoot, gameObject.scene);
+                var prefab = missileItem.prefab.GetComponent<IcathianMissileJJW>();
+                _localPool = new Pool(prefab, _poolRoot.transform, missileItem.count);
+            }
+
+            var shot = (IcathianMissileJJW)_localPool.Pop();
+            shot.ResetItem();
+            return shot;
+        }
+
+        private void ReturnMissile(IcathianMissileJJW missile)
+        {
+            if (missile == null)
+                return;
+
+            if (_localPool != null)
+                _localPool.Push(missile);
+            else if (_pool as Object != null)
+                _pool.Push(missile);
+        }
+
         private bool LaunchWave()
         {
             for (int i = 0; i < _targets.Length; i++)
@@ -139,14 +197,9 @@ namespace _Members.JJW._01.Code
                 if (!target.IsAlive)
                     continue;
 
-                var item = _pool.Pop(missileItem);
-                if (item is not IcathianMissileJJW missile)
-                {
-                    if (item != null)
-                        _pool.Push(item);
-                    Debug.LogError("미사일 프리팹과 PoolService의 등록 항목을 확인하세요.", this);
+                var missile = RentMissile();
+                if (missile == null)
                     return false;
-                }
 
                 bool left = (i + _wave) % 2 == 0;
                 SpriteRenderer muzzle = left ? leftFire : rightFire;
@@ -163,14 +216,19 @@ namespace _Members.JJW._01.Code
             }
 
             _flashStart = Time.time;
-            if ((leftFire.enabled || rightFire.enabled) && launchSound != null)
-                _audio.PlayOneShot(launchSound, soundVolume * 0.7f);
             return true;
         }
 
         private void OnDisable()
         {
             EndCast();
+            _caster = null;
+        }
+
+        private void OnDestroy()
+        {
+            if (_poolRoot != null)
+                Destroy(_poolRoot);
         }
 
         private static void ResetFlash(SpriteRenderer muzzle)
@@ -193,12 +251,10 @@ namespace _Members.JJW._01.Code
             foreach (var target in _targets)
                 target.StopTracking();
             _targets = null;
+            _combo = null;
 
             foreach (var missile in _flying)
-            {
-                if (missile != null && _pool as Object != null)
-                    _pool.Push(missile);
-            }
+                ReturnMissile(missile);
             _flying.Clear();
         }
     }
