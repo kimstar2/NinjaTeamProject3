@@ -1,6 +1,9 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+<<<<<<< HEAD
 using _Members.KJY._01.Scripts.Agent.Enemy;
+=======
+>>>>>>> NKY
 using _Members.NKY.Scripts.Enemy;
 using _TevLib.ModuleSystem;
 using Unity.Behavior;
@@ -63,8 +66,42 @@ public partial class AttackEnemyAction : Action
 
     protected override void OnEnd()
     {
+<<<<<<< HEAD
         if (_attackingWeapon != null)
             _attackingWeapon.OnEndAttack -= FinishAttack;
         _attackingWeapon = null;
+=======
+        if (_weaponHandler?.CurrentWeapon != null)
+        {
+            _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
+        
+            // 무기가 아직 공격 중이라면 취소 호출 (IAsyncWeapon 인터페이스 활용)
+            if (_weaponHandler.CurrentWeapon is IAsyncWeapon asyncWeapon)
+            {
+                asyncWeapon.CancelToken();
+            }
+        }
+
+        _canAttack = true;
+    }
+
+    private void Attack()
+    {
+        if(_weaponHandler == null || _weaponHandler.CurrentWeapon == null)
+            return;
+        
+        _canAttack = false;
+        _weaponHandler.CurrentWeapon.OnEndAttack += EndAttack;
+        _weaponHandler.Attack(new AttackData(Target.Value.transform.position,true));
+    }
+
+    private void EndAttack()
+    {
+        if (_weaponHandler?.CurrentWeapon != null)
+            _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
+
+        NextAttackTime.Value = Time.time + Cooldown.Value;
+        _canAttack = true;
+>>>>>>> NKY
     }
 }

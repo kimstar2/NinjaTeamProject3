@@ -52,8 +52,12 @@ namespace _Members.NKY.Scripts
             Vector2 dir = end - start;
             float distance = dir.magnitude;
             if (distance <= 0.001f) return true;
+<<<<<<< HEAD
 
             // 장애물 레이어에 걸리는 것이 없으면 true
+=======
+            
+>>>>>>> NKY
             RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
             return hit.collider == null;
         }
