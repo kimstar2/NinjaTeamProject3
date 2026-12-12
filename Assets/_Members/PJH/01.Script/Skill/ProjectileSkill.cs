@@ -18,6 +18,14 @@ namespace _Members.PJH._01.Script.Skill
         private Vector2 _direction;
         private float _remainingDistance;
 
+        private SpriteRenderer projectileRenderer;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            projectileRenderer = GetComponent<SpriteRenderer>();
+        }
+
         public void SetDirection(Vector2 direction)
         {
             _direction = direction.normalized;
@@ -25,23 +33,52 @@ namespace _Members.PJH._01.Script.Skill
 
         public override void UseSkill()
         {
+            UseSkillAsync(destroyCancellationToken).Forget();
+        }
+
+        public override async UniTask UseSkillAsync(CancellationToken token)
+        {
             if (_direction == Vector2.zero)
             {
                 EndDestroy();
                 return;
             }
 
+            if (projectileRenderer != null)
+                projectileRenderer.enabled = false;
+
+            if (!await CastAfterWarning(token))
+                return;
+
+            if (projectileRenderer != null)
+                projectileRenderer.enabled = true;
+
             _remainingDistance = maxTravelDistance;
         }
 
-        public override UniTask UseSkillAsync(CancellationToken token)
+        protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
         {
-            if (token.IsCancellationRequested)
-                EndDestroy();
-            else
-                UseSkill();
+            Vector3 origin = hitArea.TargetTransform.position;
+            float length = maxTravelDistance;
 
-            return UniTask.CompletedTask;
+            int count = hitArea.Cast(origin, _direction, length, _hits);
+            for (int i = 0; i < count; i++)
+            {
+                if (IsWall(_hits[i].collider))
+                    length = Mathf.Min(length, _hits[i].distance);
+            }
+
+            warning.position = origin + (Vector3)(_direction * (length * 0.5f));
+            warning.right = _direction;
+            warning.localScale = new Vector3(
+                length / spriteSize.x,
+                hitArea.Radius * 2f / spriteSize.y,
+                1f);
+        }
+
+        private bool IsWall(Collider2D collider)
+        {
+            return (wallLayers.value & (1 << collider.gameObject.layer)) != 0;
         }
 
         private void FixedUpdate()
@@ -61,8 +98,7 @@ namespace _Members.PJH._01.Script.Skill
                 if (hit.distance >= nearestDistance)
                     continue;
 
-                bool isWall = (wallLayers.value & (1 << hit.collider.gameObject.layer)) != 0;
-                if (isWall)
+                if (IsWall(hit.collider))
                 {
                     nearestDistance = hit.distance;
                     nearestTarget = null;

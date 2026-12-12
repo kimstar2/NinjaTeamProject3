@@ -15,6 +15,10 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER
         passType: 0
+      - keywords: COLOR_FILTER GRADATION_COLOR2
+        passType: 0
+      - keywords: COLOR_FILTER GRADATION_COLOR2 SAMPLING_EDGE_ALPHA
+        passType: 0
       - keywords: COLOR_FILTER SAMPLING_EDGE_ALPHA
         passType: 0
       - keywords: COLOR_FILTER SAMPLING_EDGE_LUMINANCE

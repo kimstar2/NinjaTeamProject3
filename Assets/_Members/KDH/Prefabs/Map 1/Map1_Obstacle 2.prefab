@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5815239786139050514}
   - component: {fileID: 7081970057421009261}
   - component: {fileID: 1904573754373322967}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: Map1_Obstacle 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 110
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300064, guid: 7a7a9e9a70995186865f71df3d570b83, type: 3}
+  m_Sprite: {fileID: 21300064, guid: e0054c4bb1c04e54a3f9d3a0e9c259f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -60,7 +60,7 @@ namespace _Members.KDH.Scripts.Map
                             used.Add(pos);
 
                             var tilePos = new Vector3Int(pos.x, pos.y, 0);
-                            _tilemapGenerator.WallTilemap.SetTile(tilePos, nullTileBase); // null이 아니라 타일
+                            _tilemapGenerator.ObstacleTileMap.SetTile(tilePos, nullTileBase); // null이 아니라 타일
                             _blockedTiles.Add(tilePos);
                         }
                     }

@@ -13,6 +13,7 @@ namespace _Members.KDH.Scripts.Map
      
         [field: SerializeField] public Tilemap FloorTilemap { get; private set; }
         [field: SerializeField] public Tilemap WallTilemap { get; private set; }
+        [field: SerializeField] public Tilemap ObstacleTileMap { get; private set; }
 
         public void Init(MapTileSO data)
         {

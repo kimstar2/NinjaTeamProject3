@@ -71,7 +71,7 @@ Material:
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _BlinkColor: {r: 5.944757, g: 48.502926, b: 0, a: 1}
-    - _Color: {r: 16.896618, g: 32, b: 0, a: 1}
+    - _Color: {r: 13.155163, g: 92.198326, b: 8.176073, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

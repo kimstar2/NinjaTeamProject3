@@ -808,7 +808,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6561690488975793036}
   - component: {fileID: 3606638546702522903}
-  m_Layer: 6
+  - component: {fileID: 5913887680862169073}
+  - component: {fileID: 8142990405918381190}
+  - component: {fileID: 4193770450316663321}
+  m_Layer: 22
   m_Name: FOV
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -842,15 +845,86 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af037a1dde98418f8ad292e261e9080c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.FovModule
-  viewRadius: 6
-  nearRadius: 1.8
-  viewAngle: 140
+  viewRadius: 12
+  nearRadius: 25
+  viewAngle: 360
   whatIsObstacle:
     serializedVersion: 2
     m_Bits: 512
   meshResolution: 1
   edgeResolveIterations: 4
   edgeDistanceThreshold: 0.5
+--- !u!33 &5913887680862169073
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3476885620833267687}
+  m_Mesh: {fileID: 0}
+--- !u!23 &8142990405918381190
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3476885620833267687}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 45bbfaceb9ea13c4e8afa38a034527c2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 2
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4193770450316663321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3476885620833267687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8d144a491e79554c887391b021a155c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.FovRenderer
+  sightLight: {fileID: 1952706243341563472}
+  nearSightLight: {fileID: 1385210779829836035}
 --- !u!1 &4499837307427007840
 GameObject:
   m_ObjectHideFlags: 0

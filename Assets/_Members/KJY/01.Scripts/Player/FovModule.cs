@@ -91,7 +91,7 @@ namespace _Members.KJY._01.Scripts.Player
 
             ViewCastInfo prevCast = default;
             
-            for (int i = 0; i < rayCount; i++)
+            for (int i = 0; i <= rayCount; i++)
             {
                 float angle = startAngle + angleStep * i;
                 ViewCastInfo castInfo = ViewCast(angle);
