@@ -1,5 +1,68 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3425287364890758803
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3679815670405776797}
+  - component: {fileID: 8252835011390744439}
+  m_Layer: 0
+  m_Name: HitArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3679815670405776797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3425287364890758803}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8158740900598157081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8252835011390744439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3425287364890758803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9f9745309a14c43bc7ee8f1ef993c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Object.Detector.CircleOverlap
+  <TargetTransform>k__BackingField: {fileID: 8158740900598157081}
+  <ContactFilter>k__BackingField:
+    useTriggers: 0
+    useLayerMask: 1
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 64
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  <MaxCount>k__BackingField: 4
+  useDebug: 1
+  gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  radius: 0.5
 --- !u!1 &8955012734128814149
 GameObject:
   m_ObjectHideFlags: 0
@@ -10,7 +73,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8158740900598157081}
   - component: {fileID: 167070105004165055}
-  - component: {fileID: -3126096922358140928}
+  - component: {fileID: 1362576204698017788}
   m_Layer: 0
   m_Name: FireBall
   m_TagString: Untagged
@@ -30,7 +93,8 @@ Transform:
   m_LocalPosition: {x: 1.98, y: -1.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3679815670405776797}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &167070105004165055
@@ -92,7 +156,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &-3126096922358140928
+--- !u!114 &1362576204698017788
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,6 +165,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 8955012734128814149}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb69dbdc55134794baa380649b5656f5, type: 3}
+  m_Script: {fileID: 11500000, guid: ffe3f5b967cb6234db0ded4b3df043ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.FireBallSkill
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.ProjectileSkill
+  <SkillData>k__BackingField: {fileID: 11400000, guid: 5817c5e83188c204f8cead69bdf0b22a, type: 2}
+  <Item>k__BackingField: {fileID: 11400000, guid: ab0ea167157f3ff49966c05cd3f9735b, type: 2}
+  <BaseColor>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <MaxColor>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  hitArea: {fileID: 8252835011390744439}
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  speed: 8
+  maxTravelDistance: 10

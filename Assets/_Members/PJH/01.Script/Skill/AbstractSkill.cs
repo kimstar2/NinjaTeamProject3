@@ -1,5 +1,5 @@
-﻿using System;
-using System.Threading;
+﻿using System.Threading;
+using _Members.KJY._01.Scripts.Agent.Combat;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
@@ -41,6 +41,29 @@ namespace _Members.PJH._01.Script.Skill
             SkillAnimation();
             await UniTask.Yield(PlayerLoopTiming.Update, token);
             await UniTask.WaitUntil(() => isSkillEnd, cancellationToken: token);
+        }
+        
+        private void CheckSkillStatusEffect(IDamageable player)
+        {
+            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
+            {
+                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
+
+                if (statusEffect != null)
+                {
+                    foreach (var effect in SkillData.onHitEffects)
+                    {
+                        if (effect.type == StatusEffectType.Slow)
+                            statusEffect.ApplySlow(effect.slowAmount, effect.duration);
+                    }
+                }
+            }
+        }
+        
+        protected void ApplySkillHit(IDamageable target, Vector2 direction)
+        {
+            target.ApplyDamage(new DamageData(SkillData.skillDamage, direction));
+            CheckSkillStatusEffect(target);
         }
 
         public GameObject GameObject => gameObject;
