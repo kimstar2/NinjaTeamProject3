@@ -33,7 +33,7 @@ namespace _Members.KJY._01.Scripts.Player
                 sightLight.pointLightOuterRadius = _fov.ViewRadius;
                 sightLight.pointLightInnerRadius = _fov.ViewRadius * 0.65f;
                 sightLight.pointLightOuterAngle = _fov.ViewAngle;
-                sightLight.pointLightInnerAngle = _fov.ViewAngle * 0.65f;
+                sightLight.pointLightInnerAngle = _fov.ViewAngle;
             }
 
             if (nearSightLight != null)
