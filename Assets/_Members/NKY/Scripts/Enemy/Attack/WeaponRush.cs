@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace _Members.NKY.Scripts.Enemy.Attack
 {
-    public class WeaponRush : AbstractWeapon, IAsyncWeapon
+    public class WeaponRush : AbstractWeapon
     {
         [Header("skill settings")] 
         [SerializeField] private Ease dashEase;
@@ -25,7 +25,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
         private CircleOverlap overlap;
         private readonly HashSet<Collider2D> _hits = new HashSet<Collider2D>();
         
-        public CancellationTokenSource Cts { get; private set; }
+        private CancellationTokenSource _cts;
 
         public override void Init()
         {
@@ -40,60 +40,40 @@ namespace _Members.NKY.Scripts.Enemy.Attack
             {
                 if (agent.MoveCompo != null)
                 {
-                    AsyncAttack(data, agent.MoveCompo).Forget();
+                    RushAttack(data, agent.MoveCompo).Forget();
                 }
             }
 
         }
 
-        public async UniTask AsyncAttack(AttackData data, IVelocityAddable velocityAdder)
+        private async UniTask RushAttack(AttackData data, IVelocityAddable velocityAdder)
         {
             BeginAttack();
             Vector2 dir = data.WorldMousePos - WeaponOwner.transform.position;
             dir.Normalize();
 
-            Cts = new CancellationTokenSource();
-            IsAttacking = true;
+            _cts = new CancellationTokenSource();
+            
             await UniTask.WaitForSeconds(rushChargeRate);
             
-            HitCheckLoop(Cts.Token).Forget();
+            HitCheckLoop(_cts.Token).Forget();
             
-            await AsyncDash(Cts.Token, velocityAdder, dir);
+            await AsyncDash(_cts.Token, velocityAdder, dir);
             
-            Cts.KillToken();
+            _cts.KillToken();
             
             await UniTask.WaitForSeconds(stunRate);
-            IsAttacking = false;
+            
 
             EndAttack();
         }
-
-        public void CancelToken()
-        {
-            if(!IsAttacking) return;
-            
-            try
-            {
-                Cts?.Cancel();
-            }
-            catch (ObjectDisposedException)
-            {
-                
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                throw;
-            }
-
-        }
-
+        
         public async UniTask AsyncDash(CancellationToken token, IVelocityAddable velocityAdder,Vector2 targetDir)
         {
             float applyValue = rushForce;
-            bool catchError = false;
-            velocityAdder.SetAddVelocity(targetDir * applyValue);
 
+            velocityAdder.SetAddVelocity(targetDir * applyValue);
+            
             try
             {
                 Tween dashTween = DOTween.To(() => applyValue, x =>
@@ -101,18 +81,12 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                     applyValue = x;
                     velocityAdder.SetAddVelocity(targetDir * applyValue);
                 }, 0f, rushDuration).SetEase(dashEase);
-                await dashTween.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, cancellationToken: token);
-                velocityAdder.SetAddVelocity(Vector2.zero);
+                await dashTween.ToUniTask(cancellationToken: token);
             }
-            catch (OperationCanceledException)
-            {
-                velocityAdder.SetAddVelocity(Vector2.zero);
-                throw;
-            }
+            catch (OperationCanceledException) { }
             finally
             {
-                IsAttacking = false;
-                EndAttack();
+                velocityAdder.SetAddVelocity(targetDir * applyValue);
             }
         }
 

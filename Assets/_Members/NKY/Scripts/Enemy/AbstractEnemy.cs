@@ -5,9 +5,7 @@ using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
-using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.PJH._01.Script;
-using _TevLib.FeedbackSystem;
 using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
@@ -27,11 +25,10 @@ namespace _Members.NKY.Scripts.Enemy
         public AgentWeaponHandler WeaponCompo {get; private set;}
         public SkillModule SkillCompo {get; private set;}
         public BehaviorGraphAgent AgentGraphCompo {get; private set;}
-        public GhostModule GhostCompo {get; private set;}
-        public FeedbackPlayer FeedbackCompo {get; private set;}
         private ChangeState _myStateEvent;
         
         private StatUnit _speedStat;
+        
 
         protected override void InitializeModules()
         {
@@ -40,18 +37,11 @@ namespace _Members.NKY.Scripts.Enemy
             MoveCompo = GetModule<AstarMovementModule>();
             WeaponCompo = GetModule<AgentWeaponHandler>();
             AgentGraphCompo = GetComponent<BehaviorGraphAgent>();
-            FeedbackCompo = GetComponentInChildren<FeedbackPlayer>();
-            if (EnemyData.isElite)
-            {
+            
+            if(EnemyData.isElite)
                 SkillCompo =  GetModule<SkillModule>();
-                GhostCompo = GetModule<GhostModule>();
-            }
-
             
             Init();
-
-            HealthCompo.OnHit += Hit;
-            SkillCompo.OnStartSkill += AttackCancel;
         }
 
         private void Init()
@@ -101,14 +91,18 @@ namespace _Members.NKY.Scripts.Enemy
         
         protected override void HandleDead()
         {
+<<<<<<< HEAD
             base.HandleDead();
             SendState(EnemyState.DEAD);
             ChangeGraphState(EnemyState.DEAD);
+=======
+            AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
+            AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
+                out EnemyState state);
+            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
+            evt.SendEventMessage(state);
+>>>>>>> parent of 7f4332f (Enemy and Feedback)
 
-
-            GhostCompo.ChangeData(EnemyData);
-            HitBox.HitboxCollider.enabled = false;
-            HealthCompo.OnHit -= Hit;
         }
 
         public virtual void SendState(EnemyState state) => _myStateEvent.SendEventMessage(state);
@@ -117,36 +111,6 @@ namespace _Members.NKY.Scripts.Enemy
         {
             if(_speedStat != null)
                 MoveCompo.SetSpeed(_speedStat.Value);
-        }
-        
-        private void Hit(DamageData data)
-        {
-            AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
-                out EnemyState currentState);
-            
-            if(currentState == EnemyState.SKILL)
-                return;
-
-            FeedbackCompo?.SetKnockback(data.Direction, data.Damage);
-            ChangeGraphState(EnemyState.HIT);
-            AttackCancel();
-        }
-
-        private void AttackCancel()
-        {
-            if (WeaponCompo.CurrentWeapon.TryGetComponent(out IAsyncWeapon asyncWeapon))
-            {
-                asyncWeapon.CancelToken();
-            }
-        }
-
-        private void ChangeGraphState(EnemyState state)
-        {
-            AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", state);
-            AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
-                out EnemyState currentState);
-            AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
-            evt.SendEventMessage(currentState);
         }
     }
 }

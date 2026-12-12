@@ -22,10 +22,6 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
         private MMMotionBlurShaker_URP _shaker;
         private MotionBlur _blur;
         private TriggerMode _appliedMode;
-        
-        private float _endTime;
-
-        public override bool IsPlaying => Time.time < _endTime;
 
         private void Awake()
         {
@@ -73,17 +69,12 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
         {
             if (isActiveAndEnabled && mode == trigger)
                 _shaker.StartShaking();
-            if(trigger == TriggerMode.AttackHit)
-                _endTime = Time.time + _shaker.ShakeDuration;
         }
 
         public override void StopFeedback()
         {
             if (mode == TriggerMode.AttackHit)
-            {
                 ResetIntensity();
-                _endTime = 0;
-            }
         }
 
         protected override void OnDisable() => ResetIntensity();

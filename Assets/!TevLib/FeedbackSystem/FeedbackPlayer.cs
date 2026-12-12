@@ -7,8 +7,6 @@ namespace _TevLib.FeedbackSystem
     public class FeedbackPlayer : MonoBehaviour , IFeedbackPlayer
     {
         private List<AbstractFeedback> _feedbacks = new();
-        
-        public bool IsPlaying => _feedbacks.Any(f => f.IsPlaying);
 
         private void Awake()
         {
@@ -64,13 +62,6 @@ namespace _TevLib.FeedbackSystem
                 if (f is IFeedbackDir fbA)
                     fbA.SetDirAndPlay(dir.normalized);
             }
-        }
-        
-        public void SetKnockback(Vector2 direction, float force)
-        {
-            foreach (AbstractFeedback f in _feedbacks)
-                if (f is IFeedbackKB kb)
-                    kb.SetKnockback(direction, force);
         }
     }
 }

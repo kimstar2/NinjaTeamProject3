@@ -11,15 +11,10 @@ namespace _TevLib.Extension.Feedbacks
         [SerializeField] private PoolItemSO particleItemSo;
         [SerializeField] private Transform defaultTrm;
         private ParticlePlayer _crtParticlePlayer;
-        
-        private float _endTime;
-
-        public override bool IsPlaying => Time.time < _endTime;
 
         public override void PlayFeedback()
         {
             _crtParticlePlayer = ServiceLocator.GetService<IPoolingService>().Pop(particleItemSo) as ParticlePlayer;
-            _endTime = Time.time + _crtParticlePlayer.Duration;
             _crtParticlePlayer?.SetPositionAndPlay(defaultTrm.position);
         }
 
@@ -28,7 +23,6 @@ namespace _TevLib.Extension.Feedbacks
             if (_crtParticlePlayer == null) return;
             _crtParticlePlayer.ParticleStop();
             _crtParticlePlayer.ReturnGoToPool();
-            _endTime = 0;
         }
 
         public void SetPosAndPlay(Vector3 position)

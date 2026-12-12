@@ -53,6 +53,10 @@ namespace _Members.NKY.Scripts
             float distance = dir.magnitude;
             if (distance <= 0.001f) return true;
 
+<<<<<<< HEAD
+=======
+            // 장애물 레이어에 걸리는 것이 없으면 true
+>>>>>>> parent of 7f4332f (Enemy and Feedback)
             RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
             return hit.collider == null;
         }

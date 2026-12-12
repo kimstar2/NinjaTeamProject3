@@ -1,7 +1,6 @@
 ﻿using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.PJH._01.Script;
 using NaughtyAttributes;
-using UnityEditor.Animations;
 using UnityEngine;
 
 namespace _Members.NKY.Scripts.Enemy
@@ -9,39 +8,30 @@ namespace _Members.NKY.Scripts.Enemy
     [CreateAssetMenu(fileName = "EnemyData", menuName = "NKY/EnemyData", order = 0)]
     public class EnemyDataSo : ScriptableObject
     {
-        [Foldout("Visual")] 
-        public Sprite enemySprite;
-        [Foldout("Visual")] 
-        public AnimatorController enemyAnim;
-        
-        [Foldout("Types")] 
+        [Header("Types")] 
         public EnemyJobType enemyType;
-        [Foldout("Types")] 
         public bool isElite;
-        [Foldout("Types"), ShowIf("isElite")] public EliteEnemyElemental eliteElemental;
+        [ShowIf("isElite")] public EliteEnemyElemental eliteElemental;
         
-        [Foldout("Stats")]
+        [Header("Stats")]
         public float maxHealth;
-        [Foldout("Stats")]
+
         public float defense;
-        [Foldout("Stats")]
+        
         public float moveSpeed;
-        [Foldout("Stats")]
+        
         public float attack;
-        [Foldout("Stats")]
         public float attackRange;
-        [Foldout("Stats")]
         public float attackCooldown;
 
-        [Foldout("Weapons")]
+        [Header("Weapons")]
         public WeaponDataSO weaponData;
         
-        [ShowIf("isElite"), Foldout("Skills")]
+        [ShowIf("isElite"), Header("Skills")]
         public SkillDataSO skillData;
-        
-            
-        [Foldout("AI")] 
+
+        [Header("AI")] 
         public float detectRange;
-        [Foldout("AI"), MinValue("detectRange")] public float outDetectRange;
+        [MinValue("detectRange")] public float outDetectRange;
     }
 }

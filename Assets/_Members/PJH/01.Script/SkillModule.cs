@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 using System.Threading;
 using _Members.NKY.Scripts.Enemy;
 using System;
+=======
+﻿using System.Threading;
+>>>>>>> parent of 7f4332f (Enemy and Feedback)
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
@@ -19,9 +23,6 @@ namespace _Members.PJH._01.Script
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
-
-        public event Action OnStartSkill;
-        public event Action OnEndSkill;
         
 
         private void Start()
@@ -42,6 +43,7 @@ namespace _Members.PJH._01.Script
         public void Skill()
         {
             if(!CanUseSkill) return;
+            
             lastSkillTime = Time.time;
             AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
             skill.gameObject.transform.position = transform.position;
@@ -71,7 +73,6 @@ namespace _Members.PJH._01.Script
         {
             if(!CanUseSkill || IsUsingSkill) return;
 
-            OnStartSkill?.Invoke();
             IsUsingSkill = true;
             AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
             skill.gameObject.transform.position = transform.position;
@@ -79,8 +80,8 @@ namespace _Members.PJH._01.Script
             PrepareSkill(skill);
             await skill.UseSkillAsync(token);
             lastSkillTime = Time.time;
+            
             IsUsingSkill = false;
-            OnEndSkill?.Invoke();
         }
 
     }

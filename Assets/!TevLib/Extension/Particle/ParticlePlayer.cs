@@ -14,8 +14,6 @@ namespace _TevLib.Extension.Particle
         private float _duration;
         private CancellationTokenSource _cts;
         private IPoolingService _poolingService;
-        
-        public float Duration => _duration;
 
         protected override void Awake()
         {

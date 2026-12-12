@@ -40,7 +40,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
         public bool IsDead => CurrentHealth <= 0;
         public event Action<float> OnHealthChanged;
         public event Action OnDead;
-        public event Action<DamageData> OnHit;
 
         public override void Init(ModuleOwner owner)
         {
@@ -65,17 +64,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
             if (IsDead) return;
             CurrentHealth -= damage;
             onHit?.Invoke();
-            OnHit?.Invoke(new DamageData(damage, Vector2.zero));
-            if (IsDead)
-                OnDead?.Invoke();
-        }
-
-        public void TakeDamage(DamageData damageData)
-        {
-            if (IsDead) return;
-            CurrentHealth -= damageData.Damage;
-            onHit?.Invoke();
-            OnHit?.Invoke(damageData);
             if (IsDead)
                 OnDead?.Invoke();
         }
