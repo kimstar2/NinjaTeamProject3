@@ -7,6 +7,7 @@ namespace _Members.KJY._01.Scripts.Object.Detector
     public class CircleOverlap : BaseOverlap
     {
         [SerializeField] private float radius;
+        public float Radius => radius;
 
         public override void Detect()
         {

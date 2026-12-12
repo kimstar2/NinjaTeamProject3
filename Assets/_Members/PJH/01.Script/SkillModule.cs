@@ -1,4 +1,5 @@
 ﻿using System.Threading;
+using _Members.NKY.Scripts.Enemy;
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
@@ -41,8 +42,27 @@ namespace _Members.PJH._01.Script
             lastSkillTime = Time.time;
             AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
             skill.gameObject.transform.position = transform.position;
+            
+            PrepareSkill(skill);
             skill.UseSkill();
         }
+
+        private void PrepareSkill(AbstractSkill skill)
+        {
+            skill.transform.position = transform.position;
+
+
+            if (skill is ProjectileSkill projectile &&
+                Owner is AbstractEnemy enemy &&
+                enemy.AgentGraphCompo != null &&
+                enemy.AgentGraphCompo.BlackboardReference
+                    .GetVariableValue<GameObject>("TargetGo", out var target) &&
+                target != null)
+            {
+                projectile.SetDirection(target.transform.position - transform.position);
+            }
+        }
+        
 
         public async UniTask SkillAsync(CancellationToken token)
         {
@@ -51,6 +71,8 @@ namespace _Members.PJH._01.Script
             IsUsingSkill = true;
             AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
             skill.gameObject.transform.position = transform.position;
+            
+            PrepareSkill(skill);
             await skill.UseSkillAsync(token);
             lastSkillTime = Time.time;
             
