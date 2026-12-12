@@ -92,6 +92,7 @@ namespace _Members.NKY.Scripts.Enemy
         protected override void HandleDead()
         {
 <<<<<<< HEAD
+<<<<<<< HEAD
             base.HandleDead();
             SendState(EnemyState.DEAD);
             ChangeGraphState(EnemyState.DEAD);
@@ -103,6 +104,10 @@ namespace _Members.NKY.Scripts.Enemy
             evt.SendEventMessage(state);
 >>>>>>> parent of 7f4332f (Enemy and Feedback)
 
+=======
+            base.HandleDead();
+            SendState(EnemyState.DEAD);
+>>>>>>> parent of 450798d (save)
         }
 
         public virtual void SendState(EnemyState state) => _myStateEvent.SendEventMessage(state);

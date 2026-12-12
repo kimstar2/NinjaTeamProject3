@@ -54,9 +54,13 @@ namespace _Members.NKY.Scripts
             if (distance <= 0.001f) return true;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             // Àå¾Ö¹° ·¹ÀÌ¾î¿¡ °É¸®´Â °ÍÀÌ ¾øÀ¸¸é true
 >>>>>>> parent of 7f4332f (Enemy and Feedback)
+=======
+            // ìž¥ì• ë¬¼ ë ˆì´ì–´ì— ê±¸ë¦¬ëŠ” ê²ƒì´ ì—†ìœ¼ë©´ true
+>>>>>>> parent of 450798d (save)
             RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
             return hit.collider == null;
         }

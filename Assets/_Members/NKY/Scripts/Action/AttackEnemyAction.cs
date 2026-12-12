@@ -1,6 +1,5 @@
 using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
-<<<<<<< HEAD
 using _Members.KJY._01.Scripts.Agent.Enemy;
 using _Members.NKY.Scripts.Enemy;
 =======
@@ -66,10 +65,10 @@ public partial class AttackEnemyAction : Action
 
     protected override void OnEnd()
     {
-<<<<<<< HEAD
         if (_attackingWeapon != null)
             _attackingWeapon.OnEndAttack -= FinishAttack;
         _attackingWeapon = null;
+<<<<<<< HEAD
         if (_weaponHandler?.CurrentWeapon != null)
         {
             _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
@@ -103,5 +102,7 @@ public partial class AttackEnemyAction : Action
 
         NextAttackTime.Value = Time.time + Cooldown.Value;
         _canAttack = true;
+=======
+>>>>>>> parent of 450798d (save)
     }
 }
