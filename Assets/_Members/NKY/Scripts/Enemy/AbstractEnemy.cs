@@ -91,23 +91,16 @@ namespace _Members.NKY.Scripts.Enemy
         
         protected override void HandleDead()
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
             base.HandleDead();
             SendState(EnemyState.DEAD);
             ChangeGraphState(EnemyState.DEAD);
-=======
             AgentGraphCompo.BlackboardReference.SetVariableValue("EnemyState", EnemyState.DEAD);
             AgentGraphCompo.BlackboardReference.GetVariableValue("EnemyState",
                 out EnemyState state);
             AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
             evt.SendEventMessage(state);
->>>>>>> parent of 7f4332f (Enemy and Feedback)
-
-=======
             base.HandleDead();
             SendState(EnemyState.DEAD);
->>>>>>> parent of 450798d (save)
         }
 
         public virtual void SendState(EnemyState state) => _myStateEvent.SendEventMessage(state);

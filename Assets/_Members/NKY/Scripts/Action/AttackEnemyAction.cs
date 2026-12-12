@@ -2,8 +2,6 @@ using System;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Agent.Enemy;
 using _Members.NKY.Scripts.Enemy;
-=======
->>>>>>> parent of 7f4332f (Enemy and Feedback)
 using _TevLib.ModuleSystem;
 using Unity.Behavior;
 using Unity.Properties;
@@ -68,7 +66,6 @@ public partial class AttackEnemyAction : Action
         if (_attackingWeapon != null)
             _attackingWeapon.OnEndAttack -= FinishAttack;
         _attackingWeapon = null;
-<<<<<<< HEAD
         if (_weaponHandler?.CurrentWeapon != null)
         {
             _weaponHandler.CurrentWeapon.OnEndAttack -= EndAttack;
@@ -81,8 +78,6 @@ public partial class AttackEnemyAction : Action
         }
 
         _canAttack = true;
-=======
->>>>>>> parent of 7f4332f (Enemy and Feedback)
     }
 
     private void Attack()
@@ -102,7 +97,5 @@ public partial class AttackEnemyAction : Action
 
         NextAttackTime.Value = Time.time + Cooldown.Value;
         _canAttack = true;
-=======
->>>>>>> parent of 450798d (save)
     }
 }
