@@ -15,7 +15,8 @@ namespace _Members.PJH._01.Script.Skill
         
         protected Animator animator;
         
-        [Header("Radius Color")]
+        [Header("Radius Info")]
+        protected RangeWarning rangeWarning;
         [field: SerializeField] public Color BaseColor {get; private set;}
         [field: SerializeField] public Color MaxColor {get; private set;}
 
@@ -24,6 +25,7 @@ namespace _Members.PJH._01.Script.Skill
         protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
+            rangeWarning = GetComponentInChildren<RangeWarning>(includeInactive: true);
         }
 
         public virtual void UseSkill()
@@ -42,7 +44,51 @@ namespace _Members.PJH._01.Script.Skill
             await UniTask.Yield(PlayerLoopTiming.Update, token);
             await UniTask.WaitUntil(() => isSkillEnd, cancellationToken: token);
         }
-        
+
+        protected virtual void SetWarningShape(Transform warning, Vector2 spriteSize)
+        {
+        }
+
+        protected async UniTask<bool> CastAfterWarning(CancellationToken token)
+        {
+            if (token.IsCancellationRequested)
+            {
+                EndDestroy();
+                return false;
+            }
+
+            float duration = SkillData.castTime;
+            if (duration <= 0f)
+                return true;
+
+            if (rangeWarning != null &&
+                rangeWarning.TryGetComponent<SpriteRenderer>(out var renderer) &&
+                renderer.sprite != null)
+            {
+                SetWarningShape(rangeWarning.transform, renderer.sprite.bounds.size);
+                rangeWarning.SetActiveTrue();
+                rangeWarning.PlayColor(BaseColor, MaxColor, duration);
+            }
+
+            bool canceled = await UniTask
+                .WaitForSeconds(duration, cancellationToken: token)
+                .SuppressCancellationThrow();
+
+            if (!this || !isActiveAndEnabled)
+                return false;
+
+            if (rangeWarning != null)
+                rangeWarning.SetActiveFalse();
+
+            if (canceled || token.IsCancellationRequested)
+            {
+                EndDestroy();
+                return false;
+            }
+
+            return true;
+        }
+
         private void CheckSkillStatusEffect(IDamageable player)
         {
             if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
