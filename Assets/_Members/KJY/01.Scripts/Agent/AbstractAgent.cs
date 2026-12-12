@@ -10,7 +10,7 @@ namespace _Members.KJY._01.Scripts.Agent
         public HealthCompo HealthCompo { get; private set; }
         public Hitbox HitBox { get; private set; }
         public AgentRenderer AgentRenderer { get; private set; }
-        public bool IsDead { get; protected set; }
+        public bool IsDead { get; private set; }
         public Vector2 FacingDirection { get; protected set; }
 
         protected override void InitializeModules()
@@ -46,7 +46,7 @@ namespace _Members.KJY._01.Scripts.Agent
         
         protected virtual void HandleDamageApplied(DamageData dmgData)
         {
-            HealthCompo.TakeDamage(dmgData.Damage);
+            HealthCompo.TakeDamage(dmgData);
         }
     }
 }

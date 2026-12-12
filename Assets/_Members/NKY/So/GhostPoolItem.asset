@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f173ae85020f4ee6a5df8dc2492db9ce, type: 3}
-  m_Name: ENEMY01 Pool
+  m_Name: GhostPoolItem
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolItemSO
-  itemName: ENEMY01
-  prefab: {fileID: 49885505432281182, guid: 562dfda2b1836d346975c7d6b69d7d5e, type: 3}
+  itemName: Ghost
+  prefab: {fileID: 8811998196608861401, guid: 1418d89cbef30f245ab90f476bef5f71, type: 3}
   count: 5

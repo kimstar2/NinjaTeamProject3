@@ -27,7 +27,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         private Vector2 _previousCenter;
         private Vector3 _originPos;
         private Tween _motion;
-        private float _attackDamage;
 
         public event Action<DamageData> OnAttackSuccess;
         public event Action OnAttackMotionEnd;
@@ -35,9 +34,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
         private void Awake() => _originPos = transform.localPosition;
 
-        public void Attack(Vector2 pos, float? damageOverride = null)
+        public void Attack(Vector2 pos)
         {
-            _attackDamage = damageOverride ?? damage;
             _motion?.Kill();
             transform.localPosition = _originPos;
             float distance = Vector2.Distance(pos, transform.position);
@@ -65,7 +63,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
             if (target != null)
             {
-                var damageData = new DamageData(_attackDamage, transform.right, target);
+                var damageData = new DamageData(damage, transform.right, target);
                 target.ApplyDamage(damageData);
                 onHit?.Invoke();
                 OnAttackSuccess?.Invoke(damageData);

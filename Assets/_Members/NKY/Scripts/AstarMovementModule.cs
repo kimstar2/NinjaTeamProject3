@@ -21,6 +21,9 @@ namespace _Members.NKY.Scripts
         public Vector2 MoveDir { get; private set; }
         public PathAgent PathCompo { get; private set; }
         public Vector2 AddVelocity { get; private set; }
+        private Vector2 currentPoint;
+        private bool followToDest;
+        private Vector3 nextDir;
         private float _multi = 1f;
         
 
@@ -52,61 +55,65 @@ namespace _Members.NKY.Scripts
             Vector2 dir = end - start;
             float distance = dir.magnitude;
             if (distance <= 0.001f) return true;
-
-            // 장애물 레이어에 걸리는 것이 없으면 true
+            
             RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
             return hit.collider == null;
         }
 
         public async UniTask StartTargetMove(GameObject target, CancellationToken token)
         {
-            var path = new List<Vector2>();
-            while (target != null && target.activeInHierarchy && !token.IsCancellationRequested)
+            while (token.IsCancellationRequested == false && target != null)
             {
-                await FindPath(target.transform.position, path);
                 token.ThrowIfCancellationRequested();
-
-                float refreshAt = Time.time + 0.15f;
-                int corner = 0;
-                do
-                {
-                    while (corner < path.Count && Vector2.Distance(RbCompo.position, path[corner]) <= 0.1f)
-                        corner++;
-                    SetDirection(corner < path.Count ? (path[corner] - RbCompo.position).normalized : Vector2.zero);
-                    await UniTask.Yield(PlayerLoopTiming.FixedUpdate, token);
-                } while (Time.time < refreshAt);
+                StartAstarMove(target.transform.position, token).Forget();
+                await UniTask.Delay(100, cancellationToken: token);
+                
             }
-        }
-
-        private async UniTask FindPath(Vector2 destination, List<Vector2> path)
-        {
-            path.Clear();
-            Vector2 start = RbCompo.position;
-            if (CanMoveStraightOnMainThread(start, destination))
-                path.Add(destination);
-            else
-                await PathCompo.GetPath(PathAgent.WorldToCell(start), PathAgent.WorldToCell(destination), path, obstacleMask);
         }
 
         public async UniTask<bool> StartAstarMove(Vector2 destination, CancellationToken token)
         {
-            var path = new List<Vector2>();
-            await FindPath(destination, path);
-            token.ThrowIfCancellationRequested();
-            foreach (Vector2 point in path)
+            List<Vector2> currentPath = new List<Vector2>();
+            Vector3 startPos = RbCompo.position;
+            Vector3 endPos = destination;
+            Vector3Int startCellPos = PathAgent.WorldToCell(startPos);
+            Vector3Int destinationCellPos = PathAgent.WorldToCell(endPos);
+            if (!CanMoveStraightOnMainThread(startPos, endPos))
             {
-                SetDirection((point - RbCompo.position).normalized);
-                await UniTask.WaitUntil(() => Vector2.Distance(point, RbCompo.position) <= 0.1f, cancellationToken: token);
+                int cornerCount = await PathCompo.GetPath(
+                    startCellPos,
+                    destinationCellPos,
+                    currentPath,
+                    obstacleMask
+                );
+                
+                if(cornerCount <= 0)
+                    return false;
+            }
+            else
+            {
+                currentPath.Add(destination);
+            }
+
+            followToDest = true;
+            foreach (Vector2 point in currentPath)
+            {
+                currentPoint = point;
+                Vector2 direction = currentPoint - RbCompo.position;
+                SetDirection(direction.normalized);
+                await UniTask.WaitUntil(() => Vector2.Distance(currentPoint, RbCompo.position) <= 0.1f,
+                    cancellationToken: token);
                 StopAstarMove();
                 RbCompo.position = point;
             }
-            return path.Count > 0;
+            return true;
         }
 
         public void StopAstarMove()
         {
             PathCompo.CancelPath();
             SetDirection(Vector2.zero);
+            followToDest = false;
         }
         
         public void SetDirection(Vector2 moveDir)
