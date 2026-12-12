@@ -127,6 +127,7 @@ MonoBehaviour:
   <EnemyData>k__BackingField: {fileID: 11400000, guid: 0b344a90e0fbf384aa375390887df3c9, type: 2}
   hitFlash: {fileID: 0}
   stateEvent: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
+  <Item>k__BackingField: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
 --- !u!58 &5658266984671285055
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -202,7 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed83731ceb204fc0b3e980bffca2a6a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
-  bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
+  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
   agentRadius: 5
   body: {fileID: 5658266984671285055}
   showDebug: 1

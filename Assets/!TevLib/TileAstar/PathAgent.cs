@@ -253,8 +253,6 @@ namespace _TevLib.TileAstar
                 _castSize = body.bounds.size;
                 _blocked = hit.collider != null;
                 _hitCenter = hit.centroid;
-                Debug.Log($"[Cast] {start} -> {end}, size={_castSize}, mask={obstacleMask.value}, " +
-                          $"hit={(_blocked ? hit.collider.name : "없음")}", this);
             }
             
             return hit.collider == null;

@@ -7,6 +7,7 @@ using _Members.KJY._01.Scripts.Stat;
 using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.PJH._01.Script;
 using _TevLib.FeedbackSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
@@ -14,11 +15,14 @@ using UnityEngine.InputSystem;
 
 namespace _Members.NKY.Scripts.Enemy
 {
-    public abstract class AbstractEnemy : AbstractAgent
+    public abstract class AbstractEnemy : AbstractAgent, IPoolable
     {
         [field:SerializeField] public EnemyDataSo EnemyData {get; private set;}
         [SerializeField] private MMF_Player hitFlash;
         [SerializeField] private ChangeState stateEvent;
+        
+        [field: SerializeField] public PoolItemSO Item { get; private set; }
+        public GameObject GameObject => gameObject;
         
         
         public AgentStats StatsCompo { get; private set; }
@@ -31,6 +35,14 @@ namespace _Members.NKY.Scripts.Enemy
         private ChangeState _myStateEvent;
         
         private StatUnit _speedStat;
+
+        protected override void AfterInitializeModules()
+        {
+            base.AfterInitializeModules();
+            
+            HealthCompo.OnHit += Hit;
+            SkillCompo.OnStartSkill += AttackCancel;
+        }
 
         protected override void InitializeModules()
         {
@@ -48,9 +60,6 @@ namespace _Members.NKY.Scripts.Enemy
 
             
             Init();
-
-            HealthCompo.OnHit += Hit;
-            SkillCompo.OnStartSkill += AttackCancel;
         }
 
         protected virtual void Init()
@@ -101,10 +110,10 @@ namespace _Members.NKY.Scripts.Enemy
             base.HandleDead();
             ChangeGraphState(EnemyState.DEAD);
 
-
-            GhostCompo.ChangeData(EnemyData);
+            
             HitBox.HitboxCollider.enabled = false;
-            HealthCompo.OnHit -= Hit;
+            GhostCompo.ChangeData(EnemyData);
+            GhostCompo.SpawnGhost();
         }
 
         protected virtual void Update()
@@ -141,6 +150,21 @@ namespace _Members.NKY.Scripts.Enemy
                 out EnemyState currentState);
             AgentGraphCompo.BlackboardReference.GetVariableValue("StateEvent", out ChangeState evt);
             evt.SendEventMessage(currentState);
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            HealthCompo.OnHit -= Hit;
+            SkillCompo.OnStartSkill -= AttackCancel;
+        }
+
+
+        public void ResetItem()
+        {
+            Init();
+            HitBox.HitboxCollider.enabled = true;
+            ChangeGraphState(EnemyState.IDLE);
         }
     }
 }
