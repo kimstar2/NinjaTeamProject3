@@ -33,11 +33,12 @@ namespace _Members.KDH.Scripts.Map
         private void MapGenerate()
         {
             _mapGenerator.GenerateMap();
+            _tilemapGenerator.ClearAllTiles();
+            _obstacleGenerator.GenerateObstables();
             _tilemapGenerator.GenerateTiles(_mapGenerator);
-            _colliderGenerator.SetCollider();
             _spawnPointer.PlayerSpawn(_mapGenerator);
             _enemyGenerator.SpawnEnemies(_mapGenerator);
-            _obstacleGenerator.GenerateObstables();
+            _colliderGenerator.SetCollider();
             _enemyGenerator.ApplyMap(_tilemapGenerator);
         }
 
