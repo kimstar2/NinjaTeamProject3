@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Whoosh
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: a3fe93e4bfdfc334fa16208678a22169, type: 3}
+  clip: {fileID: 8300000, guid: f0feb1cd21224974085f2ecb9f4cd103, type: 3}
   isLoop: 0
   randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
-  pitch: 3
+  pitch: 1
   startTime: 0
-  endTime: 4.8514285
+  endTime: 1.9094313

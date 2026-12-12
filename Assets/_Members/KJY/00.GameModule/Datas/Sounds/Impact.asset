@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Impact
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 937c560b15f8c374ea1a66212448d59c, type: 3}
+  clip: {fileID: 8300000, guid: 1f6f2a3e594ac2d47b3aacd97fb23206, type: 3}
   isLoop: 0
-  randomizePitch: 1
+  randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
-  pitch: 2
+  pitch: 1
   startTime: 0
-  endTime: 0.8376213
+  endTime: 1.8668072
