@@ -21,6 +21,9 @@ namespace _Members.PJH._01.Script
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
+
+        public event Action OnStartSkill;
+        public event Action OnEndSkill;
         
 
         private void Start()
@@ -75,6 +78,7 @@ namespace _Members.PJH._01.Script
             if(!CanUseSkill || IsUsingSkill || token.IsCancellationRequested ||
                !TryPrepareCast(out var first, out var second)) return;
 
+            OnStartSkill?.Invoke();
             IsUsingSkill = true;
 
             try

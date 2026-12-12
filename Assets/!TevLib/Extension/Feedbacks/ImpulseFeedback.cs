@@ -18,9 +18,15 @@ namespace _TevLib.Extension.Feedbacks
         [SerializeField] private CinemachineImpulseSource impulseSrc;
         [SerializeField] private List<Vec3Range> velocityRanges;
         [SerializeField] private float multiForce = 1f;
+        
+        private float _endTime;
+
+        public override bool IsPlaying => Time.time < _endTime;
 
         public override void PlayFeedback()
         {
+            _endTime = Time.time + impulseSrc.ImpulseDefinition.ImpulseDuration;
+            
             Vector3 overrideVelocity = new Vector3(GetX(), GetY(), 0);
             impulseSrc.GenerateImpulseWithVelocity(overrideVelocity * multiForce);
         }
@@ -44,6 +50,10 @@ namespace _TevLib.Extension.Feedbacks
             StopFeedback();
         }
 
-        public override void StopFeedback() => impulseSrc.StopAllCoroutines();
+        public override void StopFeedback()
+        {
+            _endTime = 0f;
+            impulseSrc.StopAllCoroutines();
+        }
     }
 }
