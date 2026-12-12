@@ -15,13 +15,13 @@ MonoBehaviour:
   enemyType: 0
   isElite: 0
   eliteElemental: 0
-  maxHealth: 30
+  maxHealth: 0
   defense: 0
-  moveSpeed: 3
-  attack: 5
-  attackRange: 1.6
-  attackCooldown: 1
-  weaponData: {fileID: 11400000, guid: 9b54c688f986b0e4aa32ee4f14ecf55e, type: 2}
+  moveSpeed: 0
+  attack: 0
+  attackRange: 0
+  attackCooldown: 0
+  weaponData: {fileID: 0}
   skillData: {fileID: 0}
-  detectRange: 6
-  outDetectRange: 9
+  detectRange: 0
+  outDetectRange: 0

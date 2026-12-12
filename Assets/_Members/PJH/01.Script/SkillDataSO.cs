@@ -9,7 +9,6 @@ namespace _Members.PJH._01.Script
     {
         Area,
         Projectile,
-        Support
     }
 
     public enum StatusEffectType
@@ -17,6 +16,12 @@ namespace _Members.PJH._01.Script
         None,
         Stun,
         Slow
+    }
+
+    public enum SpawnPattern
+    {
+        CasterPosition,
+        AroundTarget
     }
 
 
@@ -39,6 +44,8 @@ namespace _Members.PJH._01.Script
         public int skillID;
         public string skillName;
         public SkillType skillType;
+        public SpawnPattern spawnPattern = SpawnPattern.CasterPosition;
+        [Min(0.01f)] public float targetOffset = 1f;
         public float skillDamage;
         public float coolTime;
         public float castTime;

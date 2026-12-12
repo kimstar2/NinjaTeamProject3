@@ -1,19 +1,14 @@
-<<<<<<< HEAD
-﻿using System.Threading;
-<<<<<<< HEAD
-using _Members.NKY.Scripts.Enemy;
-=======
 ﻿using System;
 using System.Threading;
->>>>>>> NKY
-=======
->>>>>>> parent of f3f9920 (Merge branch 'base' into KJY)
+using _Members.NKY.Scripts.Enemy;
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
+using MoreMountains.Feedbacks;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _Members.PJH._01.Script
 {
@@ -48,25 +43,136 @@ namespace _Members.PJH._01.Script
 
         public void Skill()
         {
-            if(!CanUseSkill) return;
+            if(!CanUseSkill || IsUsingSkill ||
+               !TryPrepareCast(out var first, out var second)) 
+                return;
+            
             lastSkillTime = Time.time;
-            AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
-            skill.gameObject.transform.position = transform.position;
-            skill.UseSkill();
+            
+            first.UseSkill();
+            
+            if(second != null)
+                second.UseSkill();
+            
         }
+
+        private void PrepareSkill(AbstractSkill skill)
+        {
+            skill.transform.position = transform.position;
+
+
+            if (skill is ProjectileSkill projectile &&
+                Owner is AbstractEnemy enemy &&
+                enemy.AgentGraphCompo != null &&
+                enemy.AgentGraphCompo.BlackboardReference
+                    .GetVariableValue<GameObject>("TargetGo", out var target) &&
+                target != null)
+            {
+                projectile.SetDirection(target.transform.position - transform.position);
+            }
+        }
+        
 
         public async UniTask SkillAsync(CancellationToken token)
         {
-            if(!CanUseSkill || IsUsingSkill) return;
+            if(!CanUseSkill || IsUsingSkill || token.IsCancellationRequested ||
+               !TryPrepareCast(out var first, out var second)) return;
 
             OnStartSkill?.Invoke();
             IsUsingSkill = true;
-            AbstractSkill skill = _poolService.Pop(skillData.skillPoolItem).GameObject.GetComponent<AbstractSkill>();
-            skill.gameObject.transform.position = transform.position;
-            await skill.UseSkillAsync(token);
-            lastSkillTime = Time.time;
-            IsUsingSkill = false;
-            OnEndSkill?.Invoke();
+
+            try
+            {
+                if (second == null)
+                {
+                    await first.UseSkillAsync(token);
+                }
+                else
+                {
+                    await UniTask.WhenAll(first.UseSkillAsync(token), second.UseSkillAsync(token));
+                }
+
+                lastSkillTime = Time.time;
+            }
+            finally
+            {
+                IsUsingSkill = false;
+            }
+        }
+
+
+
+
+
+        private bool TryPrepareCast(out AbstractSkill first, out AbstractSkill second)
+        {
+            first = null;
+            second = null;
+            GameObject target = FindSkillTarget();
+
+            if (skillData.spawnPattern == SpawnPattern.CasterPosition)
+            {
+                first = SpawnSkillAt(transform.position);
+
+                if (first is ProjectileSkill projectile && target != null)
+                {
+                    projectile.SetDirection(target.transform.position - first.transform.position);
+                }
+                
+                return first != null;
+            }
+
+            if (target == null)
+                return false;
+            
+            Vector3 center = target.transform.position;
+            float angle = Random.Range(0, Mathf.PI * 2);
+            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * skillData.targetOffset;
+            
+            first = SpawnSkillAt(center + offset);
+            if (first == null) return false;
+            
+            second = SpawnSkillAt(center - offset);
+            if (second == null)
+            {
+                first.EndDestroy();
+                return false;
+            }
+
+            return true;
+
+
+        }
+
+        private AbstractSkill SpawnSkillAt(Vector3 position)
+        {
+            if (skillData.skillPoolItem == null) return null;
+            
+            IPoolable item = _poolService.Pop(skillData.skillPoolItem);
+
+            if (item is AbstractSkill skill)
+            {
+                skill.transform.position = position;
+                return skill;
+            }
+            
+            if(item != null) _poolService.Push(item);
+            return null;
+        }
+
+
+        private GameObject FindSkillTarget()
+        {
+            if (Owner is AbstractEnemy enemy &&
+                enemy.AgentGraphCompo.
+                    BlackboardReference.
+                    GetVariableValue<GameObject>
+                        ("TargetGo", out var target))
+            {
+                return target;
+            }
+            
+            return null;
         }
 
     }

@@ -12,10 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
   m_Name: LightningSkillData
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
+  maxRadius: 1
   skillID: 1001
   skillName: Lightning
-  skillDamage: 5
+  skillType: 0
+  spawnPattern: 1
+  targetOffset: 1
+  skillDamage: 20
   coolTime: 2
   castTime: 1
   skillAnimHash: {fileID: 11400000, guid: 5a55b2152c376a448bc7f4228bb01d9b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
+  onHitEffects:
+  - type: 1
+    duration: 0.2
+    slowAmount: 0
