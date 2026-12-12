@@ -101,8 +101,12 @@ namespace _Members.PJH._01.Script.Skill
                     {
                         if (effect.type == StatusEffectType.Slow)
                             statusEffect.ApplySlow(effect.slowAmount, effect.duration);
+                        else if(effect.type == StatusEffectType.Stun)
+                            statusEffect.ApplyStun(effect.duration);
                     }
                 }
+                
+                
             }
         }
         
