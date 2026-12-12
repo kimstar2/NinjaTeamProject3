@@ -1274,7 +1274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7673875624412949565, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: skillData
@@ -1347,7 +1347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6054479952926144056, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: bakedData
@@ -2107,7 +2107,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.AgentHandler
   firstWeapon: 0
-  firstWeaponInstance: {fileID: 0}
   defaultWeapons:
   - {fileID: 11400000, guid: 83fb98ec0f1376c40bc84dd2f1b312cb, type: 2}
   onAttacked:
