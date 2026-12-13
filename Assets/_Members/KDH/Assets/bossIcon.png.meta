@@ -1,25 +1,16 @@
 fileFormatVersion: 2
-guid: babf574641418fb48917321452626ac6
+guid: 2794f8561a404d44b8202167e8aae1fb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 143804016507747985
-    second: Pattern1_0
+      213: -2324729806976072342
+    second: bossIcon_0
   - first:
-      213: -8407502648679275181
-    second: Pattern1_1
+      213: -5373854760728774904
+    second: bossIcon_1
   - first:
-      213: 5658093788840926252
-    second: Pattern1_2
-  - first:
-      213: 1751339292591753415
-    second: Pattern1_3
-  - first:
-      213: -5166012932002153267
-    second: Pattern1_4
-  - first:
-      213: -339094956424343086
-    second: Pattern1_5
+      213: 1492197206804806092
+    second: bossIcon_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -66,7 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -87,10 +78,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -111,30 +102,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pattern1_0
+      name: bossIcon_0
       rect:
         serializedVersion: 2
-        x: 28
-        y: 32
-        width: 72
-        height: 72
+        x: 44
+        y: 36
+        width: 112
+        height: 119
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,20 +121,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 19ef739bdf4eef100800000000000000
-      internalID: 143804016507747985
+      spriteID: a65cd68be86ecbfd0800000000000000
+      internalID: -2324729806976072342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pattern1_1
+      name: bossIcon_1
       rect:
         serializedVersion: 2
-        x: 158
-        y: 28
-        width: 70
-        height: 77
+        x: 144
+        y: 149
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,20 +143,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 355e059c2ec825b80800000000000000
-      internalID: -8407502648679275181
+      spriteID: 8073838219b3c65b0800000000000000
+      internalID: -5373854760728774904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pattern1_2
+      name: bossIcon_2
       rect:
         serializedVersion: 2
-        x: 284
-        y: 30
-        width: 71
-        height: 75
+        x: 38
+        y: 53
+        width: 17
+        height: 17
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,74 +165,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c2c15b5b256958e40800000000000000
-      internalID: 5658093788840926252
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pattern1_3
-      rect:
-        serializedVersion: 2
-        x: 413
-        y: 30
-        width: 69
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c88d10cec10e4810800000000000000
-      internalID: 1751339292591753415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pattern1_4
-      rect:
-        serializedVersion: 2
-        x: 541
-        y: 32
-        width: 70
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dccffeaeb92ae48b0800000000000000
-      internalID: -5166012932002153267
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pattern1_5
-      rect:
-        serializedVersion: 2
-        x: 668
-        y: 32
-        width: 72
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2d153390fea4b4bf0800000000000000
-      internalID: -339094956424343086
+      spriteID: cc93e6e147955b410800000000000000
+      internalID: 1492197206804806092
       vertices: []
       indices: 
       edges: []
@@ -273,12 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pattern1_0: 143804016507747985
-      Pattern1_1: -8407502648679275181
-      Pattern1_2: 5658093788840926252
-      Pattern1_3: 1751339292591753415
-      Pattern1_4: -5166012932002153267
-      Pattern1_5: -339094956424343086
+      bossIcon_0: -2324729806976072342
+      bossIcon_1: -5373854760728774904
+      bossIcon_2: 1492197206804806092
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
