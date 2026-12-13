@@ -15,6 +15,7 @@ namespace _Members.KDH.Scripts.Map
         [Min(0.3f)] public float splitMinRatio;
         [Range(0, 0.5f)] public float minRandomSize = default;
         [Range(0.5f, 1)] public float maxRandomSize = 0.5f;
+        public GameObject bossMap;
 
         [Header("Seed Settings")]
         public int seed;
