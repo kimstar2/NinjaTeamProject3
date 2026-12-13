@@ -263,16 +263,6 @@ MonoBehaviour:
   isCornerCheck: 1
   nodeColor: {r: 0.5471698, g: 0, b: 0, a: 0.05490196}
   edgeColor: {r: 1, g: 0.6367924, b: 0.6367924, a: 0.019607844}
---- !u!1839735485 &727929253 stripped
-Tilemap:
-  m_CorrespondingSourceObject: {fileID: 3370884703836026591, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
-  m_PrefabInstance: {fileID: 2056465878}
-  m_PrefabAsset: {fileID: 0}
---- !u!1839735485 &733886037 stripped
-Tilemap:
-  m_CorrespondingSourceObject: {fileID: 5687199892933255862, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
-  m_PrefabInstance: {fileID: 2056465878}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &812261354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -370,11 +360,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
---- !u!1839735485 &892556740 stripped
-Tilemap:
-  m_CorrespondingSourceObject: {fileID: 5000231647660382316, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
-  m_PrefabInstance: {fileID: 2056465878}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &991708845 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6657171793178459237, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
@@ -1434,7 +1419,7 @@ PrefabInstance:
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: bossMapGrid.wall
       value: 
-      objectReference: {fileID: 892556740}
+      objectReference: {fileID: 0}
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: minimapUIUpdater
       value: 
@@ -1442,7 +1427,7 @@ PrefabInstance:
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: bossMapGrid.ground
       value: 
-      objectReference: {fileID: 727929253}
+      objectReference: {fileID: 0}
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: normalMapGrid.wall
       value: 
@@ -1450,7 +1435,7 @@ PrefabInstance:
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: bossMapGrid.obstacle
       value: 
-      objectReference: {fileID: 733886037}
+      objectReference: {fileID: 0}
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: normalMapGrid.ground
       value: 
@@ -1464,7 +1449,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: a828834b112b72841a7828e81bc8aee8, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9081402551636765571, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6685694785550959528, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       insertIndex: -1
