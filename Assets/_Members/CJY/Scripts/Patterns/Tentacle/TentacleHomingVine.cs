@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
@@ -23,16 +24,20 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             Boss.RenderCompo.PlayAnim(BossAnim.PATTERN2);
 
             Vector2 cross = ClampCross(target.position);
+            Vector2 size = Vector2.one * bindSize;
+            PatternVisual visual = ShowBox(cross, size, DiamondAngle);
 
             float t = 0f;
             while (t < windup)
             {
                 t += Time.deltaTime;
                 cross = FollowTarget(cross, target);
+                if (visual != null) visual.SetCenter(cross);
                 yield return null;
             }
 
-            BaseOverlap overlap = OverlapBox(cross, Vector2.one * bindSize, DiamondAngle);
+            BaseOverlap overlap = OverlapBox(cross, size, DiamondAngle);
+            HitVisual(visual);
             if (overlap.Count > 0)
             {
                 Collider2D hit = overlap.Result[0];
