@@ -27,7 +27,7 @@ namespace _Members.NKY.Scripts.Action
             _agent = Self?.Value?.GetComponent<AbstractEnemy>();
 
             GameObject target = Target?.Value;
-
+            
             if (target == null || _agent == null)
                 return Status.Failure;
 
