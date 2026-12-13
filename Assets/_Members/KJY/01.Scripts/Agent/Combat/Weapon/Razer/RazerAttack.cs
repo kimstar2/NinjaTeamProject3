@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Utils;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using DG.Tweening;
@@ -47,12 +48,12 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
                 attackOverlap.Detect();
                 for (int i = 0; i < attackOverlap.Count; i++)
                 {
-                    if (attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) &&
-                        _damaged.Add(damageable))
-                    {
-                        damageData = new DamageData(damage, direction, damageable);
-                        damageable.ApplyDamage(damageData);
-                    }
+                    if (!attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) ||
+                        !_damaged.Add(damageable)) continue;
+                    if (damageable.OwnerAgent is Ghost) continue;
+                    
+                    damageData = new DamageData(damage, direction, damageable);
+                    damageable.ApplyDamage(damageData);
                 }
             }
 

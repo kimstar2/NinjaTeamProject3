@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -14,28 +14,25 @@ namespace _Members.JJW._01.Code
         [Header("잔상 설정")]
         [SerializeField, Min(0.1f)] private float emissionDuration = 2f;
         [SerializeField, Min(0.01f)] private float spawnInterval = 0.05f;
+        [SerializeField, Min(0.01f)] private float weaponSpawnInterval = 0.02f;
         [SerializeField, Min(0.01f), InspectorName("Fade Duration")] private float lifetime = 0.3f;
         [SerializeField, Min(1)] private int poolSize = 30;
         [SerializeField, Min(0f)] private float minDistance = 0.08f;
-        [SerializeField, InspectorName("Trail Gradient")] private Gradient colorOverLifetime = new Gradient();
+        [Tooltip("각 잔상의 불투명도. 여러 장이 겹칠수록 진하게 보입니다.")]
+        [SerializeField, Range(0f, 1f)] private float afterimageOpacity = 0.055f;
 
         public float EmissionDuration => Mathf.Max(0.1f, emissionDuration);
         public SpriteRenderer SourceRenderer => source;
 
-        private class Afterimage
-        {
-            public SpriteRenderer[] Renderers;
-        }
-
+        private readonly List<SpriteRenderer> _images = new();
+        private readonly Dictionary<SpriteRenderer, Pose> _weaponPoses = new();
         private PlayerController _playerController;
-        private SpriteRenderer[] additionalSources;
-        private SpriteRenderer[] _sources;
-        private Afterimage[] _images;
+        private AbstractWeapon _weapon;
         private Transform _poolRoot;
         private float _emissionRemaining;
         private float _spawnTimer;
+        private float _weaponTimer;
         private int _nextIndex;
-        private float _activeDuration;
         private float _activeSpawnInterval;
         private float _fadeDuration;
         private Vector3 _lastPosition;
@@ -44,53 +41,27 @@ namespace _Members.JJW._01.Code
 
         private void Awake()
         {
-            List<SpriteRenderer> sources = new List<SpriteRenderer>();
-            if (source != null) sources.Add(source);
-            _sources = sources.ToArray();
-
+            _playerController = GetComponentInParent<PlayerController>();
             _poolRoot = new GameObject("AfterimagePoolJJW").transform;
             SceneManager.MoveGameObjectToScene(_poolRoot.gameObject, gameObject.scene);
             EnsurePoolCapacity(GetRequiredPoolSize());
-            
-            _playerController = GetComponent<PlayerController>();
         }
-
-        /*private void Start()
-        {
-            _playerController.WeaponHandler.CurrentWeapon
-            if (additionalSources != null)
-            {
-                foreach (SpriteRenderer part in additionalSources)
-                {
-                    if (part != null && !sources.Contains(part)) sources.Add(part);
-                }
-            }
-        }*/
 
         private int GetRequiredPoolSize()
         {
-            float duration = Mathf.Max(0.1f, emissionDuration);
             float interval = Mathf.Max(0.01f, spawnInterval);
-            return Mathf.Max(poolSize, Mathf.CeilToInt(duration / interval) + 1);
+            return Mathf.Max(poolSize, Mathf.CeilToInt(EmissionDuration / interval) + 1);
         }
 
         private void EnsurePoolCapacity(int count)
         {
-            int previousCount = _images == null ? 0 : _images.Length;
-            if (count <= previousCount) return;
-
-            System.Array.Resize(ref _images, count);
-            for (int i = previousCount; i < count; i++)
+            while (_images.Count < count)
             {
-                Afterimage image = new Afterimage { Renderers = new SpriteRenderer[_sources.Length] };
-                _images[i] = image;
-                for (int j = 0; j < _sources.Length; j++)
-                {
-                    GameObject part = new GameObject($"Afterimage_{i}_{j}");
-                    part.transform.SetParent(_poolRoot, false);
-                    image.Renderers[j] = part.AddComponent<SpriteRenderer>();
-                    image.Renderers[j].enabled = false;
-                }
+                GameObject part = new GameObject($"Afterimage_{_images.Count}");
+                part.transform.SetParent(_poolRoot, false);
+                SpriteRenderer copy = part.AddComponent<SpriteRenderer>();
+                copy.enabled = false;
+                _images.Add(copy);
             }
         }
 
@@ -100,17 +71,17 @@ namespace _Members.JJW._01.Code
 
             StopTrail();
             EnsurePoolCapacity(GetRequiredPoolSize());
-            _activeDuration = Mathf.Max(0.1f, emissionDuration);
             _activeSpawnInterval = Mathf.Max(0.01f, spawnInterval);
             _fadeDuration = Mathf.Max(0.01f, lifetime);
-            _emissionRemaining = _activeDuration;
+            _emissionRemaining = EmissionDuration;
             _spawnTimer = 0f;
+            _weaponTimer = 0f;
             _isPlaying = true;
         }
 
         private void LateUpdate()
         {
-            if (!_isPlaying || _images == null || _poolRoot == null) return;
+            if (!_isPlaying || _poolRoot == null) return;
 
             float deltaTime = Time.deltaTime;
             if (deltaTime <= 0f) return;
@@ -124,16 +95,13 @@ namespace _Members.JJW._01.Code
             }
 
             float progress = Mathf.Clamp01(-_emissionRemaining / _fadeDuration);
-            float alpha = colorOverLifetime.Evaluate(progress).a;
+            float alpha = Mathf.SmoothStep(afterimageOpacity, 0f, progress);
             for (int i = 0; i < _nextIndex; i++)
             {
-                foreach (SpriteRenderer part in _images[i].Renderers)
-                {
-                    if (part == null || !part.enabled) continue;
-                    Color color = part.color;
-                    color.a = alpha;
-                    part.color = color;
-                }
+                SpriteRenderer part = _images[i];
+                Color color = part.color;
+                color.a = alpha;
+                part.color = color;
             }
 
             if (progress >= 1f) StopTrail();
@@ -142,53 +110,73 @@ namespace _Members.JJW._01.Code
         private void TrySpawnAfterimage(float deltaTime)
         {
             _spawnTimer -= deltaTime;
-            if (_spawnTimer > 0f || source == null) return;
-            if (!source.enabled || !source.gameObject.activeInHierarchy) return;
+            _weaponTimer -= deltaTime;
+            if (source == null || !source.enabled || !source.gameObject.activeInHierarchy) return;
 
             Vector3 position = source.transform.position;
-            if (_hasLastPosition && (position - _lastPosition).sqrMagnitude < minDistance * minDistance)
-                return;
+            bool moved = !_hasLastPosition || (position - _lastPosition).sqrMagnitude >= minDistance * minDistance;
+            bool captureBody = moved && _spawnTimer <= 0f;
+            if (!captureBody && _weaponTimer > 0f) return;
 
-            SpawnAfterimage();
-            _lastPosition = position;
-            _hasLastPosition = true;
-            _spawnTimer = _activeSpawnInterval;
-        }
-
-        private void SpawnAfterimage()
-        {
-            if (_nextIndex >= _images.Length)
-                EnsurePoolCapacity(Mathf.Max(_nextIndex + 1, _images.Length * 2));
-
-            Afterimage image = _images[_nextIndex];
-            float colorProgress = Mathf.Clamp01(1f - _emissionRemaining / _activeDuration);
-            Color spawnColor = colorOverLifetime.Evaluate(colorProgress);
-            spawnColor.a = colorOverLifetime.Evaluate(0f).a;
-
-            for (int i = 0; i < _sources.Length; i++)
+            if (captureBody)
             {
-                SpriteRenderer original = _sources[i];
-                SpriteRenderer copy = image.Renderers[i];
-                if (copy == null) continue;
-                copy.enabled = original != null && original.enabled
-                    && original.gameObject.activeInHierarchy && original.sprite != null;
-                if (!copy.enabled) continue;
-
-                copy.sprite = original.sprite;
-                copy.sharedMaterial = afterimageMaterial != null ? afterimageMaterial : original.sharedMaterial;
-                copy.flipX = original.flipX;
-                copy.flipY = original.flipY;
-                copy.drawMode = original.drawMode;
-                copy.size = original.size;
-                copy.sortingLayerID = original.sortingLayerID;
-                copy.sortingOrder = original.sortingOrder - 1;
-                copy.gameObject.layer = original.gameObject.layer;
-                copy.transform.SetPositionAndRotation(original.transform.position, original.transform.rotation);
-                copy.transform.localScale = original.transform.lossyScale;
-                copy.color = spawnColor;
+                if (source.sprite != null) SpawnAfterimage(source);
+                _lastPosition = position;
+                _hasLastPosition = true;
+                _spawnTimer = _activeSpawnInterval;
             }
 
-            _nextIndex++;
+            CaptureWeapon(captureBody);
+            _weaponTimer = Mathf.Min(weaponSpawnInterval, _activeSpawnInterval);
+        }
+
+        private void CaptureWeapon(bool captureBody)
+        {
+            var handler = _playerController != null ? _playerController.WeaponHandler : null;
+            var current = handler != null ? handler.CurrentWeapon : null;
+            if (_weapon != current)
+            {
+                _weapon = current;
+                _weaponPoses.Clear();
+            }
+            if (current == null || current.WeaponRenderer == null) return;
+
+            // 조준 회전을 제외하고, 제자리에서도 실제로 움직인 손이나 칼날만 기록한다.
+            Transform pivot = handler.transform;
+            foreach (SpriteRenderer part in current.WeaponRenderer)
+            {
+                if (part == null || !part.enabled || !part.gameObject.activeInHierarchy
+                    || part.sprite == null || part == source) continue;
+                Transform tr = part.transform;
+                Pose pose = new Pose(pivot.InverseTransformPoint(tr.position),
+                    Quaternion.Inverse(pivot.rotation) * tr.rotation);
+                if (!captureBody && _weaponPoses.TryGetValue(part, out Pose previous)
+                    && (pose.position - previous.position).sqrMagnitude <= minDistance * minDistance
+                    && Quaternion.Angle(pose.rotation, previous.rotation) < 5f) continue;
+
+                _weaponPoses[part] = pose;
+                SpawnAfterimage(part);
+            }
+        }
+
+        private void SpawnAfterimage(SpriteRenderer original)
+        {
+            EnsurePoolCapacity(_nextIndex + 1);
+            SpriteRenderer copy = _images[_nextIndex++];
+
+            copy.sprite = original.sprite;
+            copy.sharedMaterial = afterimageMaterial != null ? afterimageMaterial : original.sharedMaterial;
+            copy.flipX = original.flipX;
+            copy.flipY = original.flipY;
+            copy.drawMode = original.drawMode;
+            copy.size = original.size;
+            copy.sortingLayerID = original.sortingLayerID;
+            copy.sortingOrder = original.sortingOrder - 1;
+            copy.gameObject.layer = original.gameObject.layer;
+            copy.transform.SetPositionAndRotation(original.transform.position, original.transform.rotation);
+            copy.transform.localScale = original.transform.lossyScale;
+            copy.color = new Color(1f, 1f, 1f, afterimageOpacity);
+            copy.enabled = true;
         }
 
         public void StopTrail()
@@ -196,14 +184,11 @@ namespace _Members.JJW._01.Code
             _isPlaying = false;
             _emissionRemaining = 0f;
             _hasLastPosition = false;
-            if (_images == null) return;
-
+            _weapon = null;
+            _weaponPoses.Clear();
             for (int i = 0; i < _nextIndex; i++)
             {
-                foreach (SpriteRenderer part in _images[i].Renderers)
-                {
-                    if (part != null) part.enabled = false;
-                }
+                if (_images[i] != null) _images[i].enabled = false;
             }
             _nextIndex = 0;
         }

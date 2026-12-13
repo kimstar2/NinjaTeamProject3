@@ -55,7 +55,7 @@ namespace _Members.KJY._01.Scripts.Player
 
             var target = damageData.Target.OwnerAgent;
             chromaticAberration?.PlayKillPulse();
-            if (target is Ghost enemy)
+            if (_agentWeaponHandler.CurrentWeapon.WeaponData.WeaponType == WeaponType.Punch && target is Ghost enemy)
             {
                 EnemyDataSo data = enemy.Data;
                 if (data != null && data.isElite && eliteColors != null &&

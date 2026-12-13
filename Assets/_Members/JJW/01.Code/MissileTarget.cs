@@ -65,8 +65,22 @@ namespace _Members.JJW._01.Code
                 _boss.OnDead -= MarkDead;
         }
 
-        public bool TryHit(int damage, Vector2 direction, ComboStatApplier combo)
+        public bool TryHit(float damage, Vector2 direction, ComboStatApplier combo,
+            SandevistanAbility sandevistan = null)
         {
+            // 콤보는 적중 시점에만 쌓고, 적의 HP와 피격 이벤트만 종료 시점으로 미룬다.
+            if (sandevistan != null && sandevistan.IsActive)
+            {
+                if (!IsAlive) return false;
+                sandevistan.StoreHit(this, _boss != null ? Mathf.CeilToInt(damage) : damage, direction);
+                if (combo != null)
+                {
+                    if (_agent != null) combo.ApplyCombo(new DamageData(damage, direction, _agent.HitBox));
+                    else combo.ApplyCombo();
+                }
+                return true;
+            }
+
             if (_agent != null)
             {
                 float before = _agent.HealthCompo.CurrentHealth;
@@ -81,7 +95,7 @@ namespace _Members.JJW._01.Code
             }
 
             int previousHp = _boss.CurHp;
-            _boss.TakeDamage(damage);
+            _boss.TakeDamage(Mathf.CeilToInt(damage));
             if (_boss.CurHp >= previousHp)
                 return false;
 
