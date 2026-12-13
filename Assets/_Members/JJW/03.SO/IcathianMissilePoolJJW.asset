@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: IcathianMissilePoolJJW
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f173ae85020f4ee6a5df8dc2492db9ce, type: 3}
+  m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolItemSO
+  itemName: IcathianMissileJJW
+  prefab: {fileID: 1146833368849392745, guid: 669e3d8d463f4e91bfb715c07b50d28c, type: 3}
+  count: 30

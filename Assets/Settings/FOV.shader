@@ -30,7 +30,7 @@ Stencil
 
             float4 Frag (Varyings input) : SV_Target
             {
-                return half4(0, 0, 0, 1);
+                return half4(0, 0, 0, 0.5f);
             }
             
             ENDHLSL

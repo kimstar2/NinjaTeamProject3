@@ -320,7 +320,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1354444134399172570}
-  - component: {fileID: 349259408039064565}
   m_Layer: 6
   m_Name: EzrealCharge
   m_TagString: Untagged
@@ -343,25 +342,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6739499111921912521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &349259408039064565
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5758479618125779379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 976afea7eb5eb434580c845c14dd14f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.EzrealSkill
-  bulletPrefab: {fileID: -4851592274469303681, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
-  speed: 25
-  lifetime: 4
-  spreadAngle: 25
-  chargeSlowAmount: 0.5
-  player: {fileID: 0}
-  playerSprite: {fileID: 0}
-  <ChargeZoomAmount>k__BackingField: 0.1
-  <ChargeShakeAmplitude>k__BackingField: 0.08
-  <FireShakeAmplitude>k__BackingField: 0.48

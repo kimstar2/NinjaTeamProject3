@@ -90,7 +90,8 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
 
             StopRecovery();
             float boost = maxHealth > 0f ? lostHealth / maxHealth : 0f;
-            _vignette.intensity.value = Mathf.Clamp01(baseline + boost) / boostDivide;
+            float divisor = boostDivide > 0f ? boostDivide : 1f;
+            _vignette.intensity.value = Mathf.Clamp01(baseline + boost) / divisor;
             if (_vignette.intensity.value > baseline)
             {
                 _recoveryTween = DOTween.To(() => _vignette.intensity.value,

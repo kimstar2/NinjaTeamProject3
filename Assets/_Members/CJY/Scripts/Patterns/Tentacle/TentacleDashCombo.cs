@@ -4,53 +4,41 @@ using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
 {
-    // 패턴4 
+    // 패턴4
     public class TentacleDashCombo : BossPattern
     {
-        [SerializeField] private float dashWindup = 0.6f;
         [SerializeField] private float dashSpeed = 18f;
         [SerializeField] private float dashMaxDistance = 10f;
         [SerializeField] private float dashWidth = 1.5f;
         [SerializeField] private float spinRadius = 3f;
-        [SerializeField] private float spinWindup = 0.35f;
         [SerializeField] private float knockbackPower = 14f;
         [SerializeField] private float stepDelay = 0.3f;
 
         public override IEnumerator Play()
         {
-            yield return DashRoutine("Pattern4_Dash", false);
+            Transform target = Target;
+            if (target == null) yield break;
+
+            Boss.RenderCompo.PlayAnim(BossAnim.PATTERN4);
+
+            yield return DashRoutine(target, false);
             yield return new WaitForSeconds(stepDelay);
 
-            Boss.PlayAnim("Pattern4_Spin");
-            SpriteRenderer warn = Track(BossTelegraph.Circle(BossPos, spinRadius, warnColor));
-            yield return new WaitForSeconds(spinWindup);
-            Untrack(warn);
+            HitCircle(BossPos, spinRadius, Damage());
 
-            Vector2 center = BossPos;
-            HitCircle(center, spinRadius, Damage());
-            yield return Flash(BossTelegraph.Circle(center, spinRadius, hitColor));
-            yield return new WaitForSeconds(stepDelay);
-
-            yield return DashRoutine("Pattern4_Push", true);
+            yield return DashRoutine(target, true);
         }
 
-        private IEnumerator DashRoutine(string anim, bool knockback)
+        private IEnumerator DashRoutine(Transform target, bool knockback)
         {
-            if (Target == null) yield break;
+            if (target == null) yield break;
 
             Vector2 start = BossPos;
-            Vector2 toTarget = (Vector2)Target.position - start;
+            Vector2 toTarget = (Vector2)target.position - start;
             float dist = Mathf.Min(toTarget.magnitude + 1f, dashMaxDistance);
             Vector2 dir = toTarget.sqrMagnitude > 0.001f ? toTarget.normalized : Vector2.right;
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-            Boss.RenderCompo.Flip(Target.position);
-            Boss.PlayAnim(anim);
-
-            SpriteRenderer warn = Track(BossTelegraph.Box(start + dir * (dist * 0.5f),
-                new Vector2(dist, dashWidth), angle, warnColor));
-            yield return new WaitForSeconds(dashWindup);
-            Untrack(warn);
+            Boss.RenderCompo.Flip(target.position);
 
             ResetHits();
             Boss.MoveCompo.Move(dir, dashSpeed);

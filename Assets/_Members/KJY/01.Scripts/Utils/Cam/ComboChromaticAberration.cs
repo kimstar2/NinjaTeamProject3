@@ -11,6 +11,7 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
     {
         [SerializeField] private ComboStatApplier comboApplier;
         [SerializeField, Range(0f, 1f)] private float peakIntensity = 0.12f;
+        [SerializeField, Range(0f, 1f)] private float killPeakIntensity = 0.4f;
         [SerializeField] private TweenMotion fade = new TweenMotion { dur = 0.35f, ease = Ease.OutQuad };
 
         private ChromaticAberration _aberration;
@@ -19,21 +20,29 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
 
         private void OnEnable()
         {
-            if (comboApplier == null || !GetComponent<Volume>().profile.TryGet(out _aberration))
+            if (!GetComponent<Volume>().profile.TryGet(out _aberration))
             {
-                Debug.LogError("콤보 효과에 ComboStatApplier와 Volume의 Chromatic Aberration이 필요합니다.", this);
+                Debug.LogError("Volume의 Chromatic Aberration을 연결해 주세요.", this);
                 enabled = false;
                 return;
             }
 
             _restingIntensity = _aberration.intensity.value;
-            comboApplier.OnCombo += PlayPulse;
+            if (comboApplier != null)
+                comboApplier.OnCombo += PlayComboPulse;
         }
 
-        private void PlayPulse()
+        private void PlayComboPulse() => PlayPulse(peakIntensity);
+
+        public void PlayKillPulse() => PlayPulse(killPeakIntensity);
+
+        private void PlayPulse(float peak)
         {
+            if (!isActiveAndEnabled || _aberration == null || _aberration.intensity.value > peak)
+                return;
+
             _fadeTween?.Kill();
-            _aberration.intensity.value = peakIntensity;
+            _aberration.intensity.value = peak;
             _fadeTween = DOTween.To(() => _aberration.intensity.value,
                     value => _aberration.intensity.value = value, _restingIntensity, fade.dur)
                 .SetEase(fade.ease)
@@ -44,7 +53,7 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
         private void OnDisable()
         {
             if (comboApplier != null)
-                comboApplier.OnCombo -= PlayPulse;
+                comboApplier.OnCombo -= PlayComboPulse;
 
             _fadeTween?.Kill();
             if (_aberration != null)

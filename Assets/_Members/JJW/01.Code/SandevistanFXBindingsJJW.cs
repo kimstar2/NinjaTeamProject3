@@ -11,7 +11,7 @@ namespace _Members.JJW._01.Code
     [DefaultExecutionOrder(-1000)]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MMF_Player))]
-    public class SandevistanFXBindingsJJW : MonoBehaviour
+    public class SandevistanFXBindingsJJW : PlayerSkills
     {
         [SerializeField] private MMF_Player feedbacks;
         [SerializeField] private SandevistanAbility ability;
@@ -106,6 +106,9 @@ namespace _Members.JJW._01.Code
             return renderer.sharedMaterial != null
                 && renderer.sharedMaterial.HasProperty("_EffectAmount");
         }
+
+        // FEEL의 시작과 종료 이벤트가 능력과 잔상 지속 시간을 관리한다.
+        protected override void OnUseSkill() => feedbacks.PlayFeedbacks();
 
         public void PlayEffects()
         {
