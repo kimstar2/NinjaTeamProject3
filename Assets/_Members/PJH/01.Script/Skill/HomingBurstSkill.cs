@@ -146,6 +146,7 @@ namespace _Members.PJH._01.Script.Skill
             Vector2 spread = direction + Vector2.Perpendicular(direction) * (shot - 1);
             missile.Launch(target, transform, spread, finisher: shot == ShotCount - 1);
             _flying.Add(missile);
+            PlayActivationSound();
             return true;
         }
 

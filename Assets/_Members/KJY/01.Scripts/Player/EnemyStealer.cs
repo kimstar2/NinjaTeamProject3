@@ -1,4 +1,5 @@
 ﻿using System;
+using _Members.JJW._01.Code;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Utils;
@@ -61,6 +62,8 @@ namespace _Members.KJY._01.Scripts.Player
                 if (data != null && data.isElite && eliteColors != null &&
                     eliteColors.TryGetColor(data.eliteElemental, out Color color))
                 {
+                    PlayerSkills skill = Instantiate(enemy.Data.playerSkillPrefab,transform);
+                    skill.UseSkill();
                     onKillSoulFeedback?.PlayAllFeedback();
                     lensFlare.Play(color);
                 }

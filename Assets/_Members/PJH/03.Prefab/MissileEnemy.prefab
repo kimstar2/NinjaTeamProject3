@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8407074427676631617
 Transform:
   m_ObjectHideFlags: 0
@@ -204,9 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
   bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
-  agentRadius: 5
   body: {fileID: 5658266984671285055}
-  showDebug: 1
 --- !u!1 &2262585331751361872
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,6 +636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
+  <WallMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   isDrawGizmo: 1
@@ -859,7 +858,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
-  skillData: {fileID: 11400000, guid: 7a18f8380d233be35b8d84411e8db894, type: 2}
+  <SkillData>k__BackingField: {fileID: 0}
+  knockBack: {fileID: 0}
+  onProjectileLaunchFeedback: {fileID: 0}
 --- !u!1001 &363356955836620781
 PrefabInstance:
   m_ObjectHideFlags: 0

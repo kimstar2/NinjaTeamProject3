@@ -68,6 +68,12 @@ namespace _Members.NKY.Scripts.Enemy
             Init();
         }
 
+        public void SetEnemy(EnemyDataSo data)
+        {
+            EnemyData = data;
+            Init();
+        }
+
         protected virtual void Init()
         {
             _myStateEvent = Instantiate(stateEvent);  
@@ -120,8 +126,11 @@ namespace _Members.NKY.Scripts.Enemy
 
             
             HitBox.HitboxCollider.enabled = false;
-            GhostCompo.ChangeData(EnemyData);
-            GhostCompo.SpawnGhost();
+            if(EnemyData.isElite)
+            {
+                GhostCompo.ChangeData(EnemyData);
+                GhostCompo.SpawnGhost();
+            }
             
             Sequence seq =  DOTween.Sequence();
 

@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using NaughtyAttributes;
-using UnityEditor.Rendering;
 using UnityEngine;
 
 namespace _Members.KJY._01.Scripts.Stat

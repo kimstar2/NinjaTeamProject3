@@ -28,6 +28,8 @@ namespace _Members.KJY._01.Scripts.Agent
 
         private void FixedUpdate()
         {
+            if (!RbCompo.simulated) return;
+
             RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir * (_speed * _multi) + AddVelocity,
                 acceleration * Time.fixedDeltaTime);
         }

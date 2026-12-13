@@ -1120,6 +1120,66 @@ MonoBehaviour:
       baseValue: 0
       minValue: 0
       maxValue: 0
+--- !u!1 &632343792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 632343793}
+  - component: {fileID: 632343795}
+  - component: {fileID: 632343794}
+  m_Layer: 0
+  m_Name: OnAttackFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &632343793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632343792}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.563, y: -0.008, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 848169303}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &632343794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632343792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 0}
+  channel: 0
+--- !u!114 &632343795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632343792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
 --- !u!1 &704096875
 GameObject:
   m_ObjectHideFlags: 0
@@ -214167,6 +214227,138 @@ Transform:
   - {fileID: 704096876}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &848169302
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 632343795}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAllFeedback
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _TevLib.FeedbackSystem.FeedbackPlayer, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_Name
+      value: EzrealEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: duration
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6054479952926144056, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7673875624412949565, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: knockBack
+      value: 
+      objectReference: {fileID: 848169304}
+    - target: {fileID: 7673875624412949565, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: <SkillData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 87395389cac989a49af4cc1fdc68be1b, type: 2}
+    - target: {fileID: 7800789418321718268, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: managedReferences[2278676351983551049].m_Value
+      value: 
+      objectReference: {fileID: 1379000799}
+    - target: {fileID: 7916264168462840321, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: <EnemyData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 38df16e43e2867e43af9c5b8034f3d90, type: 2}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 632343793}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+--- !u!4 &848169303 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+  m_PrefabInstance: {fileID: 848169302}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &848169304 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+  m_PrefabInstance: {fileID: 848169302}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19114cefa12b41ca97fdd3b16f77dec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.KnockbackFeedBack
 --- !u!1 &879377496
 GameObject:
   m_ObjectHideFlags: 0
@@ -214213,7 +214405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
   soundClips:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 3db346fe64dc4cd9a5d07ec8e420b5d5, type: 2}
   channel: 0
 --- !u!114 &879377499
 MonoBehaviour:
@@ -214269,7 +214461,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: duration
@@ -214283,6 +214475,10 @@ PrefabInstance:
       propertyPath: <SkillData>k__BackingField
       value: 
       objectReference: {fileID: 11400000, guid: 676a96372b2ae8044baca1c8e3f05e74, type: 2}
+    - target: {fileID: 7673875624412949565, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onProjectileLaunchFeedback
+      value: 
+      objectReference: {fileID: 879377499}
     - target: {fileID: 7800789418321718268, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
@@ -214487,6 +214683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillEnemy
   <SkillData>k__BackingField: {fileID: 0}
   knockBack: {fileID: 0}
+  onProjectileLaunchFeedback: {fileID: 0}
 --- !u!58 &1165477823 stripped
 CircleCollider2D:
   m_CorrespondingSourceObject: {fileID: 5561911249902681452, guid: 27b6dba00941ada42b34718777d929be, type: 3}
@@ -216365,6 +216562,51 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1 &4127596358348700001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4127596358348700002}
+  - component: {fileID: 4127596358348700003}
+  m_Layer: 0
+  m_Name: AudioService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4127596358348700002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4127596358348700001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4127596358348700003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4127596358348700001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96cf40b5d5d14ccbbde5aba663f30854, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.AudioService.AudioService
+  soundPlayerPrefab: {fileID: 1412936810092527583, guid: 2cb519add71bd14478cf66a7050f80e1, type: 3}
 --- !u!4 &4272168477104400591
 Transform:
   m_ObjectHideFlags: 0
@@ -216479,7 +216721,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2460125238995071330, guid: 27b6dba00941ada42b34718777d929be, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4775445992556478175, guid: 27b6dba00941ada42b34718777d929be, type: 3}
       propertyPath: managedReferences[2278676351983551049].m_Value
@@ -217100,6 +217342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
   <SkillData>k__BackingField: {fileID: 11400000, guid: 7b6a9506f945e9946b152a44ef4433dc, type: 2}
   knockBack: {fileID: 0}
+  onProjectileLaunchFeedback: {fileID: 0}
 --- !u!114 &7673875623183247591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217114,6 +217357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
   <SkillData>k__BackingField: {fileID: 0}
   knockBack: {fileID: 0}
+  onProjectileLaunchFeedback: {fileID: 0}
 --- !u!114 &7800789417437536707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217906,6 +218150,7 @@ SpriteRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 4127596358348700002}
   - {fileID: 26024535}
   - {fileID: 246557131}
   - {fileID: 2051934585}
@@ -217923,4 +218168,5 @@ SceneRoots:
   - {fileID: 1488919084}
   - {fileID: 804742603}
   - {fileID: 926077901}
+  - {fileID: 848169302}
   - {fileID: 1378729602}

@@ -475,7 +475,8 @@ MonoBehaviour:
   <SkillData>k__BackingField: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
   <Item>k__BackingField: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
   <BaseColor>k__BackingField: {r: 1, g: 1, b: 0, a: 0.32941177}
-  <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.49019608}
+  <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.29411766}
+  effectRadius: 0
   radiusProgress: 0
   hitArea: {fileID: 3015931960241867249}
   impactFeedback: {fileID: -1745577185824607051}

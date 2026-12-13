@@ -94,7 +94,9 @@ namespace _Members.JJW._01.Code
                     {
                         damageable.ApplyDamage(damageData);
                     }
-                    _comboStatApplier.ApplyCombo(damageData);
+
+                    if (_comboStatApplier != null)
+                        _comboStatApplier.ApplyCombo(damageData);
                 }
             }
         }

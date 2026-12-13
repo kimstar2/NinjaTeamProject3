@@ -42,11 +42,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5ce87be0ac01b8dd5db0e8d47a98297, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.HomingBurstSkill
   <SkillData>k__BackingField: {fileID: 11400000, guid: 7a18f8380d233be35b8d84411e8db894, type: 2}
   <Item>k__BackingField: {fileID: 11400000, guid: df408042ce9839c72f3681c78c751c6f, type: 2}
-  <BaseColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.25}
-  <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.7}
+  <BaseColor>k__BackingField: {r: 1, g: 1, b: 0, a: 0.25}
+  <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.29411766}
   missilePool: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
   shotInterval: 0.25

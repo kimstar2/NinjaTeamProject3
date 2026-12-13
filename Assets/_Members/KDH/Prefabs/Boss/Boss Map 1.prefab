@@ -196,6 +196,7 @@ MonoBehaviour:
   - {fileID: 3851323401952831694}
   - {fileID: 3978768220998239209}
   - {fileID: 1510296243951857703}
+  so: {fileID: 11400000, guid: 3d925e244a6b29f4ab09c161157bdaf9, type: 2}
 --- !u!1 &3037223086977542866
 GameObject:
   m_ObjectHideFlags: 0
