@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
+using System.Net.NetworkInformation;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger;
 using _Members.KJY._01.Scripts.Object.Rotate;
+using _Members.KJY._01.Scripts.Player;
 using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
@@ -55,12 +57,15 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
             _weapons.Add(weaponData.WeaponType,weaponGo);
         }
 
+        private bool _init;
         public async void ChangeWeapon(WeaponType weaponType)
         {
             try
             {
-                // await UniTask.WaitUntil(() => /**/CurrentWeapon is {CanChange: true});
-
+                if (!_init)
+                    await UniTask.WaitUntil(() => CurrentWeapon is {CanChange: true});
+                _init = true;
+                    
                 if (!_weapons.TryGetValue(weaponType, out AbstractWeapon weapon)) return;
                 
                 CurrentWeapon.gameObject.SetActive(false);

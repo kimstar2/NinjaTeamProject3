@@ -38,9 +38,15 @@ namespace _Members.KJY._01.Scripts.Agent
         }
 
 
+        private void OnDisable()
+        {
+            _cts?.KillToken();
+            _cts = null;
+        }
+
         public void Dash(Vector2 targetDir)
         {
-            if (IsDashing | !CanDash) return;
+            if (!isActiveAndEnabled || IsDashing || !CanDash) return;
             
             _crtCooldown = Time.time;
             
@@ -72,7 +78,7 @@ namespace _Members.KJY._01.Scripts.Agent
             catch (OperationCanceledException) { }
             finally
             {
-                _velocityAdder.SetAddVelocity(targetDir * applyValue);
+                _velocityAdder.SetAddVelocity(Vector2.zero);
             }
         }
     }

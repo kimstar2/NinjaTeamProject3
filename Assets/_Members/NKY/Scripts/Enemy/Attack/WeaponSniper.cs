@@ -2,6 +2,8 @@
 using System.Threading;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -15,11 +17,12 @@ namespace _Members.NKY.Scripts.Enemy.Attack
 
         [Header("fire settings")]
         [SerializeField] private Transform firePoint;
-        [SerializeField] private Rigidbody2D bulletPrefab;
+        [SerializeField] private PoolItemSO bulletPrefab;
         [SerializeField] private float bulletSpeed = 30f;
 
         [Header("detect settings")]
         [SerializeField] private float detectRadius = 10f;
+        [SerializeField] private int damage;
         [SerializeField] private LayerMask targetLayer;
 
         private Transform _target;
@@ -116,8 +119,17 @@ namespace _Members.NKY.Scripts.Enemy.Attack
 
         private void Fire(Vector2 direction)
         {
-            Rigidbody2D bullet = Instantiate(bulletPrefab, firePoint.position, transform.rotation);
-            bullet.linearVelocity = direction * bulletSpeed;
+            IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+            SniperBullet bullet = pool.Pop(bulletPrefab) as SniperBullet;
+            
+            if(bullet == null) return;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
+            
+            bullet.transform.position = firePoint.position;
+            bullet.transform.rotation = rotation;
+            bullet.SetBullet(targetLayer, damage);
+            bullet.RbCompo.linearVelocity = direction * bulletSpeed;
         }
 
         public void CancelToken()

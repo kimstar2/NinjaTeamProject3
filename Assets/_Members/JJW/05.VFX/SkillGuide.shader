@@ -109,11 +109,14 @@ Shader "JJW/Skill Guide"
                 return Neon(_Lock.rgb, stroke, shadow, 0.17 * exp2(-56.0 * corners * corners));
             }
 
+            #include "ResonanceWave.hlsl"
+
             half4 Frag(Varyings input) : SV_Target
             {
                 if (_Guide.x < 1.5) return Range(input.p, _Guide.y, _Guide.x > 0.5);
                 if (_Guide.x < 2.5) return Lane(input.p, _Guide.y);
-                return Lock(input.p);
+                if (_Guide.x < 3.5) return Lock(input.p);
+                return SoundWave(input.p);
             }
             ENDHLSL
         }

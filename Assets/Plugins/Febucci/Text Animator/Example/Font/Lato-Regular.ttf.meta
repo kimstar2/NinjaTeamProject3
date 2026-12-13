@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 49342641ea2b7e6429da3245744bb92b
+guid: 1b7e28b3742b71d449462e5f35445243
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -8,7 +8,6 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: Lato
   fontNames:
   - Lato
   fallbackFontReferences: []

@@ -30,7 +30,8 @@ namespace _Members.JJW._01.Code
                 2f * halfSize.y / Mathf.Abs(scale.y), 1f);
             _block.SetVector(Guide, guide);
             _renderer.SetPropertyBlock(_block);
-            int order = guide.x >= 3f ? 23 : -1;
+            // 락온은 적 위에, 범위와 파동은 적 아래에 그린다.
+            int order = guide.x == 3f ? 23 : -1;
             if (_renderer.sortingOrder != order) _renderer.sortingOrder = order;
         }
     }
@@ -62,6 +63,12 @@ namespace _Members.JJW._01.Code
         public void Storm(Transform owner, Vector2 center, float radius, float beat, float opacity)
         {
             Draw(owner, 0, center, Vector2.one * (radius + 0.35f), 0f, new Vector4(0, beat, opacity, radius));
+        }
+
+        public void Wave(Transform owner, Vector2 center, float radius, float front, float opacity)
+        {
+            Draw(owner, 0, center, Vector2.one * (front + 0.65f), 0f,
+                new Vector4(4, front / radius, opacity, front));
         }
 
         public void Nova(Transform owner, Vector2 center, float radius, float charge)

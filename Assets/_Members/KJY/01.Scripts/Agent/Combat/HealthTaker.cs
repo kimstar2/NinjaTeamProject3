@@ -54,7 +54,13 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
         public void StopTaking()
         {
             _cts?.KillToken();
+            _cts = null;
             IsTake = false;
+        }
+
+        private void OnDestroy()
+        {
+            StopTaking();
         }
     }
 }
