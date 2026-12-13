@@ -9,26 +9,31 @@ namespace _Members.NKY.Scripts.Enemy.Attack
 {
     public class WeaponSniper : AbstractWeapon, IAsyncWeapon
     {
-        [Header("skill settings")] 
+        [Header("skill settings")]
         [SerializeField] private float waitDuration;
         [SerializeField] private float chargeRate;
-        
+
         [Header("fire settings")]
         [SerializeField] private Transform firePoint;
         [SerializeField] private Rigidbody2D bulletPrefab;
         [SerializeField] private float bulletSpeed = 30f;
-        
+
         [Header("detect settings")]
         [SerializeField] private float detectRadius = 10f;
         [SerializeField] private LayerMask targetLayer;
 
         private Transform _target;
 
-        
-        
-        
         public CancellationTokenSource Cts { get; private set; }
-        
+
+        public override void Init()
+        {
+            base.Init();
+            IsAttacking = false;
+        }
+
+        private void OnDisable() => CancelToken();
+
         public override void Attack(AttackData data)
         {
             if (WeaponOwner.TryGetComponent(out AbstractEnemy agent))
@@ -39,21 +44,23 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                 }
             }
         }
+
         public async UniTask AsyncAttack(AttackData data, IVelocityAddable velocityAdder)
         {
             if (IsAttacking) return;
 
-            // 시작할 때 한 번만 탐색, 없으면 패스
-            Collider2D hit = Physics2D.OverlapCircle(transform.position, detectRadius, targetLayer);
-            if (hit == null) return;
-            _target = hit.transform;
-
             IsAttacking = true;
+            BeginAttack();
             Cts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
             CancellationToken token = Cts.Token;
 
             try
             {
+                // 시작할 때 한 번만 탐색, 없으면 종료 (finally에서 EndAttack 발행)
+                Collider2D hit = Physics2D.OverlapCircle(transform.position, detectRadius, targetLayer);
+                if (hit == null) return;
+                _target = hit.transform;
+
                 // 1. 대기하면서 계속 조준
                 Vector2 direction = GetTargetDirection();
                 Aim(direction);
@@ -74,6 +81,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                 await UniTask.Delay(TimeSpan.FromSeconds(chargeRate), cancellationToken: token);
 
                 // 3. 발사
+                PlayAttackFeedback();
                 Fire(direction);
             }
             catch (OperationCanceledException)
@@ -85,6 +93,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                 _target = null;
                 Cts.Dispose();
                 Cts = null;
+                EndAttack(); // 정상 / 취소 / 타겟 없음 / 타겟 소실 모두 여기로 모임
             }
         }
 
@@ -113,20 +122,14 @@ namespace _Members.NKY.Scripts.Enemy.Attack
 
         public void CancelToken()
         {
-            if(!IsAttacking) return;
-            
+            if (!IsAttacking) return;
+
             try
             {
                 Cts?.Cancel();
             }
             catch (ObjectDisposedException)
             {
-                
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                throw;
             }
         }
     }
