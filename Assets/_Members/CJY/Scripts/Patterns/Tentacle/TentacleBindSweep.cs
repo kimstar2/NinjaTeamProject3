@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -14,6 +15,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
         [SerializeField] private float interval = 0.4f;
         [SerializeField] private float moveThreshold = 0.5f;
         [SerializeField] private float stunTime = 2f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO sweepSound;
 
         private Transform _lastTarget;
         private Vector2 _lastTargetPos;
@@ -41,6 +45,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             for (int i = 0; i < count; i++)
             {
                 Boss.RenderCompo.PlayAnim(BossAnim.PATTERN3);
+                PlaySfx(sweepSound);
 
                 Vector2 start = BossPos;
                 PatternVisual visual = ShowBox(start, new Vector2(width, 0f), 0f);

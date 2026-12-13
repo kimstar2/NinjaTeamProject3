@@ -10,20 +10,20 @@ namespace _Members.KDH.Scripts.Object
 {
     public class ElevatorTeleportZone : MonoBehaviour
     {
-        private bool _isRunning;
-        private bool _hasTeleported;
-        private MapLoader _mapLoader;
-        private CancellationTokenSource _token;
+        protected bool _isRunning;
+        protected bool _hasTeleported;
+        protected MapLoader _mapLoader;
+        protected CancellationTokenSource _token;
 
         [Header("Components")]
-        [SerializeField] private MapType mapType;
-        [SerializeField] private Elevator elevator;
-        [SerializeField] private ElevatorAll elevators;
-        [SerializeField] private ElevatorDoorController consoleElevator;
+        [SerializeField] protected MapType mapType;
+        [SerializeField] protected Elevator elevator;
+        [SerializeField] protected ElevatorAll elevators;
+        [SerializeField] protected ElevatorDoorController consoleElevator;
 
         [Header("Settings")]
-        [SerializeField] private float firstDelay;
-        [SerializeField] private float interval;
+        [SerializeField] protected float firstDelay;
+        [SerializeField] protected float interval;
 
         private void Start()
         {
@@ -53,7 +53,7 @@ namespace _Members.KDH.Scripts.Object
             CancelToken();
         }
 
-        private async UniTask TeleportAsync(CancellationToken token)
+        protected async virtual UniTask TeleportAsync(CancellationToken token)
         {
             try
             {

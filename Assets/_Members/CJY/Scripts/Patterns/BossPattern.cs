@@ -6,7 +6,9 @@ using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.ServiceLocatorSystem.PoolService;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns
@@ -145,6 +147,13 @@ namespace _Members.CJY.Scripts.Patterns
 
             Rigidbody2D rb = agent.GetComponent<Rigidbody2D>();
             if (rb != null) rb.linearVelocity += force;
+        }
+
+        protected static void PlaySfx(SoundClipSO clip)
+        {
+            if (clip == null) return;
+
+            ServiceLocator.GetService<IAudioService>()?.PlaySfx(clip);
         }
 
         protected PatternVisual ShowBox(Vector2 center, Vector2 size, float angle)

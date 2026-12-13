@@ -92,6 +92,23 @@ namespace _Members.KJY._01.Scripts.Player
         }
         
         #region Handle
+
+        protected override void HandleDead()
+        {
+            base.HandleDead();
+            enabled = false;
+
+            if (Dasher is AgentDash dash)
+                dash.enabled = false;
+            if (GetModule<EnemyStealer>() is EnemyStealer stealer)
+                stealer.enabled = false;
+
+            Mover.SetDirection(Vector2.zero);
+            Rigidbody2D body = Mover.RbCompo;
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            body.simulated = false;
+        }
         
         private void HandleAttack(bool attacking)
         {

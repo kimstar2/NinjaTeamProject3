@@ -241,12 +241,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2470482713739345491}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e17f54a65f84ca4aacaab4aaa9070eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.CJY.Scripts.BossHealth
-  bossHpText: {fileID: 0}
+  <BossHpText>k__BackingField: {fileID: 0}
   hitInvincibleTime: 0.1
 --- !u!1 &2804669628142003440
 GameObject:
@@ -407,6 +407,7 @@ MonoBehaviour:
   maxDistance: 30
   width: 1.5
   damageMulti: 1
+  dashSound: {fileID: 11400000, guid: 2d4205afa95a75f4892137f027ee96af, type: 2}
 --- !u!114 &7979026278999350792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -430,15 +431,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   lineCount: 10
+  useCameraArena: 1
   arenaSize: {x: 16, y: 9}
-  minLength: 3
-  maxLength: 7
+  edgeInset: 0.5
   thickness: 0.6
   drawInterval: 0.15
-  explodeDelay: 2
+  explodeDelay: 0.05
+  hitWindup: 0.5
   maxCross: 2
   tryCount: 20
   damageMulti: 1.2
+  explodeSound: {fileID: 11400000, guid: f99942fa90b97644789617bbe0633276, type: 2}
+  drawSound: {fileID: 11400000, guid: 5863092bd5c5d1c4caee8419d3bbab32, type: 2}
 --- !u!114 &8352097929395347384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -469,6 +473,8 @@ MonoBehaviour:
   slashSize: {x: 1, y: 3}
   interval: 0.3
   damageMulti: 1
+  slashSound: {fileID: 11400000, guid: 3cff1b9ac9aec7c44a9c67a50f6b3149, type: 2}
+  teleportSound: {fileID: 11400000, guid: 73a01646e83a7844880c7ec88170d694, type: 2}
 --- !u!114 &1480943921874583902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -496,9 +502,11 @@ MonoBehaviour:
   maxDistance: 30
   width: 1.5
   damageMulti: 1
+  dashSound: {fileID: 0}
   trailWidth: 1.5
   explodeDelay: 1.5
   explodeMulti: 1.5
+  explodeSound: {fileID: 11400000, guid: f99942fa90b97644789617bbe0633276, type: 2}
 --- !u!114 &7930564430226331901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -527,6 +535,8 @@ MonoBehaviour:
   waveTime: 0.6
   thickness: 1.2
   damageMulti: 1
+  waveSound: {fileID: 11400000, guid: 619d9d37be28ae347b1b62df678a3433, type: 2}
+  chargeSound: {fileID: 11400000, guid: aab0a1a9a35b5464c94100758577573a, type: 2}
 --- !u!1 &7035927108926871053
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Stab
@@ -15,6 +16,10 @@ namespace _Members.CJY.Scripts.Patterns.Stab
         [SerializeField] private Vector2 slashSize = new(1f, 3f);
         [SerializeField] private float interval = 0.3f;
         [SerializeField] private float damageMulti = 1f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO slashSound;
+        [SerializeField] private SoundClipSO teleportSound;
 
         private Vector2 _returnPos;
         private bool _teleported;
@@ -33,6 +38,7 @@ namespace _Members.CJY.Scripts.Patterns.Stab
                 if (target == null) break;
 
                 Teleport(EdgePoint(cam));
+                PlaySfx(teleportSound);
                 Boss.RenderCompo.Flip(target.position);
                 Boss.RenderCompo.PlayAnim(BossAnim.PATTERN4);
 
@@ -59,6 +65,7 @@ namespace _Members.CJY.Scripts.Patterns.Stab
         private IEnumerator SlashRoutine(Vector2 start, Vector2 dir, float angle)
         {
             PatternVisual visual = ShowBox(start, slashSize, angle);
+            PlaySfx(slashSound);
             ResetHits();
 
             int damage = Damage(damageMulti);

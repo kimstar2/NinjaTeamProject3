@@ -239,7 +239,7 @@ MonoBehaviour:
   leftFire: {fileID: 603974874057018982}
   rightFire: {fileID: 2017330311193829862}
   missileItem: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
-  damagePerMissile: 15
+  damagePerMissile: 10
   chargeTime: 0.06
   waveInterval: 0.08
 --- !u!1 &5218437173446580754

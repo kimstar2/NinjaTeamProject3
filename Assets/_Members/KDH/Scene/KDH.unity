@@ -1286,14 +1286,6 @@ PrefabInstance:
       propertyPath: viewRadius
       value: 25
       objectReference: {fileID: 0}
-    - target: {fileID: 1204388780326730335, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
-      propertyPath: takeDamage
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1204388780326730335, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
-      propertyPath: takeInterval
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1449492653421648295, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1397,14 +1389,6 @@ PrefabInstance:
     - target: {fileID: 3035548082378151711, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Intensity
       value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3154747427435993778, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3154747427435993778, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3162949256866850788, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Name
@@ -1718,10 +1702,6 @@ PrefabInstance:
       propertyPath: m_Constraints
       value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: 6981052299991684320, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
-      propertyPath: m_Radius
-      value: 0.4
-      objectReference: {fileID: 0}
     - target: {fileID: 7292855774481479866, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1886,6 +1866,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1352300823}
   - component: {fileID: 1352300824}
+  - component: {fileID: 1352300825}
   m_Layer: 0
   m_Name: MMFPlayer
   m_TagString: Untagged
@@ -2170,6 +2151,25 @@ MonoBehaviour:
           EnumConditionPropertyName: TimescaleLerpMode
           EnumConditions: 0001000000000000000000000000000000000000000000000000000000000000
         TimescaleLerpDurationOnUnfreeze: 1
+--- !u!114 &1352300825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352300822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f7de9ef06f04864391a928af29f4b46, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMTimeManager
+  NormalTimeScale: 1
+  UpdateTimescale: 1
+  UpdateFixedDeltaTime: 1
+  UpdateMaximumDeltaTime: 1
+  CurrentTimeScale: 1
+  TargetTimeScale: 1
+  TestButton: 0
 --- !u!1 &1414455543
 GameObject:
   m_ObjectHideFlags: 0
@@ -2319,6 +2319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.UI.DeadSceneUI
   restartButton: {fileID: 619899382}
+  timeManager: {fileID: 1352300825}
 --- !u!224 &1808919622 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6338673262082532014, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
