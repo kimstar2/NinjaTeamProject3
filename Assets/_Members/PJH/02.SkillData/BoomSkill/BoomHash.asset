@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c7b04fc1eb2481c9dd7f1a5ad60ade4, type: 3}
   m_Name: BoomHash
   m_EditorClassIdentifier: HashDataSystem_assembly::_TevLib.HashDataSystem.AnimHashSO
-  <HashName>k__BackingField: BoomSkillAnim
-  <HashValue>k__BackingField: 1913648473
+  <HashName>k__BackingField: NovaBoomSkillAnim
+  <HashValue>k__BackingField: 707351992
