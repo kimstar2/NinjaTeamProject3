@@ -1087,7 +1087,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[1].item
@@ -1110,6 +1110,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 78cc108c3e5bdf447adff313b40be783, type: 2}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[6].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 7c8a528dc3f2d79418a238dea3601e3e, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[1].parentTrm
       value: 
       objectReference: {fileID: 837469950}
@@ -1127,6 +1131,10 @@ PrefabInstance:
       objectReference: {fileID: 837469950}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[5].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[6].parentTrm
       value: 
       objectReference: {fileID: 837469950}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
@@ -1772,7 +1780,7 @@ PrefabInstance:
     - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: <EnemyData>k__BackingField
       value: 
-      objectReference: {fileID: 11400000, guid: 0b344a90e0fbf384aa375390887df3c9, type: 2}
+      objectReference: {fileID: 11400000, guid: 9676412202a00aa449c639fb65dbd362, type: 2}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.91
