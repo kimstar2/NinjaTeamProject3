@@ -7,219 +7,88 @@ using UnityEngine;
 namespace _TevLib.TileAstar
 {
     public class PathAgent : MonoBehaviour
-    { 
+    {
         [SerializeField] private PathBakeDataSO bakedData;
-        [SerializeField] private float agentRadius = 0.4f; 
         [SerializeField] private Collider2D body;
 
         private readonly SemaphoreSlim _gate = new SemaphoreSlim(1, 1);
         private CancellationTokenSource _cts;
-        private bool _isCalculating;
+        private int _version;
         private Vector3Int _lastDestination;
 
-        public bool PathPending => _isCalculating;
+        // 탐색용 버퍼: _gate 덕분에 한 번에 한 탐색만 사용하므로 재사용한다
+        private readonly PriorityQueue<AstarNode> _openList = new PriorityQueue<AstarNode>();
+        private readonly HashSet<Vector3Int> _closedSet = new HashSet<Vector3Int>();
+        private readonly Dictionary<Vector3Int, float> _bestG = new Dictionary<Vector3Int, float>();
+        private readonly List<AstarNode> _nodePool = new List<AstarNode>();
+        private readonly List<Vector3> _waypoints = new List<Vector3>();
+        private int _usedNodes;
+
+        public bool PathPending { get; private set; }
         public bool HasPath { get; private set; }
         public bool IsPathStale { get; private set; }
         public Vector2 Center => body.bounds.center;
-        
+
         private void Awake()
         {
-            bakedData.InitializeBakeData();
-        }
-
-        private (List<Vector3> waypoints, bool isSuccess) CalculatePathWorker(
-            PathBakeDataSO mapData,
-            Vector3Int startPosition,
-            Vector3Int destination,
-            CancellationToken ct)
-        {
-            List<Vector3> resultPoints = new List<Vector3>();
-
-            if (mapData == null)
-                return (resultPoints, false);
-
-            if (!mapData.GetNodeIfExist(startPosition, out NodeData startNode))
-                return (resultPoints, false);
-
-            if (!mapData.GetNodeIfExist(destination, out NodeData destNode))
-                return (resultPoints, false);
-            
-            Stack<AstarNode> localPool = new Stack<AstarNode>();
-            AstarNode RentLocal() => localPool.Count > 0 ? localPool.Pop() : new AstarNode();
-
-            PriorityQueue<AstarNode> openList = new PriorityQueue<AstarNode>();
-            HashSet<Vector3Int> closedSet = new HashSet<Vector3Int>();
-            AstarNode foundNode = null;
-
-            AstarNode startAstar = RentLocal();
-            startAstar.nodeData = startNode;
-            startAstar.cellPosition = startNode.cellPosition;
-            startAstar.worldPosition = startNode.worldPosition;
-            startAstar.parentNode = null;
-            startAstar.G = 0f;
-            startAstar.F = CalcH(startNode.cellPosition, destNode.cellPosition);
-            openList.Push(startAstar);
-
-            while (openList.Count > 0)
-            {
-                if (ct.IsCancellationRequested)
-                    return (resultPoints, false);
-
-                AstarNode currentNode = openList.Pop();
-
-                if (closedSet.Contains(currentNode.cellPosition))
-                {
-                    localPool.Push(currentNode);
-                    continue;
-                }
-
-                closedSet.Add(currentNode.cellPosition);
-
-                if (currentNode.nodeData == destNode)
-                {
-                    foundNode = currentNode;
-                    break;
-                }
-
-                foreach (LinkData link in currentNode.nodeData.neighbors)
-                {
-                    if (ct.IsCancellationRequested)
-                        return (resultPoints, false);
-
-                    if (closedSet.Contains(link.endCellPosition))
-                        continue;
-
-                    if (!mapData.GetNodeIfExist(link.endCellPosition, out NodeData nextNode))
-                        continue;
-
-                    float newG = currentNode.G + link.cost;
-
-                    AstarNode nextAstar = RentLocal();
-                    nextAstar.nodeData = nextNode;
-                    nextAstar.cellPosition = nextNode.cellPosition;
-                    nextAstar.worldPosition = nextNode.worldPosition;
-                    nextAstar.parentNode = currentNode;
-                    nextAstar.G = newG;
-                    nextAstar.F = newG + CalcH(nextNode.cellPosition, destNode.cellPosition);
-
-                    AstarNode existInOpenNode = openList.Contains(nextAstar);
-                    if (existInOpenNode != null)
-                    {
-                        if (nextAstar.G < existInOpenNode.G)
-                        {
-                            existInOpenNode.G = nextAstar.G;
-                            existInOpenNode.F = nextAstar.F;
-                            existInOpenNode.parentNode = nextAstar.parentNode;
-                            openList.DecreaseKey(existInOpenNode);
-                        }
-                        localPool.Push(nextAstar);
-                    }
-                    else
-                    {
-                        openList.Push(nextAstar);
-                    }
-                }
-            }
-
-            if (foundNode == null)
-                return (resultPoints, false);
-            
-
-            List<AstarNode> rawPath = new List<AstarNode>();
-            AstarNode trace = foundNode;
-            while (trace != null)
-            {
-                rawPath.Add(trace);
-                trace = trace.parentNode;
-            }
-            rawPath.Reverse();
-            
-            foreach (AstarNode node in rawPath)
-                resultPoints.Add(node.worldPosition);
-
-            return (resultPoints, true);
+            if (bakedData != null)
+                bakedData.InitializeBakeData();
         }
 
         public void CancelPath()
         {
+            _version++;
             _cts?.Cancel();
         }
 
-        public async Task<int> GetPath(Vector3Int startPosition, Vector3Int destination, List<Vector2> pointArr, LayerMask obstacleLayer)
+        public async Task<int> GetPath(Vector3Int startPosition, Vector3Int destination,
+            List<Vector2> pointArr, LayerMask obstacleLayer)
         {
             if (pointArr == null)
                 throw new ArgumentNullException(nameof(pointArr));
 
-            // 이전 경로 탐색 취소 요청
-            _cts?.Cancel();
+            CancelPath();
+            int version = _version;
 
-            await _gate.WaitAsync().ConfigureAwait(true);
+            await _gate.WaitAsync();
             try
             {
+                // 기다리는 동안 더 새로운 요청이 왔거나 오브젝트가 파괴됨
+                if (version != _version || this == null)
+                    return 0;
+
                 if (HasPath && destination != _lastDestination)
                     IsPathStale = true;
 
-                // 메인 스레드에서 먼저 최종 목적지까지 직선 이동 가능 여부 확인
-                Vector2 startWorld = transform.position;
-
-                Vector2 destCenter = new Vector2(destination.x + 0.5f, destination.y + 0.5f);
-                Vector2 destPivot = ToPivot(destCenter);
-                
-                if (CanMoveStraight(startWorld, destPivot, obstacleLayer))
+                // 1. 직선으로 갈 수 있으면 A* 생략 (맵 데이터 불필요)
+                Vector2 directTarget = ToPivot(new Vector2(destination.x + 0.5f, destination.y + 0.5f));
+                if (CanMoveStraight(transform.position, directTarget, obstacleLayer))
                 {
                     pointArr.Clear();
-                    pointArr.Add(destPivot);
-                    HasPath = true;
-                    IsPathStale = false;
-                    _lastDestination = destination;
-                    return pointArr.Count;
+                    pointArr.Add(directTarget);
+                    return Succeed(destination, pointArr.Count);
                 }
+
+                // 2. A*
+                if (bakedData == null)
+                    return Fail();
 
                 _cts?.Dispose();
                 _cts = new CancellationTokenSource();
                 CancellationToken ct = _cts.Token;
-                PathBakeDataSO mapDataSnapshot = bakedData;
+                PathBakeDataSO map = bakedData;
 
-                _isCalculating = true;
-                var (waypoints, isSuccess) = await Task.Run(
-                    () => CalculatePathWorker(mapDataSnapshot, startPosition, destination, ct),
-                    ct);
+                PathPending = true;
+                bool found = await Task.Run(() => Search(map, startPosition, destination, ct), ct);
 
-                if (ct.IsCancellationRequested)
+                if (ct.IsCancellationRequested || this == null)
                     return 0;
 
-                if (isSuccess && waypoints.Count > 0)
-                {
-                    pointArr.Clear();
-                    Vector2 from = transform.position;
-                    int i = 0;
+                if (!found)
+                    return Fail();
 
-                    while (i < waypoints.Count)
-                    {
-                        int next = i;
-                        for (int j = waypoints.Count - 1; j > i; j--)
-                        {
-                            if (CanMoveStraight(from, ToPivot(waypoints[j]), obstacleLayer))
-                            {
-                                next = j;
-                                break;
-                            }
-                        }
-
-                        from = ToPivot(waypoints[next]);
-                        pointArr.Add(from);
-                        i = next + 1;
-                    }
-
-                    HasPath = true;
-                    IsPathStale = false;
-                    _lastDestination = destination;
-                    return pointArr.Count;
-                }
-
-                HasPath = false;
-                IsPathStale = false;
-                return 0;
+                Smooth(pointArr, obstacleLayer);
+                return Succeed(destination, pointArr.Count);
             }
             catch (OperationCanceledException)
             {
@@ -227,13 +96,121 @@ namespace _TevLib.TileAstar
             }
             finally
             {
-                _isCalculating = false;
+                PathPending = false;
                 _gate.Release();
             }
         }
 
-        private Vector2 ToPivot(Vector3 point)
-            => (Vector2)point - (Vector2)(body.bounds.center - transform.position);
+        private int Succeed(Vector3Int destination, int count)
+        {
+            HasPath = true;
+            IsPathStale = false;
+            _lastDestination = destination;
+            return count;
+        }
+
+        private int Fail()
+        {
+            HasPath = false;
+            IsPathStale = false;
+            return 0;
+        }
+
+        // 작업 스레드에서 실행: Unity 오브젝트 API를 호출하지 않는다
+        private bool Search(PathBakeDataSO map, Vector3Int start, Vector3Int destination, CancellationToken ct)
+        {
+            _waypoints.Clear();
+
+            if (!map.GetNodeIfExist(start, out NodeData startNode) ||
+                !map.GetNodeIfExist(destination, out NodeData destNode))
+                return false;
+
+            _openList.Clear();
+            _closedSet.Clear();
+            _bestG.Clear();
+            _usedNodes = 0;
+
+            _bestG[startNode.cellPosition] = 0f;
+            _openList.Push(RentNode(startNode, null, 0f, destNode.cellPosition));
+
+            while (_openList.Count > 0)
+            {
+                if (ct.IsCancellationRequested)
+                    return false;
+
+                AstarNode current = _openList.Pop();
+
+                // 중복으로 들어간 옛 노드는 여기서 버려진다
+                if (!_closedSet.Add(current.cellPosition))
+                    continue;
+
+                if (current.nodeData == destNode)
+                {
+                    for (AstarNode node = current; node != null; node = node.parentNode)
+                        _waypoints.Add(node.worldPosition);
+
+                    _waypoints.Reverse();
+                    return true;
+                }
+
+                foreach (LinkData link in current.nodeData.neighbors)
+                {
+                    if (_closedSet.Contains(link.endCellPosition))
+                        continue;
+
+                    float newG = current.G + link.cost;
+
+                    if (_bestG.TryGetValue(link.endCellPosition, out float oldG) && newG >= oldG)
+                        continue;
+
+                    if (!map.GetNodeIfExist(link.endCellPosition, out NodeData next))
+                        continue;
+
+                    _bestG[link.endCellPosition] = newG;
+                    _openList.Push(RentNode(next, current, newG, destNode.cellPosition));
+                }
+            }
+
+            return false;
+        }
+
+        private AstarNode RentNode(NodeData data, AstarNode parent, float g, Vector3Int destination)
+        {
+            if (_usedNodes == _nodePool.Count)
+                _nodePool.Add(new AstarNode());
+
+            AstarNode node = _nodePool[_usedNodes++];
+            node.nodeData = data;
+            node.cellPosition = data.cellPosition;
+            node.worldPosition = data.worldPosition;
+            node.parentNode = parent;
+            node.G = g;
+            node.F = g + Octile(data.cellPosition, destination);
+            return node;
+        }
+
+        // 앞에서부터 보이는 지점까지 전진: BoxCast 횟수가 지점 수에 비례
+        private void Smooth(List<Vector2> result, LayerMask obstacleLayer)
+        {
+            result.Clear();
+            Vector2 from = transform.position;
+            int i = 0;
+
+            while (i < _waypoints.Count)
+            {
+                int next = i;
+                while (next + 1 < _waypoints.Count &&
+                       CanMoveStraight(from, ToPivot(_waypoints[next + 1]), obstacleLayer))
+                    next++;
+
+                from = ToPivot(_waypoints[next]);
+                result.Add(from);
+                i = next + 1;
+            }
+        }
+
+        private Vector2 ToPivot(Vector2 point)
+            => point - (Center - (Vector2)transform.position);
 
         private bool CanMoveStraight(Vector2 start, Vector2 end, LayerMask obstacleMask)
         {
@@ -242,36 +219,31 @@ namespace _TevLib.TileAstar
             if (distance <= 0.0001f)
                 return true;
 
-            Vector2 offset = (Vector2)body.bounds.center - (Vector2)transform.position;
+            Vector2 offset = Center - (Vector2)transform.position;
             Vector2 size = body.bounds.size * 0.9f;
 
-            RaycastHit2D hit = Physics2D.BoxCast(start + offset, size, 0f, dir / distance, distance, obstacleMask);
-
-            return hit.collider == null;
+            return Physics2D.BoxCast(start + offset, size, 0f, dir / distance, distance, obstacleMask)
+                .collider == null;
         }
 
         private void OnDestroy()
         {
-            _cts?.Cancel();
-            _cts?.Dispose();
-            _gate.Dispose();
+            // 진행 중인 탐색이 Release를 호출할 수 있으므로 _gate는 Dispose하지 않는다
+            CancelPath();
         }
-        
-        #region Helper method
 
         public static Vector3Int WorldToCell(Vector3 worldPosition)
-        {
-            return new Vector3Int(Mathf.FloorToInt(worldPosition.x), Mathf.FloorToInt(worldPosition.y), 0);
-        }
+            => new Vector3Int(Mathf.FloorToInt(worldPosition.x), Mathf.FloorToInt(worldPosition.y), 0);
 
         public static Vector3 CellToWorld(Vector3Int cellPosition)
+            => cellPosition;
+
+        // 8방향 격자용 휴리스틱 (직선 1, 대각선 1.414)
+        private static float Octile(Vector3Int a, Vector3Int b)
         {
-            return new Vector3(cellPosition.x, cellPosition.y, cellPosition.z);
+            int dx = Mathf.Abs(a.x - b.x);
+            int dy = Mathf.Abs(a.y - b.y);
+            return Mathf.Max(dx, dy) + 0.41421356f * Mathf.Min(dx, dy);
         }
-
-        private static float CalcH(Vector3Int startPoint, Vector3Int destinationPoint)
-            => Vector3Int.Distance(startPoint, destinationPoint);
-
-        #endregion
     }
 }
