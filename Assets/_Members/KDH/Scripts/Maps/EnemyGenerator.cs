@@ -1,7 +1,5 @@
 using _Members.KJY._01.Scripts.Player;
 using _Members.NKY.Scripts.Enemy.Ghost;
-using _TevLib.ServiceLocatorSystem;
-using _TevLib.ServiceLocatorSystem.PoolService;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
