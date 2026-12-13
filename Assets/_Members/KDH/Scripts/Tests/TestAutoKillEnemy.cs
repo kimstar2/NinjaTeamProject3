@@ -1,6 +1,4 @@
 using _Members.KDH.Scripts.Map;
-using _Members.KJY._01.Scripts.Agent.Combat;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

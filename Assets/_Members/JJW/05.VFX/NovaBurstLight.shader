@@ -89,8 +89,11 @@ Shader "JJW/Nova Burst Light"
                 float r = length(p);
                 half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 sprite.a *= step(max(abs(p.x), abs(p.y)), 1.0);
-                // 불투명한 도트는 그대로 출력하고 외곽 광원에는 텍스처 연산을 생략한다.
-                if (sprite.a >= 1.0) return sprite;
+                // 내부의 연기와 불꽃은 바닥을 남기고 바깥쪽의 폭발 윤곽은 또렷하게 유지한다.
+                half visibility = _LightPhase < 0.0 ? 0.84h :
+                    lerp(0.54h, 0.88h, smoothstep(0.22, 0.82, r)) * (1.0 - 0.35 * saturate(_LightPhase));
+                if (sprite.a >= 1.0) return half4(sprite.rgb * visibility, visibility);
+                sprite.a *= visibility;
                 half halo = 0.0h;
                 UNITY_BRANCH if (r < 1.08)
                     halo = Glow(input.uv) * (1.0 - smoothstep(1.0, 1.08, r));

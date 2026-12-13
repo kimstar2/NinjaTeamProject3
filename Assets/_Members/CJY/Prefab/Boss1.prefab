@@ -246,7 +246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e17f54a65f84ca4aacaab4aaa9070eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.CJY.Scripts.BossHealth
-  bossHpText: {fileID: 0}
+  <BossHpText>k__BackingField: {fileID: 0}
   hitInvincibleTime: 0.1
 --- !u!1 &2804669628142003440
 GameObject:
@@ -401,6 +401,7 @@ MonoBehaviour:
   boxSize: {x: 4, y: 2}
   windup: 0.3
   recover: 0.5
+  hitSound: {fileID: 11400000, guid: f977150e31f734f488c160448e763464, type: 2}
 --- !u!114 &9092422368535172378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,6 +427,7 @@ MonoBehaviour:
   interval: 0.6
   moveThreshold: 0.5
   stunTime: 1.5
+  sweepSound: {fileID: 11400000, guid: 90f6f9d9356836244a4b09dd2968d079, type: 2}
 --- !u!114 &6353668809811509730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -450,6 +452,8 @@ MonoBehaviour:
   spinRadius: 3
   knockbackPower: 12
   stepDelay: 0.4
+  spinSound: {fileID: 0}
+  dashSound: {fileID: 11400000, guid: 697b536810b89a24a9df9e71a745fe22, type: 2}
 --- !u!114 &666611391889631845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -474,6 +478,7 @@ MonoBehaviour:
   bindSize: 1.6
   stunTime: 2
   holdTime: 0.6
+  bindSound: {fileID: 11400000, guid: 23a3d11ab52468b47a35689e27652e85, type: 2}
 --- !u!114 &8762219382509095712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,6 +506,7 @@ MonoBehaviour:
   windup: 0.45
   interval: 0.3
   damageMulti: 1.5
+  slamSound: {fileID: 11400000, guid: 345b3bd04a1afab44b1dbfa9e8251bff, type: 2}
 --- !u!1 &7035927108926871053
 GameObject:
   m_ObjectHideFlags: 0
