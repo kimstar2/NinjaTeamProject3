@@ -4,6 +4,7 @@ using _Members.KJY._01.Scripts.Player;
 using _Members.NKY.Scripts;
 using _Members.NKY.Scripts.Enemy;
 using _Members.PJH._01.Script.Skill;
+using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
@@ -25,6 +26,7 @@ namespace _Members.PJH._01.Script
         private float currentTime;
 
         [SerializeField] private KnockbackFeedBack knockBack;
+        [SerializeField] private FeedbackPlayer onProjectileLaunchFeedback;
 
         public event Action OnStartSkill;
         public event Action OnEndSkill;
@@ -68,8 +70,14 @@ namespace _Members.PJH._01.Script
 
         private void PlayGun(Vector2 firstDir)
         {
-            knockBack.SetKnockbackNoLimit(-firstDir, 3000f);
-            knockBack.PlayFeedback();
+            if (knockBack != null)
+            {
+                knockBack.SetKnockbackNoLimit(-firstDir, 3000f);
+                knockBack.PlayFeedback();
+            }
+
+            if (onProjectileLaunchFeedback != null)
+                onProjectileLaunchFeedback.PlayAllFeedback();
         }
         
         private void PrepareSkill(AbstractSkill skill)
@@ -185,6 +193,8 @@ namespace _Members.PJH._01.Script
                 return false;
             }
 
+            // Both area effects start together, so only one plays the cast sound.
+            right.SuppressActivationSound();
             skills = new[] { left, right };
             return true;
         }
@@ -218,10 +228,14 @@ namespace _Members.PJH._01.Script
                 float offset = count == 1 ? 0f : Mathf.Lerp(-halfAngle, halfAngle, (float)i / (count - 1));
                 projectile.AimAt(target.transform, offset, SkillData.trackTargetDuringCast);
                 
-                if(i == (count - 1) / 2 && knockBack != null)
+                bool isCenterShot = i == (count - 1) / 2;
+                if (isCenterShot && (knockBack != null || onProjectileLaunchFeedback != null))
                     projectile.SetLaunchCallBack(PlayGun);
                 
-                if (i != (count - 1) / 2)
+                if (isCenterShot && onProjectileLaunchFeedback != null)
+                    projectile.SuppressActivationSound();
+
+                if (!isCenterShot)
                     projectile.SuppressLaunchFeedback();
 
                 shots[i] = projectile;

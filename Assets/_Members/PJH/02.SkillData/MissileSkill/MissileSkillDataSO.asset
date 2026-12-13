@@ -23,4 +23,5 @@ MonoBehaviour:
   castTime: 0.35
   skillAnimHash: {fileID: 11400000, guid: fa1870b41b68de187056fb948482f33b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: df408042ce9839c72f3681c78c751c6f, type: 2}
+  activationSound: {fileID: 11400000, guid: cd68a72c769d467e9ec993209ce460fe, type: 2}
   onHitEffects: []

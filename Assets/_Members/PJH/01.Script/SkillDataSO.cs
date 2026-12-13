@@ -1,6 +1,7 @@
 using System;
 using _TevLib.HashDataSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.PJH._01.Script
@@ -51,12 +52,14 @@ namespace _Members.PJH._01.Script
         public float castTime;
         public AnimHashSO skillAnimHash;
         public PoolItemSO skillPoolItem;
+        public SoundClipSO activationSound;
         
         public Material projectileMaterial;
 
         [Range(1, 32)] public int projectileCount = 1;
         [Range(0f, 180f)] public float projectileSpreadAngle;
         public bool trackTargetDuringCast;
+        public bool pierceTargets;
         
         
         

@@ -1,0 +1,3263 @@
+fileFormatVersion: 2
+guid: bc4c3f97848eb83458c8d8c686982081
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3372373497055570609
+    second: nova-burst_0
+  - first:
+      213: 1888741249071741423
+    second: nova-burst_1
+  - first:
+      213: -2568012748477414391
+    second: nova-burst_2
+  - first:
+      213: -8883849723511320673
+    second: nova-burst_3
+  - first:
+      213: -2003958022150959126
+    second: nova-burst_4
+  - first:
+      213: -4099346790381555641
+    second: nova-burst_5
+  - first:
+      213: -2395471122971114772
+    second: nova-burst_6
+  - first:
+      213: 987168637804337686
+    second: nova-burst_7
+  - first:
+      213: -1392376323957638258
+    second: nova-burst_8
+  - first:
+      213: 6259782968949522834
+    second: nova-burst_9
+  - first:
+      213: -432251081467257749
+    second: nova-burst_10
+  - first:
+      213: -8485771501300924387
+    second: nova-burst_11
+  - first:
+      213: -8641077233563705082
+    second: nova-burst_12
+  - first:
+      213: 6728406741812691942
+    second: nova-burst_13
+  - first:
+      213: -4421239253334673772
+    second: nova-burst_14
+  - first:
+      213: -7321637395217697140
+    second: nova-burst_15
+  - first:
+      213: -7841120376441152827
+    second: nova-burst_16
+  - first:
+      213: 6703982197230398128
+    second: nova-burst_17
+  - first:
+      213: 3231362007226088529
+    second: nova-burst_18
+  - first:
+      213: 1177345537532338531
+    second: nova-burst_19
+  - first:
+      213: -846206737194503570
+    second: nova-burst_20
+  - first:
+      213: 4924472146847408841
+    second: nova-burst_21
+  - first:
+      213: 7958714347447344274
+    second: nova-burst_22
+  - first:
+      213: -2194948501438631401
+    second: nova-burst_23
+  - first:
+      213: 673663239969844123
+    second: nova-burst_24
+  - first:
+      213: 273701348562052201
+    second: nova-burst_25
+  - first:
+      213: 6120254568853683127
+    second: nova-burst_26
+  - first:
+      213: -8083657453002810931
+    second: nova-burst_27
+  - first:
+      213: 4723150644706810980
+    second: nova-burst_28
+  - first:
+      213: 3829000209632140724
+    second: nova-burst_29
+  - first:
+      213: -7677231239868417042
+    second: nova-burst_30
+  - first:
+      213: 6420078025450885030
+    second: nova-burst_31
+  - first:
+      213: -303480538221393355
+    second: nova-burst_32
+  - first:
+      213: -3297637533007861101
+    second: nova-burst_33
+  - first:
+      213: -1507218756683656182
+    second: nova-burst_34
+  - first:
+      213: -5707526121197349493
+    second: nova-burst_35
+  - first:
+      213: -2779675477995171667
+    second: nova-burst_36
+  - first:
+      213: -2514846581649025114
+    second: nova-burst_37
+  - first:
+      213: 6385363252789825255
+    second: nova-burst_38
+  - first:
+      213: -833860951974719210
+    second: nova-burst_39
+  - first:
+      213: -6706816301969588749
+    second: nova-burst_40
+  - first:
+      213: 1070021101206700433
+    second: nova-burst_41
+  - first:
+      213: -8917550162283086409
+    second: nova-burst_42
+  - first:
+      213: -260715171300863380
+    second: nova-burst_43
+  - first:
+      213: -8885413464811573326
+    second: nova-burst_44
+  - first:
+      213: -5964360288129367861
+    second: nova-burst_45
+  - first:
+      213: -2117088046174206648
+    second: nova-burst_46
+  - first:
+      213: -5373173926801803537
+    second: nova-burst_47
+  - first:
+      213: -4269013157343146144
+    second: nova-burst_48
+  - first:
+      213: -6817553450438868301
+    second: nova-burst_49
+  - first:
+      213: 4835764280164867486
+    second: nova-burst_50
+  - first:
+      213: 5691972274866452044
+    second: nova-burst_51
+  - first:
+      213: -5077872504270893261
+    second: nova-burst_52
+  - first:
+      213: -6790152881685051358
+    second: nova-burst_53
+  - first:
+      213: -2916962982399753831
+    second: nova-burst_54
+  - first:
+      213: -5341384865022383708
+    second: nova-burst_55
+  - first:
+      213: 494579741868913090
+    second: nova-burst_56
+  - first:
+      213: -5396056736095641031
+    second: nova-burst_57
+  - first:
+      213: -8809688639306759644
+    second: nova-burst_58
+  - first:
+      213: 3048988338328521676
+    second: nova-burst_59
+  - first:
+      213: -1885324892656983569
+    second: nova-burst_60
+  - first:
+      213: 190529938322568996
+    second: nova-burst_61
+  - first:
+      213: -8381068497374671519
+    second: nova-burst_62
+  - first:
+      213: -5954678193546110742
+    second: nova-burst_63
+  - first:
+      213: -4727053032595320781
+    second: nova-burst_64
+  - first:
+      213: 6638717600959207434
+    second: nova-burst_65
+  - first:
+      213: 2779770636565911209
+    second: nova-burst_66
+  - first:
+      213: -1372236214027021908
+    second: nova-burst_67
+  - first:
+      213: -3639616076318174402
+    second: nova-burst_68
+  - first:
+      213: -5631673882831424718
+    second: nova-burst_69
+  - first:
+      213: -5025454616016298053
+    second: nova-burst_70
+  - first:
+      213: 2429914356188638866
+    second: nova-burst_71
+  - first:
+      213: -2601710780529059294
+    second: nova-burst_72
+  - first:
+      213: 5987717877755241068
+    second: nova-burst_73
+  - first:
+      213: -3404537482104061228
+    second: nova-burst_74
+  - first:
+      213: -8163282048177798686
+    second: nova-burst_75
+  - first:
+      213: 8574690139481958033
+    second: nova-burst_76
+  - first:
+      213: -3233991139946747384
+    second: nova-burst_77
+  - first:
+      213: 689330774882239747
+    second: nova-burst_78
+  - first:
+      213: 5454777208788682415
+    second: nova-burst_79
+  - first:
+      213: -3763633823000979448
+    second: nova-burst_80
+  - first:
+      213: -1813164186324157925
+    second: nova-burst_81
+  - first:
+      213: -1965196724522111061
+    second: nova-burst_82
+  - first:
+      213: 5912925207472406813
+    second: nova-burst_83
+  - first:
+      213: 2438390184528259073
+    second: nova-burst_84
+  - first:
+      213: 712808615424618740
+    second: nova-burst_85
+  - first:
+      213: -264363713025768995
+    second: nova-burst_86
+  - first:
+      213: 8373004024359887177
+    second: nova-burst_87
+  - first:
+      213: -4962586698135779195
+    second: nova-burst_88
+  - first:
+      213: 557618618346542059
+    second: nova-burst_89
+  - first:
+      213: 3930494914397334519
+    second: nova-burst_90
+  - first:
+      213: -7946409006900081600
+    second: nova-burst_91
+  - first:
+      213: 1383737959011720712
+    second: nova-burst_92
+  - first:
+      213: 4576185746865789623
+    second: nova-burst_93
+  - first:
+      213: -6387381679968614658
+    second: nova-burst_94
+  - first:
+      213: 4161048566925019432
+    second: nova-burst_95
+  - first:
+      213: -4111296837051936114
+    second: nova-burst_96
+  - first:
+      213: -6659960556953907809
+    second: nova-burst_97
+  - first:
+      213: -3474652805556857146
+    second: nova-burst_98
+  - first:
+      213: 631779489787795060
+    second: nova-burst_99
+  - first:
+      213: -6140837503583782100
+    second: nova-burst_100
+  - first:
+      213: -3489620766872111895
+    second: nova-burst_101
+  - first:
+      213: -8210304573282792234
+    second: nova-burst_102
+  - first:
+      213: -6209381712966973035
+    second: nova-burst_103
+  - first:
+      213: -4574940598984433571
+    second: nova-burst_104
+  - first:
+      213: 7467187007441745363
+    second: nova-burst_105
+  - first:
+      213: -1629601070246123087
+    second: nova-burst_106
+  - first:
+      213: -1578849965223865636
+    second: nova-burst_107
+  - first:
+      213: 4794732495469057436
+    second: nova-burst_108
+  - first:
+      213: -1658569470137805463
+    second: nova-burst_109
+  - first:
+      213: -7044097358419257972
+    second: nova-burst_110
+  - first:
+      213: 1316196323165019557
+    second: nova-burst_111
+  - first:
+      213: 4354099782179368656
+    second: nova-burst_112
+  - first:
+      213: 5423763347616339300
+    second: nova-burst_113
+  - first:
+      213: -4439714402534573376
+    second: nova-burst_114
+  - first:
+      213: 1026438384749752903
+    second: nova-burst_115
+  - first:
+      213: 455877051661924809
+    second: nova-burst_116
+  - first:
+      213: 891268612713440782
+    second: nova-burst_117
+  - first:
+      213: -70767665990383943
+    second: nova-burst_118
+  - first:
+      213: -8398689211281331059
+    second: nova-burst_119
+  - first:
+      213: 1228611020971041963
+    second: nova-burst_120
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nova-burst_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f459f0a0c2ce231d0800000000000000
+      internalID: -3372373497055570609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe97c87b828263a10800000000000000
+      internalID: 1888741249071741423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904445cd2069c5cd0800000000000000
+      internalID: -2568012748477414391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9fc720ceb936b480800000000000000
+      internalID: -8883849723511320673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefc5e8dbc28034e0800000000000000
+      internalID: -2003958022150959126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7407b2c30d13c17c0800000000000000
+      internalID: -4099346790381555641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2c99594b391ced0800000000000000
+      internalID: -2395471122971114772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61adbb555a023bd00800000000000000
+      internalID: 987168637804337686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b37d84c194dace0800000000000000
+      internalID: -1392376323957638258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291c64bc1773fd650800000000000000
+      internalID: 6259782968949522834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c9d5b7ee5500af0800000000000000
+      internalID: -432251081467257749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1043d377cb7c3a80800000000000000
+      internalID: -8485771501300924387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60168b8d90ab41880800000000000000
+      internalID: -8641077233563705082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_13
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3c616784a106d50800000000000000
+      internalID: 6728406741812691942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49639f5e25a94a2c0800000000000000
+      internalID: -4421239253334673772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8635dba491546a90800000000000000
+      internalID: -7321637395217697140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_16
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cad529cf8ebe2390800000000000000
+      internalID: -7841120376441152827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bae5760a44590d50800000000000000
+      internalID: 6703982197230398128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c776500aa18dc20800000000000000
+      internalID: 3231362007226088529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_19
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361a18e4785c65010800000000000000
+      internalID: 1177345537532338531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62baf6b47ba144f0800000000000000
+      internalID: -846206737194503570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_21
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2252b935d375440800000000000000
+      internalID: 4924472146847408841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c576c2888037e60800000000000000
+      internalID: 7958714347447344274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_23
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 418
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712797f97f9f981e0800000000000000
+      internalID: -2194948501438631401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_24
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 480
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b24a4c525595900800000000000000
+      internalID: 673663239969844123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_25
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 435
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96426972de16cc300800000000000000
+      internalID: 273701348562052201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_26
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 418
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb3c779a138fe450800000000000000
+      internalID: 6120254568853683127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_27
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 444
+        width: 41
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc914d3206411df80800000000000000
+      internalID: -8083657453002810931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_28
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 489
+        width: 63
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c186eac700c8140800000000000000
+      internalID: 4723150644706810980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_29
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 424
+        width: 31
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd150c5767532530800000000000000
+      internalID: 3829000209632140724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_30
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 476
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb7c11fcdef47590800000000000000
+      internalID: -7677231239868417042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_31
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 418
+        width: 15
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af8a49f2f2b81950800000000000000
+      internalID: 6420078025450885030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_32
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 477
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ac113fe02d9cbf0800000000000000
+      internalID: -303480538221393355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_33
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 417
+        width: 15
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a2217a2207c32d0800000000000000
+      internalID: -3297637533007861101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_34
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 417
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a049011c688451be0800000000000000
+      internalID: -1507218756683656182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_35
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 489
+        width: 64
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85d4c78b3bcac0b0800000000000000
+      internalID: -5707526121197349493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_36
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 417
+        width: 15
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0db3f41eb9c69d0800000000000000
+      internalID: -2779675477995171667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_37
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 415
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a75434bb58791dd0800000000000000
+      internalID: -2514846581649025114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_38
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 434
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eece5c1c0e5d9850800000000000000
+      internalID: 6385363252789825255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_39
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 415
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6115a75d1e78d64f0800000000000000
+      internalID: -833860951974719210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_40
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 439
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdbd4b8b1a9ce2a0800000000000000
+      internalID: -6706816301969588749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_41
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 415
+        width: 15
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1910997b58a79de00800000000000000
+      internalID: 1070021101206700433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_42
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 415
+        width: 18
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdb366ef5f7e3480800000000000000
+      internalID: -8917550162283086409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_43
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 427
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c629e0bdee0c16cf0800000000000000
+      internalID: -260715171300863380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_44
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 473
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bfee6bd78ba0b480800000000000000
+      internalID: -8885413464811573326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_45
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 415
+        width: 21
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc04a912be55a3da0800000000000000
+      internalID: -5964360288129367861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_46
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 470
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8458f8983a79e92e0800000000000000
+      internalID: -2117088046174206648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_47
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 450
+        width: 40
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6769828c6ae65b0800000000000000
+      internalID: -5373173926801803537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_48
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 413
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fc71fc62b61c4c0800000000000000
+      internalID: -4269013157343146144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_49
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 405
+        width: 65
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b24a5df14f2361a0800000000000000
+      internalID: -6817553450438868301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_50
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 407
+        width: 61
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ddfb8edf51c1340800000000000000
+      internalID: 4835764280164867486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_51
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 409
+        width: 47
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4679ca60a2fdfe40800000000000000
+      internalID: 5691972274866452044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_52
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 405
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fc5307cd5c789b0800000000000000
+      internalID: -5077872504270893261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_53
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 392
+        width: 63
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228419c0ee784c1a0800000000000000
+      internalID: -6790152881685051358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_54
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 392
+        width: 63
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991491b4f9dd487d0800000000000000
+      internalID: -2916962982399753831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_55
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 392
+        width: 63
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a961bfd3c69fd5b0800000000000000
+      internalID: -5341384865022383708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_56
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 392
+        width: 64
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c17333a7a91dd600800000000000000
+      internalID: 494579741868913090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_57
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 392
+        width: 64
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9326a21fcfa5d15b0800000000000000
+      internalID: -5396056736095641031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_58
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 361
+        width: 64
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4228358bbd2bdb580800000000000000
+      internalID: -8809688639306759644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_59
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 362
+        width: 63
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb416e4dbe205a20800000000000000
+      internalID: 3048988338328521676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_60
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 269
+        width: 102
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1aafebffaf5d5e0800000000000000
+      internalID: -1885324892656983569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_61
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 269
+        width: 102
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4273bcc28f5e4a200800000000000000
+      internalID: 190529938322568996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_62
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 267
+        width: 114
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d04cf3b9670bb80800000000000000
+      internalID: -8381068497374671519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_63
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 287
+        width: 15
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae85be17bbbbc5da0800000000000000
+      internalID: -5954678193546110742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_64
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 292
+        width: 92
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33019b5df42266eb0800000000000000
+      internalID: -4727053032595320781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_65
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 339
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a089e411c76712c50800000000000000
+      internalID: 6638717600959207434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_66
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 289
+        width: 15
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a692958aaab39620800000000000000
+      internalID: 2779770636565911209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_67
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 287
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca11efa0f66d4fce0800000000000000
+      internalID: -1372236214027021908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_68
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 294
+        width: 75
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33114c467c7d7dc0800000000000000
+      internalID: -3639616076318174402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_69
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 337
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233fcf2017648d1b0800000000000000
+      internalID: -5631673882831424718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_70
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 290
+        width: 21
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf508917aff14ab0800000000000000
+      internalID: -5025454616016298053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_71
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 264
+        width: 64
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29eee339b3ac8b120800000000000000
+      internalID: 2429914356188638866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_72
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 279
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ad24e54ddd4ebd0800000000000000
+      internalID: -2601710780529059294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_73
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 264
+        width: 63
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c626bde7fa5a81350800000000000000
+      internalID: 5987717877755241068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_74
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 282
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d24fa2b237a0c0d0800000000000000
+      internalID: -3404537482104061228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_75
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 137
+        width: 119
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e10a056a3236be80800000000000000
+      internalID: -8163282048177798686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_76
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 140
+        width: 111
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196edde404b6ff670800000000000000
+      internalID: 8574690139481958033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_77
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 12
+        width: 113
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80aa6b0513e8e13d0800000000000000
+      internalID: -3233991139946747384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_78
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 134
+        width: 110
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305c99100bef09900800000000000000
+      internalID: 689330774882239747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_79
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 239
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa60fb288f243bb40800000000000000
+      internalID: 5454777208788682415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_80
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 132
+        width: 109
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80891638af2e4cbc0800000000000000
+      internalID: -3763633823000979448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_81
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 205
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a30b277c856d6e0800000000000000
+      internalID: -1813164186324157925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_82
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 185
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf2919bdf73ab4e0800000000000000
+      internalID: -1965196724522111061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_83
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 142
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1188dee52eee0250800000000000000
+      internalID: 5912925207472406813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_84
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 39
+        width: 112
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1082b9424f6e6d120800000000000000
+      internalID: 2438390184528259073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_85
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 112
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0f83bb8a764e900800000000000000
+      internalID: 712808615424618740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_86
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 109
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd188998a9ac45cf0800000000000000
+      internalID: -264363713025768995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_87
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 70
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94123ee4cc2e23470800000000000000
+      internalID: 8373004024359887177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_88
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 115
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588c982e0b9512bb0800000000000000
+      internalID: -4962586698135779195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_89
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 106
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be390b2dd2f0db700800000000000000
+      internalID: 557618618346542059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_90
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 95
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fbe12ccc4ceb8630800000000000000
+      internalID: 3930494914397334519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_91
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 96
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c81cf2c1fa8b190800000000000000
+      internalID: -7946409006900081600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_92
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 97
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e1e15a756043310800000000000000
+      internalID: 1383737959011720712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_93
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 78
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba142ce0b0e18f30800000000000000
+      internalID: 4576185746865789623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_94
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 83
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef602a034367b57a0800000000000000
+      internalID: -6387381679968614658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_95
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 73
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829c6bc10a30fb930800000000000000
+      internalID: 4161048566925019432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_96
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 66
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82155d2f4db1f6c0800000000000000
+      internalID: -4111296837051936114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_97
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 70
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d46a0d8211393a0800000000000000
+      internalID: -6659960556953907809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_98
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 38
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c618fecead87cfc0800000000000000
+      internalID: -3474652805556857146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_99
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 45
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476dd21491884c800800000000000000
+      internalID: 631779489787795060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_100
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 59
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bfd7773dc57caa0800000000000000
+      internalID: -6140837503583782100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_101
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 43
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4f2cdb660629fc0800000000000000
+      internalID: -3489620766872111895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_102
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 17
+        width: 47
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcc6bb9d732f0e80800000000000000
+      internalID: -8210304573282792234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_103
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 15
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5990cc31b38d3d9a0800000000000000
+      internalID: -6209381712966973035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_104
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 42
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d502509a3cb8280c0800000000000000
+      internalID: -4574940598984433571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_105
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 31
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d53af93507c0a760800000000000000
+      internalID: 7467187007441745363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_106
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 35
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9226ae57e7269e0800000000000000
+      internalID: -1629601070246123087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_107
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 16
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2913d525cc61ae0800000000000000
+      internalID: -1578849965223865636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_108
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 30
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9594711dcf4a8240800000000000000
+      internalID: 4794732495469057436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_109
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 21
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965d029bad39bf8e0800000000000000
+      internalID: -1658569470137805463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_110
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85172416c65e3e90800000000000000
+      internalID: -7044097358419257972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_111
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 13
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad1de81591144210800000000000000
+      internalID: 1316196323165019557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_112
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 29
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de2861deaedc6c30800000000000000
+      internalID: 4354099782179368656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_113
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 28
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46594704704154b40800000000000000
+      internalID: 5423763347616339300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_114
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 3
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cabdb40647f262c0800000000000000
+      internalID: -4439714402534573376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_115
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 12
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742b5dac544ae3e00800000000000000
+      internalID: 1026438384749752903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_116
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 7
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9bf8d53c9935600800000000000000
+      internalID: 455877051661924809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_117
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 17
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e066d34c41c6e5c00800000000000000
+      internalID: 891268612713440782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_118
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 7
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b64f07ce25940ff0800000000000000
+      internalID: -70767665990383943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_119
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8caba619acd17b80800000000000000
+      internalID: -8398689211281331059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nova-burst_120
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 9
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4eb10d637ec0110800000000000000
+      internalID: 1228611020971041963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nova-burst_0: -3372373497055570609
+      nova-burst_1: 1888741249071741423
+      nova-burst_10: -432251081467257749
+      nova-burst_100: -6140837503583782100
+      nova-burst_101: -3489620766872111895
+      nova-burst_102: -8210304573282792234
+      nova-burst_103: -6209381712966973035
+      nova-burst_104: -4574940598984433571
+      nova-burst_105: 7467187007441745363
+      nova-burst_106: -1629601070246123087
+      nova-burst_107: -1578849965223865636
+      nova-burst_108: 4794732495469057436
+      nova-burst_109: -1658569470137805463
+      nova-burst_11: -8485771501300924387
+      nova-burst_110: -7044097358419257972
+      nova-burst_111: 1316196323165019557
+      nova-burst_112: 4354099782179368656
+      nova-burst_113: 5423763347616339300
+      nova-burst_114: -4439714402534573376
+      nova-burst_115: 1026438384749752903
+      nova-burst_116: 455877051661924809
+      nova-burst_117: 891268612713440782
+      nova-burst_118: -70767665990383943
+      nova-burst_119: -8398689211281331059
+      nova-burst_12: -8641077233563705082
+      nova-burst_120: 1228611020971041963
+      nova-burst_13: 6728406741812691942
+      nova-burst_14: -4421239253334673772
+      nova-burst_15: -7321637395217697140
+      nova-burst_16: -7841120376441152827
+      nova-burst_17: 6703982197230398128
+      nova-burst_18: 3231362007226088529
+      nova-burst_19: 1177345537532338531
+      nova-burst_2: -2568012748477414391
+      nova-burst_20: -846206737194503570
+      nova-burst_21: 4924472146847408841
+      nova-burst_22: 7958714347447344274
+      nova-burst_23: -2194948501438631401
+      nova-burst_24: 673663239969844123
+      nova-burst_25: 273701348562052201
+      nova-burst_26: 6120254568853683127
+      nova-burst_27: -8083657453002810931
+      nova-burst_28: 4723150644706810980
+      nova-burst_29: 3829000209632140724
+      nova-burst_3: -8883849723511320673
+      nova-burst_30: -7677231239868417042
+      nova-burst_31: 6420078025450885030
+      nova-burst_32: -303480538221393355
+      nova-burst_33: -3297637533007861101
+      nova-burst_34: -1507218756683656182
+      nova-burst_35: -5707526121197349493
+      nova-burst_36: -2779675477995171667
+      nova-burst_37: -2514846581649025114
+      nova-burst_38: 6385363252789825255
+      nova-burst_39: -833860951974719210
+      nova-burst_4: -2003958022150959126
+      nova-burst_40: -6706816301969588749
+      nova-burst_41: 1070021101206700433
+      nova-burst_42: -8917550162283086409
+      nova-burst_43: -260715171300863380
+      nova-burst_44: -8885413464811573326
+      nova-burst_45: -5964360288129367861
+      nova-burst_46: -2117088046174206648
+      nova-burst_47: -5373173926801803537
+      nova-burst_48: -4269013157343146144
+      nova-burst_49: -6817553450438868301
+      nova-burst_5: -4099346790381555641
+      nova-burst_50: 4835764280164867486
+      nova-burst_51: 5691972274866452044
+      nova-burst_52: -5077872504270893261
+      nova-burst_53: -6790152881685051358
+      nova-burst_54: -2916962982399753831
+      nova-burst_55: -5341384865022383708
+      nova-burst_56: 494579741868913090
+      nova-burst_57: -5396056736095641031
+      nova-burst_58: -8809688639306759644
+      nova-burst_59: 3048988338328521676
+      nova-burst_6: -2395471122971114772
+      nova-burst_60: -1885324892656983569
+      nova-burst_61: 190529938322568996
+      nova-burst_62: -8381068497374671519
+      nova-burst_63: -5954678193546110742
+      nova-burst_64: -4727053032595320781
+      nova-burst_65: 6638717600959207434
+      nova-burst_66: 2779770636565911209
+      nova-burst_67: -1372236214027021908
+      nova-burst_68: -3639616076318174402
+      nova-burst_69: -5631673882831424718
+      nova-burst_7: 987168637804337686
+      nova-burst_70: -5025454616016298053
+      nova-burst_71: 2429914356188638866
+      nova-burst_72: -2601710780529059294
+      nova-burst_73: 5987717877755241068
+      nova-burst_74: -3404537482104061228
+      nova-burst_75: -8163282048177798686
+      nova-burst_76: 8574690139481958033
+      nova-burst_77: -3233991139946747384
+      nova-burst_78: 689330774882239747
+      nova-burst_79: 5454777208788682415
+      nova-burst_8: -1392376323957638258
+      nova-burst_80: -3763633823000979448
+      nova-burst_81: -1813164186324157925
+      nova-burst_82: -1965196724522111061
+      nova-burst_83: 5912925207472406813
+      nova-burst_84: 2438390184528259073
+      nova-burst_85: 712808615424618740
+      nova-burst_86: -264363713025768995
+      nova-burst_87: 8373004024359887177
+      nova-burst_88: -4962586698135779195
+      nova-burst_89: 557618618346542059
+      nova-burst_9: 6259782968949522834
+      nova-burst_90: 3930494914397334519
+      nova-burst_91: -7946409006900081600
+      nova-burst_92: 1383737959011720712
+      nova-burst_93: 4576185746865789623
+      nova-burst_94: -6387381679968614658
+      nova-burst_95: 4161048566925019432
+      nova-burst_96: -4111296837051936114
+      nova-burst_97: -6659960556953907809
+      nova-burst_98: -3474652805556857146
+      nova-burst_99: 631779489787795060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

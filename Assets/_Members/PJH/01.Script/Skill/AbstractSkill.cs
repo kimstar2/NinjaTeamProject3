@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace _Members.PJH._01.Script.Skill
         public SkillDataSO SkillData { get; private set; }
 
         private SkillDataSO _castSkillData;
+        private bool _suppressActivationSound;
 
         protected SkillDataSO ActiveSkillData => _castSkillData != null
             ? _castSkillData
@@ -101,6 +103,21 @@ namespace _Members.PJH._01.Script.Skill
             return true;
         }
 
+        internal void SuppressActivationSound()
+        {
+            _suppressActivationSound = true;
+        }
+
+        protected void PlayActivationSound()
+        {
+            if (_suppressActivationSound)
+                return;
+
+            var sound = ActiveSkillData.activationSound;
+            if (sound != null)
+                ServiceLocator.GetService<IAudioService>()?.PlaySfx(sound);
+        }
+
         private void CheckSkillStatusEffect(IDamageable player)
         {
             if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
@@ -130,6 +147,7 @@ namespace _Members.PJH._01.Script.Skill
         public void ResetItem()
         {
             _castSkillData = null;
+            _suppressActivationSound = false;
         }
         
         public virtual void EndDestroy()
