@@ -76,7 +76,8 @@ namespace _Members.KDH.Scripts.Map
             foreach (var enemy in AstarBakers)
             {
                 enemy.GroundMap = tileMapGenerator.FloorTilemap;
-                enemy.ObstaclesMap = tileMapGenerator.WallTilemap;
+                enemy.WallMap = tileMapGenerator.WallTilemap;
+                enemy.ObstaclesMap = tileMapGenerator.ObstacleTileMap;
                 _enemyPathBaker = enemy;
             }
 

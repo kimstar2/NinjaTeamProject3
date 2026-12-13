@@ -1,12 +1,8 @@
-﻿using System;
-using _Members.KJY._01.Scripts.Agent;
-using _Members.KJY._01.Scripts.Agent.Combat;
+﻿using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _TevLib.Extension.Particle;
-using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace _Members.NKY.Scripts.Enemy.Ghost

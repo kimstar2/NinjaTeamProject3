@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f173ae85020f4ee6a5df8dc2492db9ce, type: 3}
-  m_Name: TestPool
+  m_Name: BoomPool
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolItemSO
-  itemName: Fireball
-  prefab: {fileID: 8955012734128814149, guid: fdd68c9e64ebb8a42b6319a8cc4a7ffa, type: 3}
+  itemName: BoomSkill
+  prefab: {fileID: 8955012734128814149, guid: 3cfc5614328f5364a939a9f7ac2aa5e4, type: 3}
   count: 1

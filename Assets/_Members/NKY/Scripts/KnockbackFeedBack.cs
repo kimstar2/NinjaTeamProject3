@@ -33,6 +33,12 @@ namespace _Members.NKY.Scripts
             _direction = direction;
             _force = maxForce * (force / decay);
         }
+        
+        public void SetKnockbackNoLimit(Vector2 direction, float force)
+        {
+            _direction = direction;
+            _force = force;
+        }
 
         public override void PlayFeedback()
         {
