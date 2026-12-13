@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
+  m_Name: EniteSniperEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
+  enemySprite: {fileID: 6300171630086646524, guid: dc1332f5f75abae49945246ed461d14c, type: 3}
+  enemyType: 2
+  isElite: 1
+  eliteElemental: 2
+  maxHealth: 25
+  defense: 35
+  moveSpeed: 3
+  attack: 20
+  attackRange: 15
+  attackCooldown: 0.6
+  weaponData: {fileID: 11400000, guid: f2dbaa0a262d4954c8a4c060c9a1ad0c, type: 2}
+  skillData: {fileID: 11400000, guid: 676a96372b2ae8044baca1c8e3f05e74, type: 2}
+  playerSkillPrefab: {fileID: 2622627737185603921, guid: 913f27301a9af1d4fbebac5893af3c53, type: 3}
+  detectRange: 18
+  outDetectRange: 30
