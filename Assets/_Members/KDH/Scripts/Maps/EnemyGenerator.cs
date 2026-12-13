@@ -1,4 +1,6 @@
 using _Members.KJY._01.Scripts.Player;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
@@ -11,9 +13,11 @@ namespace _Members.KDH.Scripts.Map
         private MapEnemySO _data;
         private readonly List<BehaviorGraphAgent> _enemyBTs = new List<BehaviorGraphAgent>();
         private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
+
+        //[SerializeField] private PoolItemSO enemyPrefab;
+
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
-        
 
         public void Init(MapEnemySO data)
         {
@@ -50,6 +54,20 @@ namespace _Members.KDH.Scripts.Map
                         _enemyPoints.Add(new Vector2Int((int)enemy.transform.position.x, (int)enemy.transform.position.y));
                     }
                 }
+
+                //IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+
+                //for (int x = node.Room.xMin + halfWidth / 2; x < node.Room.xMax - halfWidth / 2; x += stepX)
+                //{
+                //    for (int y = node.Room.yMin + halfHeight / 2; y < node.Room.yMax - halfHeight / 2; y += stepY)
+                //    {
+                //        var enemy = pool.Pop(enemyPrefab);
+
+                //        enemy.GameObject.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0f);
+                //        _enemyBTs.Add(enemy.GameObject.GetComponent<BehaviorGraphAgent>());
+                //        _enemyPoints.Add(new Vector2Int(x, y));
+                //    }
+                //}
             }
             else
             {
