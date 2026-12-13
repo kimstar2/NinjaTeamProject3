@@ -67,7 +67,7 @@ namespace _Members.KJY._01.Scripts.UI
             while (_isChecking)
             {
                 UpdateGraph();
-                await UniTask.Delay(TimeSpan.FromSeconds(checkingInterval));
+                await UniTask.Delay(TimeSpan.FromSeconds(checkingInterval), cancellationToken: destroyCancellationToken);
             }
         }
 

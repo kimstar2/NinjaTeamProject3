@@ -213389,6 +213389,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: = MainGame
       objectReference: {fileID: 0}
+    - target: {fileID: 3162949256866850788, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3516673251727759513, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

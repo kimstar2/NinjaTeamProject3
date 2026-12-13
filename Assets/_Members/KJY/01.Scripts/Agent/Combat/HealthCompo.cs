@@ -11,6 +11,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
     public class HealthCompo : MonoModule
     {
         [SerializeField] private UnityEvent onHit;
+        [SerializeField] private UnityEvent onDead;
         private AgentStats _agentStats;
 
         private StatUnit _maxHealth;
@@ -67,7 +68,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
             onHit?.Invoke();
             OnHit?.Invoke(new DamageData(damage, Vector2.zero));
             if (IsDead)
+            {
                 OnDead?.Invoke();
+                onDead?.Invoke();
+            }
         }
 
         public void TakeDamage(DamageData damageData)
@@ -77,7 +81,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
             onHit?.Invoke();
             OnHit?.Invoke(damageData);
             if (IsDead)
+            {
                 OnDead?.Invoke();
+                onDead?.Invoke();
+            }
         }
 
         public void TakeHeal(float heal)

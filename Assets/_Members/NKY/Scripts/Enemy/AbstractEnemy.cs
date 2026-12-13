@@ -68,6 +68,12 @@ namespace _Members.NKY.Scripts.Enemy
             Init();
         }
 
+        public void SetEnemy(EnemyDataSo data)
+        {
+            EnemyData = data;
+            Init();
+        }
+
         protected virtual void Init()
         {
             _myStateEvent = Instantiate(stateEvent);  
