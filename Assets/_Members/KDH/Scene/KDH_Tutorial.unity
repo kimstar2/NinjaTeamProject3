@@ -145,6 +145,10 @@ PrefabInstance:
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
       objectReference: {fileID: 2094880474}
+    - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <EnemyData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 499adbd526f58364780055a467ce4968, type: 2}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.365429
@@ -21255,6 +21259,10 @@ PrefabInstance:
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
       objectReference: {fileID: 2094880474}
+    - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <EnemyData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 16bfb5c26b8cbb44c9aea3eb40a6f6a6, type: 2}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.497793
