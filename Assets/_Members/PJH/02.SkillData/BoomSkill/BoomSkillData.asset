@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
   m_Name: BoomSkillData
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
-  maxRadius: 5.5
+  maxRadius: 4
   skillID: 1004
   skillName: Boom
   skillType: 0
