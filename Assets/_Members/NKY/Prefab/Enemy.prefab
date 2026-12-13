@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed83731ceb204fc0b3e980bffca2a6a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
-  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
+  bakedData: {fileID: 11400000, guid: dae4025ab299d784bb6e590289a9cb9d, type: 2}
   agentRadius: 5
   body: {fileID: 5658266984671285055}
   showDebug: 1
@@ -639,7 +639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
-  bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
+  bakedData: {fileID: 11400000, guid: dae4025ab299d784bb6e590289a9cb9d, type: 2}
   isDrawGizmo: 1
   isCornerCheck: 1
   nodeColor: {r: 0, g: 0, b: 0, a: 0}
@@ -870,7 +870,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3628426639215083575, guid: 60479d605d7fcd345adca739b95ff818, type: 3}
       propertyPath: obstacleMask.m_Bits
-      value: 512
+      value: 2560
       objectReference: {fileID: 0}
     - target: {fileID: 3628426639215083575, guid: 60479d605d7fcd345adca739b95ff818, type: 3}
       propertyPath: <MoveSpeed>k__BackingField

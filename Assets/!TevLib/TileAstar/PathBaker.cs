@@ -8,6 +8,7 @@ namespace _TevLib.TileAstar
     public class PathBaker : MonoBehaviour
     {
         [field: SerializeField] public Tilemap GroundMap { get;  set; }
+        [field: SerializeField] public Tilemap WallMap { get; set; }
         [field: SerializeField] public Tilemap ObstaclesMap { get; set; }
         [SerializeField] private PathBakeDataSO bakedData;
 
@@ -18,7 +19,7 @@ namespace _TevLib.TileAstar
         [ContextMenu("Bake Map")]
         public void BakeMap()
         {
-            if (GroundMap == null || ObstaclesMap == null || bakedData == null)
+            if (GroundMap == null || ObstaclesMap == null || WallMap == null || bakedData == null)
             {
                 Debug.Log("필수 에셋이 할당되어 있지 않습니다.");
                 return;
@@ -63,9 +64,10 @@ namespace _TevLib.TileAstar
         private bool CanMovePosition(Vector3Int cellPosition)
         {
             bool hasObstacle = ObstaclesMap.HasTile(cellPosition); // 해당 셀에 장애물이 있는가?
+            bool hasWall = WallMap.HasTile(cellPosition); // 해당 셀에 장애물이 있는가?
             bool hasGround = GroundMap.HasTile(cellPosition); // 해당 셀에 땅이 있는가?
             
-            return !hasObstacle && hasGround;
+            return !hasObstacle && hasGround && !hasWall;
         }
 
         private void RecordNeighbors()
