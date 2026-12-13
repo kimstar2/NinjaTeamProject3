@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Creeper
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemySprite: {fileID: -731365450131232053, guid: dea9cbfcdf6d0174db41462709d90340, type: 3}
-  enemyAnim: {fileID: 0}
   enemyType: 1
   isElite: 1
   eliteElemental: 1
@@ -25,5 +24,6 @@ MonoBehaviour:
   attackCooldown: 0.3
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
   skillData: {fileID: 11400000, guid: da16af0a60201a74d98b44c25fdfdfe8, type: 2}
+  playerSkillPrefab: {fileID: 2094315539356472333, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
   detectRange: 12
   outDetectRange: 25
