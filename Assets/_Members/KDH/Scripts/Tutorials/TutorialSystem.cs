@@ -12,6 +12,7 @@ namespace Systems.Tutorial
     {
         [Header("Objects For TutorialSystem")]
         [SerializeField] private GameObject[] blocks;
+        [SerializeField] private HealthCompo playerHealth;
         [SerializeField] private HealthCompo[] enemyHealthCompos;
 
         [SerializeField] private TextAnimator_TMP textAnimator;
@@ -26,7 +27,17 @@ namespace Systems.Tutorial
 
         private void Start()
         {
+            InfinityHealth().Forget();
             RunTutorial(tokenSource.Token).Forget();
+        }
+
+        private async UniTaskVoid InfinityHealth()
+        {
+            while (true)
+            {
+                await UniTask.WaitForSeconds(1f);
+                playerHealth.TakeHeal(1000);
+            }
         }
 
         private async UniTaskVoid RunTutorial(CancellationToken token)
@@ -34,8 +45,6 @@ namespace Systems.Tutorial
             try
             {
                 textAnimator.DefaultAppearancesTags = Array.Empty<string>();
-
-                await UniTask.Delay(1500, cancellationToken: token);
 
                 tutorialText.ShowText("반갑습니다, 플레이어님");
                 await WaitForClick(1000, token);
@@ -48,6 +57,9 @@ namespace Systems.Tutorial
                 await WaitForClick(2250, token);
 
                 tutorialText.ShowText("키보드 1, 2, 3으로 무기를 교체할 수 있습니다.");
+                await WaitForClick(2750, token);
+
+                tutorialText.ShowText("총은 마우스를 <rainb>꾹</rainb> 눌루고 손에서 마우스를 때면 공격할 수 있습니다.");
                 await WaitForClick(2750, token);
 
                 tutorialText.ShowText("공격하면 스텟이 증가하고 멈추면 체력이 깎입니다.");
@@ -70,7 +82,7 @@ namespace Systems.Tutorial
 
                 tutorialText.ShowText("엘리베이터를 탑승해 다음 스테이지로 이동하세요.");
 
-                tutorialText.ShowText("이상으로 튜토리얼을 종료합니다, 행운을 빕니다.");
+                tutorialText.ShowText("이상으로 튜토리얼을 종료합니다, <rainb>행운을 빕니다~</rainb>");
                 await WaitForClick(2250, token);
             }
             catch (OperationCanceledException)
