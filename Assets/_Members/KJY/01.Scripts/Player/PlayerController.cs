@@ -56,11 +56,6 @@ namespace _Members.KJY._01.Scripts.Player
 
         private void Update()
         {
-
-            if (Keyboard.current.qKey.wasPressedThisFrame)
-            {
-                HealthCompo.TakeDamage(10);
-            }
             if (CanMove)
             {
                 Mover.SetSpeed(_speedStat.Value);
