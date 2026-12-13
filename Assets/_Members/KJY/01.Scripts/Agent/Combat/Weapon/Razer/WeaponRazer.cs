@@ -11,6 +11,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         [SerializeField] private SpriteRenderer chargeIndicator;
         [SerializeField] private Color chargedColor = new Color(0.25f, 0.9f, 1f);
         [SerializeField] private UnityEvent onStartCharging;
+        [SerializeField] private UnityEvent onStopCharging;
 
         private bool _isCharging;
         private float _chargeStartTime;
@@ -32,7 +33,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             if (data.IsAttacking)
             {
                 if (_isCharging) return;
-
+                
                 _isCharging = true;
                 _chargeStartTime = Time.time;
                 _idleColor = chargeIndicator.color;
@@ -46,7 +47,11 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             bool ready = ChargeDuration >= minChargingTime;
             float charge = ChargeFraction;
             StopCharging();
-            if (ready && razerAttack.Fire(data.WorldMousePos, charge, WeaponOwner.transform, out DamageData))
+            
+            if (!ready) return;
+
+            PlayAttackFeedback();
+            if (razerAttack.Fire(data.WorldMousePos, charge, AttackPower, WeaponOwner.transform, out DamageData))
                 AttackSuccess();
         }
 
@@ -60,6 +65,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         {
             _isCharging = false;
             chargeIndicator.color = _idleColor;
+            onStopCharging?.Invoke();
             EndAttack();
         }
     }

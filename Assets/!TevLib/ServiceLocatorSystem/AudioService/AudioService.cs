@@ -32,39 +32,31 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
 
         public void PlaySfx(SoundClipSO clipData, int channel = 0)
         {
+            if (channel > 0)
+                StopSfx(channel);
+
             SoundPlayer sfxPlayer = Instantiate(soundPlayerPrefab, transform);
-            sfxPlayer.PlaySound(clipData);
+            if (channel > 0)
+                _playerDict[channel] = sfxPlayer;
 
             sfxPlayer.OnSoundFinished += HandleSoundFinish;
+            sfxPlayer.PlaySound(clipData);
 
-            if (channel > 0)
+            void HandleSoundFinish(SoundPlayer player)
             {
-                if (_playerDict.TryGetValue(channel, out SoundPlayer oldPlayer))
-                {
-                    oldPlayer.ForceSoundStop();
-                    SetDisableSoundPlayer(oldPlayer);
+                player.OnSoundFinished -= HandleSoundFinish;
+                if (channel > 0 && _playerDict.TryGetValue(channel, out SoundPlayer current) && current == player)
                     _playerDict.Remove(channel);
-                }
-                
-                _playerDict[channel] = sfxPlayer;
+
+                Destroy(player.gameObject);
             }
-        }
-
-        private void SetDisableSoundPlayer(SoundPlayer player)
-            => Destroy(player.gameObject);
-
-        private void HandleSoundFinish(SoundPlayer player)
-        {
-            player.OnSoundFinished -= HandleSoundFinish;
-            SetDisableSoundPlayer(player);
         }
 
         public void StopSfx(int channel = 0)
         {
-            if (_playerDict.TryGetValue(channel, out SoundPlayer player))
+            if (_playerDict.Remove(channel, out SoundPlayer player) && player != null)
             {
                 player.ForceSoundStop();
-                SetDisableSoundPlayer(player);
             }
         }
 
