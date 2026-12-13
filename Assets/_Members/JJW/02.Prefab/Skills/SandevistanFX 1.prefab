@@ -679,3 +679,7 @@ MonoBehaviour:
   trail: {fileID: 0}
   body: {fileID: 0}
   backdrop: {fileID: 0}
+  <StartZoom>k__BackingField: 0.1
+  <EndZoom>k__BackingField: 0.15
+  <StartShake>k__BackingField: 0.2
+  <EndShake>k__BackingField: 0.32

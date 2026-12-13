@@ -11,6 +11,7 @@ namespace _Members.JJW._01.Code
         [SerializeField, Range(0f, 1f)] private float enemyBulletSpeedMultiplier = 0.02f;
 
         private readonly Dictionary<Transform, (MissileTarget Target, float Damage, Vector2 Direction)> _hits = new();
+        private readonly SandevistanFreezeJJW _freeze = new();
         private AfterimageTrailJJW _trail;
         private double _endTime = double.NegativeInfinity;
 
@@ -30,12 +31,17 @@ namespace _Members.JJW._01.Code
 
             Deactivate();
             _endTime = Time.timeAsDouble + _trail.EmissionDuration;
+            if (IsActive) _freeze.Begin();
         }
 
         private void Update()
         {
-            // FEEL의 배경 페이드가 끝나기 전, 실제 정지 시간이 끝나는 프레임에 정산한다.
-            if (Time.timeAsDouble >= _endTime && !double.IsNegativeInfinity(_endTime))
+            if (double.IsNegativeInfinity(_endTime)) return;
+
+            // FEEL 배경 페이드와 무관하게 실제 정지 종료 프레임에 복원하고 피해를 정산한다.
+            if (IsActive)
+                _freeze.Tick();
+            else
                 Deactivate();
         }
 
@@ -62,6 +68,7 @@ namespace _Members.JJW._01.Code
             if (double.IsNegativeInfinity(_endTime)) return;
             _endTime = double.NegativeInfinity;
 
+            _freeze.Release();
             foreach (var hit in _hits.Values)
             {
                 hit.Target.StopTracking();
