@@ -13245,6 +13245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 071aa69b4c400554a954037752ced313, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.UI.BossUI
+  bossHpBar: {fileID: 8124017065951874876}
+  bossHPText: {fileID: 6330850834684492259}
   uis:
   - {fileID: 8462685889425108625}
   - {fileID: 8556548383207547781}
@@ -13253,6 +13255,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 261454617145022472, guid: 165475ca8b6ec6c4ab8ed57e358ff6ae, type: 3}
   m_PrefabInstance: {fileID: 5030941054547178960}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6330850834684492259 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1300077329232170035, guid: 165475ca8b6ec6c4ab8ed57e358ff6ae, type: 3}
+  m_PrefabInstance: {fileID: 5030941054547178960}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &8124017065951874876 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3850349264025909996, guid: 165475ca8b6ec6c4ab8ed57e358ff6ae, type: 3}
+  m_PrefabInstance: {fileID: 5030941054547178960}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8462685889425108625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bb76eb5cd105d48704ce8c932938b9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.CJY.Scripts.Visual.BossHpBar
 --- !u!1 &8462685889425108625 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3503802439722752833, guid: 165475ca8b6ec6c4ab8ed57e358ff6ae, type: 3}

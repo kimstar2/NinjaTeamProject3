@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightObstacle
   randomMaxRange: 30
-  randomMaxIntensity: 0.5
+  randomMaxIntensity: 0.25
   innerOuterRadius: {x: 180, y: 360}
   colorList:
   - {r: 1, g: 0, b: 0, a: 1}

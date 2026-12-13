@@ -1,5 +1,4 @@
 using _Members.KDH.Scripts.UI;
-using System;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
@@ -12,7 +11,6 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private MapSettingSOList _mapList;
         [field: SerializeField] public MapSettingSO CurrentMapData { get; private set; }
         [SerializeField] private MapGrid normalMapGrid;
-        [SerializeField] private MapGrid bossMapGrid;
 
         [Header("Components")]
         [SerializeField] private BSPMapGenerator _mapGenerator;
@@ -23,7 +21,7 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private MapSpawnPointer _spawnPointer;
         [SerializeField] private EnemyGenerator _enemyGenerator;
         [SerializeField] private ElevatorGenerator _elevatorGenerator;
-        [SerializeField] private EnemyList _enemyList;
+        [field: SerializeField] public EnemyList EnemyList { get; private set; }
         [SerializeField] private MapPathBaker _pathBaker;
         [SerializeField] private UpdateMinimapUI minimapUIUpdater;
         [SerializeField] private BossUI bossUI;
@@ -46,6 +44,7 @@ namespace _Members.KDH.Scripts.Map
         {
             if (mapData.mapType == MapType.enemyStage)
             {
+                _bossMapGenerator.DestroyAnother();
                 _mapGenerator.GenerateMap();
                 _tilemapGenerator.ClearAllTiles();
                 _obstacleGenerator.GenerateObstables();
@@ -63,16 +62,16 @@ namespace _Members.KDH.Scripts.Map
                 _obstacleGenerator.DestroyObstacles();
                 _spawnPointer.PlayerSpawn();
                 _spawnPointer.BossSpawn(CurrentMapData);
-                bossUI.ToggleUI();
-                _pathBaker.MapBake(bossMapGrid.ground, bossMapGrid.wall, bossMapGrid.obstacle);
+                bossUI.ActiveBossUI(true);
+                _pathBaker.MapBake(BossMap.s_groundTile, BossMap.s_wallTile, BossMap.s_obstacleTile);
             }
         }
 
         private void ConnectEnemy()
         {
-            _enemyList.AddEnemis(_enemyGenerator.EnemyBTs);
-            _elevatorGenerator.GetEnemyList(_enemyList);
-            _enemyList.EnemyAllSubscribe(_elevatorGenerator, _mapGenerator);
+            EnemyList.AddEnemis(_enemyGenerator.EnemyBTs);
+            _elevatorGenerator.GetEnemyList(EnemyList);
+            EnemyList.EnemyAllSubscribe(_elevatorGenerator, _mapGenerator);
         }
 
         private void UpdateUI()

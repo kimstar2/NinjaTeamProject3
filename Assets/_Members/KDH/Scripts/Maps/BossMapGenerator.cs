@@ -19,7 +19,7 @@ namespace _Members.KDH.Scripts.Map
             Instantiate(mapData.bossMap, bossMapSpawner);
         }
 
-        private void DestroyAnother()
+        public void DestroyAnother()
         {
             int count = bossMapSpawner.childCount;
 
