@@ -1,4 +1,5 @@
 using _Members.KJY._01.Scripts.Player;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using System.Collections.Generic;
@@ -30,6 +31,16 @@ namespace _Members.KDH.Scripts.Map
             _enemyPoints.Clear();
             _enemyBTs.Clear();
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
+        }
+
+        public void DestroyAllGhost()
+        {
+            var ghosts = FindObjectsByType<Ghost>(FindObjectsSortMode.None);
+
+            foreach (var i in ghosts)
+            {
+                Destroy(i.gameObject);
+            }
         }
 
         private void SpawnPointGenerator(BSPNode node, int length)

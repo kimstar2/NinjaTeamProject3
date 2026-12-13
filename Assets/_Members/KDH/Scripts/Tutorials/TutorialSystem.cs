@@ -53,6 +53,9 @@ namespace Systems.Tutorial
                 await WaitForClick(2500, token);
 
                 tutorialText.ShowText("마우스 좌클릭으로 공격할 수 있습니다.");
+                await WaitForClick(2250, token);
+
+                tutorialText.ShowText("쉬프트, 마우스 우클릭으로 대쉬할 수 있습니다.");
                 blocks[0].gameObject.SetActive(false);
                 await WaitForClick(2250, token);
 
