@@ -1058,6 +1058,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1e1bff92cddd998743cef74493a700d, type: 3}
+--- !u!4 &500753558 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+  m_PrefabInstance: {fileID: 926077901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &588716352
 GameObject:
   m_ObjectHideFlags: 0
@@ -214162,6 +214167,66 @@ Transform:
   - {fileID: 704096876}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &879377496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 879377497}
+  - component: {fileID: 879377499}
+  - component: {fileID: 879377498}
+  m_Layer: 0
+  m_Name: OnAttackFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &879377497
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879377496}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.563, y: -0.008, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 500753558}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &879377498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879377496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 0}
+  channel: 0
+--- !u!114 &879377499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879377496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
 --- !u!1001 &926077901
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -214170,6 +214235,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 879377499}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAllFeedback
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _TevLib.FeedbackSystem.FeedbackPlayer, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 687185748572476998, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: onAttacked.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_Name
       value: SlowGunEnemy
@@ -214240,7 +214333,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 879377497}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
 --- !u!114 &926077902 stripped
