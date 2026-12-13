@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Stab
@@ -10,6 +11,9 @@ namespace _Members.CJY.Scripts.Patterns.Stab
         [SerializeField] private float trailWidth = 1.5f;
         [SerializeField] private float explodeDelay = 1.5f;
         [SerializeField] private float explodeMulti = 1.5f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO explodeSound;
 
         protected override BossAnim Anim => BossAnim.PATTERN3;
 
@@ -25,6 +29,7 @@ namespace _Members.CJY.Scripts.Patterns.Stab
             yield return new WaitForSeconds(explodeDelay);
 
             HitBox(center, size, angle, Damage(explodeMulti));
+            PlaySfx(explodeSound);
             HitVisual(visual);
         }
     }

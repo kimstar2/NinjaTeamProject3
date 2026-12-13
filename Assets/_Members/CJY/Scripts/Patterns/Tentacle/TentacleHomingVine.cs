@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
@@ -13,6 +14,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
         [SerializeField] private float bindSize = 1.6f;
         [SerializeField] private float stunTime = 3f;
         [SerializeField] private float holdTime = 0.6f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO bindSound;
 
         private const float DiamondAngle = 45f;
 
@@ -37,6 +41,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             }
 
             BaseOverlap overlap = OverlapBox(cross, size, DiamondAngle);
+            PlaySfx(bindSound);
             HitVisual(visual);
             if (overlap.Count > 0)
             {

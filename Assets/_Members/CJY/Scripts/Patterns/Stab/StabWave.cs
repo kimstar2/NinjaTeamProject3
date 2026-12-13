@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
@@ -15,16 +16,22 @@ namespace _Members.CJY.Scripts.Patterns.Stab
         [SerializeField] private float thickness = 1.2f;
         [SerializeField] private float damageMulti = 1f;
 
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO waveSound;
+        [SerializeField] private SoundClipSO chargeSound;
+
         public override IEnumerator Play()
         {
             Vector2 center = BossPos;
 
             Boss.RenderCompo.PlayAnim(BossAnim.PATTERN2);
             PatternVisual charge = ShowCircle(center, chargeRadius);
+            PlaySfx(chargeSound);
             yield return WaitHit(chargeTime);
             HitVisual(charge);
 
             PatternVisual wave = ShowCircle(center, 0f);
+            PlaySfx(waveSound);
             ResetHits();
 
             int damage = Damage(damageMulti);

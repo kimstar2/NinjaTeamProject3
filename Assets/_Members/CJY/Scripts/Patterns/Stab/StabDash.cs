@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Stab
@@ -12,6 +13,9 @@ namespace _Members.CJY.Scripts.Patterns.Stab
         [SerializeField] private float maxDistance = 30f;
         [SerializeField] private float width = 1.5f;
         [SerializeField] private float damageMulti = 1f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO dashSound;
 
         protected virtual BossAnim Anim => BossAnim.ATTACK;
 
@@ -45,6 +49,7 @@ namespace _Members.CJY.Scripts.Patterns.Stab
             }
 
             Boss.RenderCompo.PlayAnim(Anim);
+            PlaySfx(dashSound);
             yield return DashRoutine(dir, length, dashSpeed, width, Damage(damageMulti));
             HitVisual(visual);
 

@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
@@ -14,6 +15,10 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
         [SerializeField] private float spinRadius = 3f;
         [SerializeField] private float knockbackPower = 14f;
         [SerializeField] private float stepDelay = 0.3f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO spinSound;
+        [SerializeField] private SoundClipSO dashSound;
 
         public override IEnumerator Play()
         {
@@ -30,6 +35,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             yield return WaitHit(stepDelay, false);
 
             HitCircle(spinCenter, spinRadius, Damage());
+            PlaySfx(spinSound);
             HitVisual(spinVisual);
 
             yield return DashRoutine(target, true);
@@ -51,6 +57,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
             ResetHits();
             Boss.MoveCompo.Move(dir, dashSpeed);
+            PlaySfx(dashSound);
 
             float maxTime = dist / dashSpeed + 0.25f;
             float t = 0f;
