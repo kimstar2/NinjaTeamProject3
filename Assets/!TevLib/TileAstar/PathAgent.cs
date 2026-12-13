@@ -132,7 +132,7 @@ namespace _TevLib.TileAstar
             }
             rawPath.Reverse();
 
-            for (int i = 1; i < rawPath.Count - 1; i++)
+            /*for (int i = 1; i < rawPath.Count - 1; i++)
             {
                 Vector3Int beforeDir = rawPath[i].cellPosition - rawPath[i - 1].cellPosition;
                 Vector3Int nextDir = rawPath[i + 1].cellPosition - rawPath[i].cellPosition;
@@ -145,7 +145,9 @@ namespace _TevLib.TileAstar
             if (rawPath.Count > 0)
             {
                 resultPoints.Add(rawPath[^1].worldPosition);
-            }
+            }*/
+            foreach (AstarNode node in rawPath)
+                resultPoints.Add(node.worldPosition);
 
             return (resultPoints, true);
         }
@@ -180,8 +182,6 @@ namespace _TevLib.TileAstar
                     HasPath = true;
                     IsPathStale = false;
                     _lastDestination = destination;
-                    LogPath("직선", pointArr); // 첫 번째 (직선 이동)
-                    LogPath("A*", pointArr);
                     return pointArr.Count;
                 }
 
@@ -201,15 +201,31 @@ namespace _TevLib.TileAstar
                 if (isSuccess && waypoints.Count > 0)
                 {
                     pointArr.Clear();
+                    Vector2 from = transform.position;
+                    int i = 0;
 
-                    if (mapDataSnapshot.GetNodeIfExist(startPosition, out NodeData startNode)
-                        && !CanMoveStraight(transform.position, waypoints[0], obstacleLayer))
+                    while (i < waypoints.Count)
                     {
-                        pointArr.Add(startNode.worldPosition);
+                        int next = i;
+                        for (int j = waypoints.Count - 1; j > i; j--)
+                        {
+                            if (CanMoveStraight(from, ToPivot(waypoints[j]), obstacleLayer))
+                            {
+                                next = j;
+                                break;
+                            }
+                        }
+
+                        from = ToPivot(waypoints[next]);
+                        pointArr.Add(from);
+                        i = next + 1;
                     }
 
-                    for (int i = 0; i < waypoints.Count; i++)
-                        pointArr.Add(waypoints[i]);
+                    HasPath = true;
+                    IsPathStale = false;
+                    _lastDestination = destination;
+                    LogPath("A*", pointArr);
+                    return pointArr.Count;
                 }
 
                 HasPath = false;
@@ -234,6 +250,9 @@ namespace _TevLib.TileAstar
             }
         }
 
+        private Vector2 ToPivot(Vector3 point)
+            => (Vector2)point - (Vector2)(body.bounds.center - transform.position);
+
         private bool CanMoveStraight(Vector2 start, Vector2 end, LayerMask obstacleMask)
         {
             Vector2 dir = end - start;
@@ -242,19 +261,20 @@ namespace _TevLib.TileAstar
                 return true;
 
             Vector2 offset = (Vector2)body.bounds.center - (Vector2)transform.position;
-            
-            RaycastHit2D hit = Physics2D.CircleCast(start, agentRadius, dir / distance, distance, obstacleMask);
-            
+            Vector2 size = body.bounds.size * 0.9f;
+
+            RaycastHit2D hit = Physics2D.BoxCast(start + offset, size, 0f, dir / distance, distance, obstacleMask);
+
             if (showDebug)
             {
                 _hasCast = true;
                 _castStart = start + offset;
                 _castEnd = end + offset;
-                _castSize = body.bounds.size;
+                _castSize = size;
                 _blocked = hit.collider != null;
                 _hitCenter = hit.centroid;
             }
-            
+
             return hit.collider == null;
         }
 

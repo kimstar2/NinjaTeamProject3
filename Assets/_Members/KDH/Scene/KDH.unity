@@ -465,8 +465,8 @@ MonoBehaviour:
   bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
   isDrawGizmo: 1
   isCornerCheck: 1
-  nodeColor: {r: 0.5471698, g: 0, b: 0, a: 1}
-  edgeColor: {r: 1, g: 0.6367924, b: 0.6367924, a: 1}
+  nodeColor: {r: 0.5471698, g: 0, b: 0, a: 0.05490196}
+  edgeColor: {r: 1, g: 0.6367924, b: 0.6367924, a: 0.019607844}
 --- !u!1 &543205307
 GameObject:
   m_ObjectHideFlags: 0
