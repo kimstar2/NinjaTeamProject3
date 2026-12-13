@@ -186,7 +186,7 @@ MonoBehaviour:
   <GroundMap>k__BackingField: {fileID: 404678925}
   <WallMap>k__BackingField: {fileID: 1311575690}
   <ObstaclesMap>k__BackingField: {fileID: 1195257983}
-  bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
+  bakedData: {fileID: 11400000, guid: dae4025ab299d784bb6e590289a9cb9d, type: 2}
   isDrawGizmo: 1
   isCornerCheck: 1
   nodeColor: {r: 0.5471698, g: 0, b: 0, a: 0.05490196}
