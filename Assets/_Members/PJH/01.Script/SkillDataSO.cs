@@ -51,6 +51,9 @@ namespace _Members.PJH._01.Script
         public float castTime;
         public AnimHashSO skillAnimHash;
         public PoolItemSO skillPoolItem;
+
+        [Range(1, 32)] public int projectileCount = 1;
+        [Range(0f, 180f)] public float projectileSpreadAngle;
         
         
         

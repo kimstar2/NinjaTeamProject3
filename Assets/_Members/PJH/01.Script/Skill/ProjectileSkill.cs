@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.Threading;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _Members.PJH._01.Script.Skill
@@ -10,6 +12,7 @@ namespace _Members.PJH._01.Script.Skill
     public class ProjectileSkill : AbstractSkill
     {
         [SerializeField] private CircleOverlap hitArea;
+        [SerializeField] private MMF_Player impactFeedback;
         [SerializeField] private LayerMask wallLayers;
         [SerializeField, Min(0.01f)] private float speed = 8f;
         [SerializeField, Min(0.01f)] private float maxTravelDistance = 10f;
@@ -17,18 +20,42 @@ namespace _Members.PJH._01.Script.Skill
         private readonly List<RaycastHit2D> _hits = new();
         private Vector2 _direction;
         private float _remainingDistance;
+        private bool _playLaunchFeedback = true;
 
-        private SpriteRenderer projectileRenderer;
+        [SerializeField] private SpriteRenderer projectileRenderer;
+        [SerializeField] private bool useScenePoolFallback;
+        private Pool _localPool;
+
+        internal bool UseScenePoolFallback => useScenePoolFallback;
 
         protected override void Awake()
         {
             base.Awake();
-            projectileRenderer = GetComponent<SpriteRenderer>();
+            if (projectileRenderer == null)
+                projectileRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        internal void SetLocalPool(Pool pool)
+        {
+            _localPool = pool;
+        }
+
+        public override void EndDestroy()
+        {
+            if (_localPool != null)
+                _localPool.Push(this);
+            else
+                base.EndDestroy();
         }
 
         public void SetDirection(Vector2 direction)
         {
             _direction = direction.normalized;
+        }
+
+        internal void SuppressLaunchFeedback()
+        {
+            _playLaunchFeedback = false;
         }
 
         public override void UseSkill()
@@ -54,6 +81,9 @@ namespace _Members.PJH._01.Script.Skill
                 projectileRenderer.enabled = true;
 
             _remainingDistance = maxTravelDistance;
+
+            if (_playLaunchFeedback && impactFeedback != null)
+                impactFeedback.PlayFeedbacks();
         }
 
         protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
@@ -131,6 +161,8 @@ namespace _Members.PJH._01.Script.Skill
 
         private void OnDisable()
         {
+            _localPool = null;
+            _playLaunchFeedback = true;
             _direction = Vector2.zero;
             _remainingDistance = 0f;
         }
