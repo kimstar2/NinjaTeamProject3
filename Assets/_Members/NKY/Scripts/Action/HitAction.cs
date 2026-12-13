@@ -1,6 +1,4 @@
 using System;
-using _Members.KJY._01.Scripts.Agent.Combat;
-using _Members.NKY.Scripts;
 using _TevLib.FeedbackSystem;
 using Unity.Behavior;
 using UnityEngine;

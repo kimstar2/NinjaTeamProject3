@@ -263,6 +263,9 @@ namespace _Members.PJH._01.Script
             if (item is AbstractSkill skill)
             {
                 skill.transform.position = position;
+                
+                if(skill is ProjectileSkill)
+                    skill.SetCastSkillData(SkillData);
                 return skill;
             }
             

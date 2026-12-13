@@ -43,30 +43,30 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                 Boss.RenderCompo.PlayAnim(BossAnim.PATTERN3);
 
                 Vector2 start = BossPos;
-                Vector2 dir = target != null ? ((Vector2)target.position - start).normalized : Vector2.down;
-                if (dir == Vector2.zero) dir = Vector2.down;
-                Vector2 perp = new(-dir.y, dir.x);
-
-                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                PatternVisual visual = ShowBox(start + dir * (distance * 0.5f), new Vector2(distance, width), angle);
+                PatternVisual visual = ShowBox(start, new Vector2(width, 0f), 0f);
 
                 bool judged = false;
-                float prevAlong = 0f;
+                float prevDrop = 0f;
                 float t = 0f;
 
                 while (t < sweepTime)
                 {
                     t += Time.deltaTime;
-                    float along = Mathf.Lerp(0f, distance, t / sweepTime);
+                    float drop = Mathf.Lerp(0f, distance, t / sweepTime);
+
+                    if (visual != null)
+                    {
+                        visual.SetCenter(start + Vector2.down * (drop * 0.5f));
+                        visual.SetSize(new Vector2(width, drop));
+                    }
 
                     if (!judged && target != null)
                     {
                         Vector2 rel = (Vector2)target.position - start;
-                        float targetAlong = Vector2.Dot(rel, dir);
-                        float targetAcross = Vector2.Dot(rel, perp);
+                        float targetDrop = -rel.y;
 
-                        if (Mathf.Abs(targetAcross) <= width * 0.5f &&
-                            targetAlong > prevAlong && targetAlong <= along)
+                        if (Mathf.Abs(rel.x) <= width * 0.5f &&
+                            targetDrop > prevDrop && targetDrop <= drop)
                         {
                             judged = true;
                             if (_targetSpeed > moveThreshold)
@@ -74,7 +74,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                         }
                     }
 
-                    prevAlong = along;
+                    prevDrop = drop;
                     yield return null;
                 }
 

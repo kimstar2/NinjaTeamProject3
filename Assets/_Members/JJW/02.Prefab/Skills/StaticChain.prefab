@@ -186,8 +186,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ceb6e182eb7470645b2cf06c389fced7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.StaticChain
-  duration: 6
-  bonusDamage: 10
+  duration: 7
+  bonusDamage: 15
   maxTargets: 5
   jumpRadius: 5
   jumpArea: {fileID: 6460879373118040976}

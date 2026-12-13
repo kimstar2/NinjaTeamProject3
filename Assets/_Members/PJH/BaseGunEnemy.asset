@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
-  m_Name: GunEnemy
+  m_Name: BaseGunEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemySprite: {fileID: 21300000, guid: b06668a90df5498aa6ca5d7c462fff37, type: 3}
   enemyAnim: {fileID: 0}

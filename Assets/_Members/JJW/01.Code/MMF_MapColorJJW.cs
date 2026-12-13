@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ namespace _Members.JJW._01.Code
     {
         private SandevistanAbility _ability;
         private double _startTime;
+        private readonly List<Material> _materials = new();
+        private MaterialPropertyBlock _properties;
 
         internal void Follow(SandevistanAbility ability, float duration)
         {
@@ -64,12 +67,16 @@ namespace _Members.JJW._01.Code
         {
             if (target == null) return;
 
-            Material[] materials = target.materials;
-            if (materialIndex < 0 || materialIndex >= materials.Length) return;
+            target.GetSharedMaterials(_materials);
+            if (materialIndex < 0 || materialIndex >= _materials.Count) return;
 
-            Material material = materials[materialIndex];
-            if (material != null && material.HasProperty(_propertyID))
-                material.SetFloat(_propertyID, value);
+            Material material = _materials[materialIndex];
+            if (material == null || !material.HasProperty(_propertyID)) return;
+
+            _properties ??= new MaterialPropertyBlock();
+            target.GetPropertyBlock(_properties, materialIndex);
+            _properties.SetFloat(_propertyID, value);
+            target.SetPropertyBlock(_properties, materialIndex);
         }
     }
 }

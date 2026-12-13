@@ -199,4 +199,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EzrealAttack
   attackOverlap: {fileID: 5646369063206411531}
-  damage: 50
+  damage: 25

@@ -233,6 +233,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c061a41a7a4c84a1703468ae21926b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.IcathianRainJJW
+  guides:
+    item: {fileID: 11400000, guid: 84aab3ecd3844c4f9babd14b83bbe0e9, type: 2}
   detector: {fileID: 5454937087617909980}
   leftFire: {fileID: 603974874057018982}
   rightFire: {fileID: 2017330311193829862}
@@ -298,7 +300,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6657e4c810de44ef966757668bb601ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -389,7 +391,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6657e4c810de44ef966757668bb601ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
