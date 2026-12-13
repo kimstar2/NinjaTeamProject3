@@ -59,6 +59,7 @@ namespace _Members.KDH.Scripts.Map
                     for (int y = node.Room.yMin + halfHeight / 2; y < node.Room.yMax - halfHeight / 2; y += stepY)
                     {
                         var enemy = Instantiate(GetRandomEnemy(), new Vector2(x, y), Quaternion.identity);
+                        //var testEnemy = /
                         _enemyBTs.Add(enemy.GetComponent<BehaviorGraphAgent>());
                         _enemyPoints.Add(new Vector2Int((int)enemy.transform.position.x, (int)enemy.transform.position.y));
                     }
