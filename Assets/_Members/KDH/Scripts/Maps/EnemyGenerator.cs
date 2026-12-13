@@ -1,5 +1,7 @@
 using _Members.KJY._01.Scripts.Player;
+using _Members.NKY.Scripts.Enemy;
 using _Members.NKY.Scripts.Enemy.Ghost;
+using System;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
@@ -14,6 +16,7 @@ namespace _Members.KDH.Scripts.Map
         private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
 
         //[SerializeField] private PoolItemSO enemyPrefab;
+        [SerializeField] private EnemyDataListSo so;
 
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
@@ -59,7 +62,8 @@ namespace _Members.KDH.Scripts.Map
                     for (int y = node.Room.yMin + halfHeight / 2; y < node.Room.yMax - halfHeight / 2; y += stepY)
                     {
                         var enemy = Instantiate(GetRandomEnemy(), new Vector2(x, y), Quaternion.identity);
-                        //var testEnemy = /
+                        var testEnemy = enemy.GetComponent<AbstractEnemy>();
+                        testEnemy.SetEnemy(GetRandomEnemyData());
                         _enemyBTs.Add(enemy.GetComponent<BehaviorGraphAgent>());
                         _enemyPoints.Add(new Vector2Int((int)enemy.transform.position.x, (int)enemy.transform.position.y));
                     }
@@ -88,9 +92,15 @@ namespace _Members.KDH.Scripts.Map
 
         private GameObject GetRandomEnemy()
         {
-            int index = Random.Range(0, _data.enemies.Count);
+            int index = UnityEngine.Random.Range(0, _data.enemies.Count);
 
             return _data.enemies[index];
+        }
+
+        private EnemyDataSo GetRandomEnemyData()
+        {
+            int index = UnityEngine.Random.Range(0, so.dataList.Count);
+            return so.dataList[index];
         }
 
         public void ApplyMap(TilemapGenerator tileMapGenerator)
