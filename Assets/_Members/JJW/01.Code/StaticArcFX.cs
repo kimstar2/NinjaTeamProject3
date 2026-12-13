@@ -14,6 +14,8 @@ namespace _Members.JJW._01.Code
 
         private const float FrameTime = 0.035f;
         private const float HopDelay = 0.03f;
+        private const float LightWidth = 0.125f;
+        private static readonly int LineRatio = Shader.PropertyToID("_LineRatio");
         private static readonly int CoreRatio = Shader.PropertyToID("_CoreRatio");
         private static readonly int PulseStart = Shader.PropertyToID("_PulseStart");
         private MaterialPropertyBlock _colors;
@@ -36,7 +38,9 @@ namespace _Members.JJW._01.Code
             _end = to;
             _startTime = Time.time + hop * HopDelay;
             _colors ??= new MaterialPropertyBlock();
+            _colors.Clear();
             _colors.SetFloat(PulseStart, _startTime);
+            burst.SetPropertyBlock(_colors);
         }
 
         // 발사한 플레이어가 움직여도 적중 지점은 월드 좌표에 고정한다.
@@ -81,7 +85,9 @@ namespace _Members.JJW._01.Code
             // 한 줄 안에 밝은 심과 청록색 테두리를 함께 그린다.
             float centerWidth = frame == 1 ? 0.085f : 0.045f;
             float width = centerWidth + (frame < 3 ? 0.085f : 0.03f);
-            core.widthMultiplier = width;
+            // 선 양쪽에 빛이 퍼질 공간만 추가하고 원래 번개의 폭은 유지한다.
+            core.widthMultiplier = width + 2f * LightWidth;
+            _colors.SetFloat(LineRatio, width / core.widthMultiplier);
             _colors.SetFloat(CoreRatio, centerWidth / width);
             core.SetPropertyBlock(_colors);
         }
