@@ -301,9 +301,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136062162be277e4596e19844667c5d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletStorm
+  <AttackInterval>k__BackingField: 0.4
+  <StormDuration>k__BackingField: 7
   attackOverlap: {fileID: 7866934737924854842}
   bulletStormEffect: {fileID: 2392407136388932430}
-  damage: 4
+  damage: 1.5
 --- !u!1 &8008962237512696698
 GameObject:
   m_ObjectHideFlags: 0
