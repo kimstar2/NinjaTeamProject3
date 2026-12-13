@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 018b7c41c42787e4690fadf74ead5301
+guid: 3c1f8891ed2af734095b9fd40f35f897
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -35,9 +35,6 @@ TextureImporter:
   - first:
       213: -223047172471486220
     second: NovaSparks_10
-  - first:
-      213: 6344129104652251271
-    second: NovaSparks_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -70,8 +67,8 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
-    aniso: 0
+    filterMode: 1
+    aniso: 1
     mipBias: 0
     wrapU: 1
     wrapV: 1
@@ -90,7 +87,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -105,10 +102,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 64
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -129,32 +126,6 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -162,10 +133,10 @@ TextureImporter:
       name: NovaSparks_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 50
-        width: 7
-        height: 13
+        x: 0
+        y: 53
+        width: 15
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,10 +155,10 @@ TextureImporter:
       name: NovaSparks_1
       rect:
         serializedVersion: 2
-        x: 20
-        y: 51
-        width: 7
-        height: 11
+        x: 18
+        y: 53
+        width: 26
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -206,10 +177,10 @@ TextureImporter:
       name: NovaSparks_2
       rect:
         serializedVersion: 2
-        x: 37
-        y: 52
-        width: 6
-        height: 9
+        x: 52
+        y: 36
+        width: 7
+        height: 23
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -228,10 +199,10 @@ TextureImporter:
       name: NovaSparks_3
       rect:
         serializedVersion: 2
-        x: 52
+        x: 3
         y: 36
-        width: 7
-        height: 24
+        width: 10
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -250,7 +221,7 @@ TextureImporter:
       name: NovaSparks_4
       rect:
         serializedVersion: 2
-        x: 3
+        x: 19
         y: 36
         width: 10
         height: 9
@@ -272,9 +243,9 @@ TextureImporter:
       name: NovaSparks_5
       rect:
         serializedVersion: 2
-        x: 19
+        x: 35
         y: 36
-        width: 10
+        width: 9
         height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -294,10 +265,10 @@ TextureImporter:
       name: NovaSparks_6
       rect:
         serializedVersion: 2
-        x: 35
-        y: 36
-        width: 9
-        height: 9
+        x: 4
+        y: 20
+        width: 7
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -317,8 +288,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 20
-        width: 7
+        y: 4
+        width: 8
         height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -338,10 +309,10 @@ TextureImporter:
       name: NovaSparks_8
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
+        x: 20
+        y: 21
         width: 8
-        height: 8
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -360,10 +331,10 @@ TextureImporter:
       name: NovaSparks_9
       rect:
         serializedVersion: 2
-        x: 20
-        y: 21
-        width: 8
-        height: 7
+        x: 21
+        y: 5
+        width: 6
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -382,28 +353,6 @@ TextureImporter:
       name: NovaSparks_10
       rect:
         serializedVersion: 2
-        x: 21
-        y: 5
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4f88ea447c397ecf0800000000000000
-      internalID: -223047172471486220
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NovaSparks_11
-      rect:
-        serializedVersion: 2
         x: 36
         y: 5
         width: 23
@@ -416,8 +365,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 780b30cdecfda0850800000000000000
-      internalID: 6344129104652251271
+      spriteID: 4f88ea447c397ecf0800000000000000
+      internalID: -223047172471486220
       vertices: []
       indices: 
       edges: []
@@ -439,7 +388,6 @@ TextureImporter:
       NovaSparks_0: 5897405511775395283
       NovaSparks_1: -5750446197748087779
       NovaSparks_10: -223047172471486220
-      NovaSparks_11: 6344129104652251271
       NovaSparks_2: -1689365267219025245
       NovaSparks_3: -8833594617419815857
       NovaSparks_4: 4612313810988338007

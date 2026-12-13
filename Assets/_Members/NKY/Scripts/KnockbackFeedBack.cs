@@ -1,8 +1,6 @@
-﻿using System;
-using _Members.KJY._01.Scripts.Agent;
+﻿using _Members.KJY._01.Scripts.Agent;
 using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
-using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 

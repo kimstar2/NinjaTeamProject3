@@ -91,7 +91,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 7.111111, y: 7.111111}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -476,7 +476,7 @@ MonoBehaviour:
   <Item>k__BackingField: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
   <BaseColor>k__BackingField: {r: 1, g: 1, b: 0, a: 0.32941177}
   <MaxColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.49019608}
-  effectRadius: 3
+  effectRadius: 6.2
   radiusProgress: 1
   hitArea: {fileID: 3015931960241867249}
   impactFeedback: {fileID: -1745577185824607051}

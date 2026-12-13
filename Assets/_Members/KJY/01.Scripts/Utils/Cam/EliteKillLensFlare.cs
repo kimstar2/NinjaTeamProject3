@@ -22,7 +22,7 @@ namespace _Members.KJY._01.Scripts.Utils.Cam
                 return;
 
             Stop();
-            float restingIntensity = flare.intensity.value;
+            float restingIntensity = 0;
             Color restingTint = flare.tintColor.value;
             float restingMultiplier = flare.firstFlareIntensity.value;
 

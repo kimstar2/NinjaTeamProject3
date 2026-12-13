@@ -4,6 +4,7 @@ using _Members.KJY._01.Scripts.MainSystem;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _Members.KJY._01.Scripts.Stat;
+using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -27,10 +28,11 @@ namespace _Members.KJY._01.Scripts.Player
         public AgentStats AgentStats { get; private set; }
         public Vector2 AimDirection => FacingDirection;
 
-        private bool CanMove => !Dasher.IsDashing;
+        private bool CanMove => !Dasher.IsDashing && !IsStunned;
+        private bool IsStunned => _statusEffects != null && _statusEffects.IsStunned;
 
         private StatUnit _speedStat;
-        
+        private StatusEffects _statusEffects;
         
         protected override void InitializeModules()
         {
@@ -42,7 +44,8 @@ namespace _Members.KJY._01.Scripts.Player
             WeaponHandler = GetModule<AgentWeaponHandler>();
             Dasher = GetModule<IDash>();
             AgentStats = GetModule<AgentStats>();
-
+            _statusEffects = GetModule<StatusEffects>();
+            
             InitStats();
         }
 
@@ -53,6 +56,7 @@ namespace _Members.KJY._01.Scripts.Player
 
         private void Update()
         {
+
             if (Keyboard.current.qKey.wasPressedThisFrame)
             {
                 HealthCompo.TakeDamage(10);
@@ -61,6 +65,10 @@ namespace _Members.KJY._01.Scripts.Player
             {
                 Mover.SetSpeed(_speedStat.Value);
                 Mover.SetDirection(PlayerInput.InputDir);
+            }
+            else if (IsStunned)
+            {
+                Mover.SetDirection(Vector2.zero);
             }
 
             SetAngle();
@@ -92,18 +100,22 @@ namespace _Members.KJY._01.Scripts.Player
         
         private void HandleAttack(bool attacking)
         {
+            if (attacking && IsStunned) return;
             WeaponHandler.Attack(new AttackData(WorldMousePosition(),attacking));
         }
-        
+
         private void DashWithMoveDir()
         {
+            if (IsStunned) return;
             Dasher.Dash(Mover.MoveDir);
         }
-        
+
         private void DashWithMouseDir()
         {
+            if (IsStunned) return;
             Dasher.Dash(FacingDirection);
         }
+
         
         #endregion
 
