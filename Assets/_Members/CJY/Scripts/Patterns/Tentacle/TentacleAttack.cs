@@ -19,7 +19,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
             Boss.RenderCompo.Flip(_target.position);
             Boss.RenderCompo.PlayAnim(BossAnim.ATTACK);
-            yield return new WaitForSeconds(windup);
+            yield return WaitHit(windup);
 
             AttackTime();
             yield return new WaitForSeconds(recover);

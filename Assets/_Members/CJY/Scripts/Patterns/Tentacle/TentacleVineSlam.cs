@@ -24,7 +24,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
                 Vector2 center = target.position;
                 Boss.RenderCompo.PlayAnim(BossAnim.PATTERN1);
-                yield return new WaitForSeconds(windup);
+                yield return WaitHit(windup);
 
                 HitBox(center, size, angles[i], Damage(damageMulti));
                 yield return new WaitForSeconds(interval);
