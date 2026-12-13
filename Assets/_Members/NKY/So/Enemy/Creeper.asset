@@ -23,7 +23,7 @@ MonoBehaviour:
   attack: 40
   attackRange: 1
   attackCooldown: 0.3
-  weaponData: {fileID: 11400000, guid: 83fb98ec0f1376c40bc84dd2f1b312cb, type: 2}
+  weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
   skillData: {fileID: 11400000, guid: da16af0a60201a74d98b44c25fdfdfe8, type: 2}
   detectRange: 12
   outDetectRange: 25
