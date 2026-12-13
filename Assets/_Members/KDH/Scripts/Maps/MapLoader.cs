@@ -1,4 +1,5 @@
 using _Members.KDH.Scripts.UI;
+using System;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
@@ -10,6 +11,8 @@ namespace _Members.KDH.Scripts.Map
         [Header("Data")]
         [SerializeField] private MapSettingSOList _mapList;
         [field: SerializeField] public MapSettingSO CurrentMapData { get; private set; }
+        [SerializeField] private MapGrid normalMapGrid;
+        [SerializeField] private MapGrid bossMapGrid;
 
         [Header("Components")]
         [SerializeField] private BSPMapGenerator _mapGenerator;
@@ -21,7 +24,9 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private EnemyGenerator _enemyGenerator;
         [SerializeField] private ElevatorGenerator _elevatorGenerator;
         [SerializeField] private EnemyList _enemyList;
+        [SerializeField] private MapPathBaker _pathBaker;
         [SerializeField] private UpdateMinimapUI minimapUIUpdater;
+        [SerializeField] private BossUI bossUI;
 
         private void Start()
         {
@@ -49,6 +54,7 @@ namespace _Members.KDH.Scripts.Map
                 _enemyGenerator.SpawnEnemies(_mapGenerator);
                 _colliderGenerator.SetCollider();
                 _enemyGenerator.ApplyMap(_tilemapGenerator);
+                _pathBaker.MapBake(normalMapGrid.ground, normalMapGrid.wall, normalMapGrid.obstacle);
             }
             else if (mapData.mapType == MapType.bossStage)
             {
@@ -57,7 +63,8 @@ namespace _Members.KDH.Scripts.Map
                 _obstacleGenerator.DestroyObstacles();
                 _spawnPointer.PlayerSpawn();
                 _spawnPointer.BossSpawn(CurrentMapData);
-                BossUI.ToggleUI();
+                bossUI.ToggleUI();
+                _pathBaker.MapBake(bossMapGrid.ground, bossMapGrid.wall, bossMapGrid.obstacle);
             }
         }
 

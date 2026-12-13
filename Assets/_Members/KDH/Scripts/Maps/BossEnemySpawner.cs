@@ -1,5 +1,4 @@
 using _Members.KJY._01.Scripts.Player;
-using _TevLib.TileAstar;
 using Cysharp.Threading.Tasks;
 using Unity.Behavior;
 using UnityEngine;
@@ -9,8 +8,6 @@ namespace _Members.KDH.Scripts.Map
     public class BossEnemySpawner : MonoBehaviour
     {
         private MapLoader _mapLoader;
-        private PathBaker _enemyPathBaker;
-
         [SerializeField] private float waveDelay;
         [SerializeField] private float spawnDelay;
         [SerializeField] private int enemyCount;
@@ -52,17 +49,8 @@ namespace _Members.KDH.Scripts.Map
 
                         entity.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
                         targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
-
-                        var pathBaker = entity.GetComponentInChildren<PathBaker>();
-                        pathBaker.GroundMap = BossMap.s_groundTile;
-                        pathBaker.WallMap = BossMap.s_wallTile;
-                        pathBaker.ObstaclesMap = BossMap.s_obstacleTile;
-
-                        _enemyPathBaker = entity.GetComponentInChildren<PathBaker>();
                     }
                 }
-
-                _enemyPathBaker.BakeMap();
             }
         }
     }

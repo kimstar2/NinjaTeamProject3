@@ -8,6 +8,10 @@ namespace _Members.KDH.Scripts.UI
     public class BossUI : MonoBehaviour
     {
         public static GameObject[] s_uis;
+
+        private BossHealth _bossHealth;
+        [SerializeField] private BossHpBar bossHpBar;
+
         [SerializeField] private GameObject[] uis;
 
         public event Action onActive;
@@ -22,12 +26,15 @@ namespace _Members.KDH.Scripts.UI
             ToggleUI();
         }
 
-        public static void ToggleUI()
+        public void ToggleUI()
         {
             foreach (var ui in s_uis)
             {
                 ui.SetActive(!ui.activeSelf);
             }
+
+            _bossHealth = FindFirstObjectByType<BossHealth>();
+            bossHpBar.ApplySetting(_bossHealth);
         }
     }
 }
