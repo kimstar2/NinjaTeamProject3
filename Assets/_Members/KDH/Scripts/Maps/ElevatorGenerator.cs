@@ -24,25 +24,25 @@ namespace _Members.KDH.Scripts.Map
             _enemyList = enemyList;
         }
 
-        public void SpawnElevator()
+        public void SpawnElevator(MapType type)
         {
-            if (_enemyList.IsCleared())
+            if (type == MapType.enemyStage)
             {
-                var obj = Instantiate(elevatorPrefab, _node.Room.center, Quaternion.identity);
+                if (_enemyList.IsCleared())
+                {
+                    var obj = Instantiate(elevatorPrefab, _node.Room.center, Quaternion.identity);
+                    Elevators = obj.GetComponent<ElevatorAll>();
+
+                    onCreated?.Invoke();
+                }
+            }
+            else if (type == MapType.bossStage)
+            {
+                var obj = Instantiate(elevatorPrefab, new Vector3(0, 10, 0), Quaternion.identity);
                 Elevators = obj.GetComponent<ElevatorAll>();
 
                 onCreated?.Invoke();
             }
         }
-
-        //private void DestroyBlock()  쓰지마세요
-        //{
-        //    Collider2D[] objects = Physics2D.OverlapBoxAll(Elevators.transform.position, destroyBoxSize, 0, destroyObjectLayer);
-
-        //    foreach (var obj in objects)
-        //    {
-        //        Destroy(obj);
-        //    }
-        //}
     }
 }

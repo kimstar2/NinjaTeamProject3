@@ -1,7 +1,7 @@
-﻿using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+﻿using _Members.JJW._01.Code;
+using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.PJH._01.Script;
 using NaughtyAttributes;
-using UnityEditor.Animations;
 using UnityEngine;
 
 namespace _Members.NKY.Scripts.Enemy
@@ -11,8 +11,6 @@ namespace _Members.NKY.Scripts.Enemy
     {
         [Foldout("Visual")] 
         public Sprite enemySprite;
-        [Foldout("Visual")] 
-        public AnimatorController enemyAnim;
         
         [Foldout("Types")] 
         public EnemyJobType enemyType;
@@ -38,6 +36,10 @@ namespace _Members.NKY.Scripts.Enemy
         
         [ShowIf("isElite"), Foldout("Skills")]
         public SkillDataSO skillData;
+        
+        [ShowIf("isElite"), Foldout("Skills")]
+        public PlayerSkills playerSkillPrefab;
+        
         
             
         [Foldout("AI")] 

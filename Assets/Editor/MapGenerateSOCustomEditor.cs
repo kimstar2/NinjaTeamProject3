@@ -28,6 +28,7 @@ namespace _Members.KDH.Scripts.Map
             }
             else
             {
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("bossMap"));
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("boss"));
             }
 

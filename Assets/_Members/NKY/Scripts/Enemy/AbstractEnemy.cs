@@ -7,11 +7,12 @@ using _Members.KJY._01.Scripts.Stat;
 using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.PJH._01.Script;
 using _TevLib.FeedbackSystem;
+using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
+using DG.Tweening;
 using MoreMountains.Feedbacks;
 using Unity.Behavior;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace _Members.NKY.Scripts.Enemy
 {
@@ -23,6 +24,8 @@ namespace _Members.NKY.Scripts.Enemy
         
         [field: SerializeField] public PoolItemSO Item { get; private set; }
         public GameObject GameObject => gameObject;
+        
+        public SpriteRenderer Sr { get; private set; }
         
         
         public AgentStats StatsCompo { get; private set; }
@@ -52,6 +55,8 @@ namespace _Members.NKY.Scripts.Enemy
             WeaponCompo = GetModule<AgentWeaponHandler>();
             AgentGraphCompo = GetComponent<BehaviorGraphAgent>();
             FeedbackCompo = GetComponentInChildren<FeedbackPlayer>();
+            Sr = GetComponentInChildren<SpriteRenderer>();
+            
             if (EnemyData.isElite)
             {
                 SkillCompo =  GetModule<SkillModule>();
@@ -114,6 +119,15 @@ namespace _Members.NKY.Scripts.Enemy
             HitBox.HitboxCollider.enabled = false;
             GhostCompo.ChangeData(EnemyData);
             GhostCompo.SpawnGhost();
+            
+            Sequence seq =  DOTween.Sequence();
+
+            seq.Append(Sr.DOFade(0, 0.8f));
+            seq.AppendCallback(() =>
+            {
+                IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+                pool?.Push(this);
+            });
         }
 
         protected virtual void Update()

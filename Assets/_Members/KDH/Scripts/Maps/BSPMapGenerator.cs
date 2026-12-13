@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
 {
-    public class BSPMapGenerator : MonoBehaviour // BSP로 어떻게 유니티에 적용하는 지에 대해 물어봄
+    public class BSPMapGenerator : MonoBehaviour
     {
         [Header("Generate Settings")]
         private int _minNodeSize;

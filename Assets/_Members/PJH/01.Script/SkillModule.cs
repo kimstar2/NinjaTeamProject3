@@ -17,9 +17,9 @@ namespace _Members.PJH._01.Script
     public class SkillModule : MonoModule 
     {
         
-        [SerializeField] private SkillDataSO skillData;
+        [field:SerializeField] public SkillDataSO SkillData { get; private set; }
         private IPoolingService _poolService;
-        public bool CanUseSkill => currentTime >= lastSkillTime + skillData.coolTime;
+        public bool CanUseSkill => currentTime >= lastSkillTime + SkillData.coolTime;
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
@@ -31,19 +31,20 @@ namespace _Members.PJH._01.Script
         
 
         private bool UsesHomingBurst =>
-            skillData != null &&
-            skillData.skillPoolItem != null &&
-            skillData.skillPoolItem.prefab != null &&
-            skillData.skillPoolItem.prefab.TryGetComponent<HomingBurstSkill>(out _);
+            SkillData != null &&
+            SkillData.skillPoolItem != null &&
+            SkillData.skillPoolItem.prefab != null &&
+            SkillData.skillPoolItem.prefab.TryGetComponent<HomingBurstSkill>(out _);
 
         private void Start()
         {
             _poolService = ServiceLocator.GetService<IPoolingService>();
+            lastSkillTime = Time.time;
         }
 
         public void Init(SkillDataSO data)
         {
-            skillData = data;
+            SkillData = data;
         }
 
         private void Update()
@@ -90,8 +91,15 @@ namespace _Members.PJH._01.Script
 
         public async UniTask SkillAsync(CancellationToken token)
         {
-            if(!CanUseSkill || IsUsingSkill || token.IsCancellationRequested ||
-               !TryPrepareCast(allowSceneTarget: false, out var skills)) return;
+            if (!CanUseSkill || IsUsingSkill || token.IsCancellationRequested) return;
+
+            lastSkillTime = Time.time; // 준비에 실패해도 바로 재시도하지 않음
+
+            if (!TryPrepareCast(allowSceneTarget: false, out var skills))
+            {
+                Debug.LogWarning($"[{name}] 스킬 준비 실패: {SkillData.name}", this);
+                return;
+            }
 
             OnStartSkill?.Invoke();
             IsUsingSkill = true;
@@ -128,12 +136,12 @@ namespace _Members.PJH._01.Script
             skills = null;
             GameObject target = FindSkillTarget();
 
-            if (skillData.spawnPattern == SpawnPattern.CasterPosition)
+            if (SkillData.spawnPattern == SpawnPattern.CasterPosition)
             {
-                if (skillData.skillPoolItem != null &&
-                    skillData.skillPoolItem.prefab != null &&
-                    skillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var projectilePrefab) &&
-                    (skillData.projectileCount > 1 || projectilePrefab.UseScenePoolFallback))
+                if (SkillData.skillPoolItem != null &&
+                    SkillData.skillPoolItem.prefab != null &&
+                    SkillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var projectilePrefab) &&
+                    (SkillData.projectileCount > 1 || projectilePrefab.UseScenePoolFallback))
                 {
                     if (target == null && allowSceneTarget)
                         target = FindPlayerInScene();
@@ -147,7 +155,7 @@ namespace _Members.PJH._01.Script
 
                 if (first is ProjectileSkill projectile && target != null)
                 {
-                    projectile.AimAt(target.transform, 0f, skillData.trackTargetDuringCast);
+                    projectile.AimAt(target.transform, 0f, SkillData.trackTargetDuringCast);
                 }
                 else if (first is HomingBurstSkill burst && !burst.TrySetTarget(target))
                 {
@@ -164,7 +172,7 @@ namespace _Members.PJH._01.Script
 
             Vector3 center = target.transform.position;
             float angle = Random.Range(0, Mathf.PI * 2);
-            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * skillData.targetOffset;
+            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * SkillData.targetOffset;
 
             AbstractSkill left = SpawnSkillAt(center + offset);
             if (left == null)
@@ -192,8 +200,8 @@ namespace _Members.PJH._01.Script
             if (aim.sqrMagnitude <= Mathf.Epsilon)
                 return false;
 
-            int count = Mathf.Clamp(skillData.projectileCount, 1, 32);
-            float halfAngle = Mathf.Clamp(skillData.projectileSpreadAngle, 0f, 180f) * 0.5f;
+            int count = Mathf.Clamp(SkillData.projectileCount, 1, 32);
+            float halfAngle = Mathf.Clamp(SkillData.projectileSpreadAngle, 0f, 180f) * 0.5f;
             var shots = new AbstractSkill[count];
             for (int i = 0; i < count; i++)
             {
@@ -208,7 +216,7 @@ namespace _Members.PJH._01.Script
                 }
 
                 float offset = count == 1 ? 0f : Mathf.Lerp(-halfAngle, halfAngle, (float)i / (count - 1));
-                projectile.AimAt(target.transform, offset, skillData.trackTargetDuringCast);
+                projectile.AimAt(target.transform, offset, SkillData.trackTargetDuringCast);
                 
                 if(i == (count - 1) / 2 && knockBack != null)
                     projectile.SetLaunchCallBack(PlayGun);
@@ -236,16 +244,16 @@ namespace _Members.PJH._01.Script
 
         private AbstractSkill SpawnSkillAt(Vector3 position)
         {
-            if (skillData.skillPoolItem == null) return null;
+            if (SkillData.skillPoolItem == null) return null;
             
-            IPoolable item = _poolService?.Pop(skillData.skillPoolItem);
-            if (item == null && skillData.skillPoolItem.prefab != null &&
+            IPoolable item = _poolService?.Pop(SkillData.skillPoolItem);
+            if (item == null && SkillData.skillPoolItem.prefab != null &&
                 (UsesHomingBurst ||
-                 (skillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var prefab) &&
+                 (SkillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var prefab) &&
                   prefab.UseScenePoolFallback)))
             {
                 item = HomingBurstSkill.RentLocal(
-                    skillData.skillPoolItem, gameObject.scene, skillData.skillPoolItem.count, out var pool);
+                    SkillData.skillPoolItem, gameObject.scene, SkillData.skillPoolItem.count, out var pool);
                 if (item is HomingBurstSkill burst)
                     burst.SetLocalCastPool(pool);
                 else if (item is ProjectileSkill projectile)
@@ -255,6 +263,9 @@ namespace _Members.PJH._01.Script
             if (item is AbstractSkill skill)
             {
                 skill.transform.position = position;
+                
+                if(skill is ProjectileSkill)
+                    skill.SetCastSkillData(SkillData);
                 return skill;
             }
             
