@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46bc8e911a8b61540a2af6b08dd44c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.EnemyGenerator
+  enemyPrefab: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
 --- !u!1 &810197876826364454
 GameObject:
   m_ObjectHideFlags: 0

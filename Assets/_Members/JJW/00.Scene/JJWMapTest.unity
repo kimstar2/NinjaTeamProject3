@@ -517,6 +517,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 753117307}
     m_Modifications:
+    - target: {fileID: 2439713144587735652, guid: 80625630ef78a9e4e89034030f9e1cd6, type: 3}
+      propertyPath: duration
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2439713144587735652, guid: 80625630ef78a9e4e89034030f9e1cd6, type: 3}
+      propertyPath: maxTargets
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2439713144587735652, guid: 80625630ef78a9e4e89034030f9e1cd6, type: 3}
+      propertyPath: bonusDamage
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3801562733685926448, guid: 80625630ef78a9e4e89034030f9e1cd6, type: 3}
       propertyPath: m_Name
       value: StaticChain
@@ -1318,9 +1330,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: NovaBurst
       objectReference: {fileID: 0}
+    - target: {fileID: 1447816816473158747, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1447816816473158747, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2094315539356472333, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
       propertyPath: damage
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2365638865228999845, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2365638865228999845, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443445515094399653, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443445515094399653, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623929796517737495, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623929796517737495, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7349290470283361997, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
       propertyPath: m_LocalPosition.x

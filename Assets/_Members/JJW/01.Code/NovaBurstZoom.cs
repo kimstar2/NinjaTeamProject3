@@ -7,7 +7,9 @@ namespace _Members.JJW._01.Code
     [DisallowMultipleComponent]
     public sealed class NovaBurstZoom : CinemachineExtension
     {
+        private const float RecoveryTime = 0.16f;
         private NovaBurst _source;
+        private bool _recovering;
         private float _startTime;
         private float _duration;
         private float _amount;
@@ -26,15 +28,23 @@ namespace _Members.JJW._01.Code
                 zoom = cam.gameObject.AddComponent<NovaBurstZoom>();
 
             zoom._source = source;
+            zoom._recovering = false;
             zoom._startTime = Time.time;
             zoom._duration = duration;
             zoom._amount = amount;
             return zoom;
         }
 
-        public void End(NovaBurst source)
+        public void End(NovaBurst source, bool detonated)
         {
-            if (_source == source) _source = null;
+            if (_source != source) return;
+            if (!detonated)
+            {
+                _source = null;
+                return;
+            }
+            _startTime = Time.time;
+            _recovering = true;
         }
 
         protected override void PostPipelineStageCallback(CinemachineVirtualCameraBase vcam,
@@ -42,10 +52,14 @@ namespace _Members.JJW._01.Code
         {
             if (stage != CinemachineCore.Stage.Finalize || _source == null) return;
 
-            // 원본 렌즈는 건드리지 않고 충전 중인 프레임의 카메라 상태에만 적용한다.
-            float t = (Time.time - _startTime) / _duration;
-            if (t < 1f)
-                state.Lens.OrthographicSize *= 1f - Mathf.SmoothStep(0f, _amount, t);
+            // 폭발 직후에만 부드럽게 복귀한다. 장착 해제 시에는 즉시 원래 렌즈를 사용한다.
+            float t = (Time.time - _startTime) / (_recovering ? RecoveryTime : _duration);
+            if (_recovering && t >= 1f)
+            {
+                _source = null;
+                return;
+            }
+            state.Lens.OrthographicSize *= 1f - Mathf.SmoothStep(0f, _amount, _recovering ? 1f - t : t);
         }
     }
 }

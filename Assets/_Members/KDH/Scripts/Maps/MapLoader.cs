@@ -65,6 +65,8 @@ namespace _Members.KDH.Scripts.Map
                 bossUI.ActiveBossUI(true);
                 _pathBaker.MapBake(BossMap.s_groundTile, BossMap.s_wallTile, BossMap.s_obstacleTile);
             }
+
+            _enemyGenerator.DestroyAllGhost();
         }
 
         private void ConnectEnemy()

@@ -6,7 +6,7 @@
         Dagger,
         Razer,
         Rush,
-        JumpKick,
+        Sniper,
         Bite,
         Web
     }

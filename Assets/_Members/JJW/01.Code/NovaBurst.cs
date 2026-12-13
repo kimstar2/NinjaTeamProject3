@@ -19,6 +19,7 @@ namespace _Members.JJW._01.Code
         [SerializeField, Min(0f)] private float cooldown = 3f;
         [SerializeField, Range(0f, 1f)] private float chargeSlowAmount = 0.45f;
         [SerializeField, Range(0f, 0.3f)] private float chargeZoomAmount = 0.1f;
+        [SerializeField] private SkillGuides guides = new();
         [SerializeField] private CircleOverlap area;
         [SerializeField] private NovaBurstFeedback visual;
         [SerializeField] private FeedbackPlayer impact;
@@ -67,11 +68,12 @@ namespace _Members.JJW._01.Code
             if (progress < 1f)
             {
                 visual.ShowCharge(progress);
+                guides.Nova(transform, area.TargetTransform.position, area.Radius, progress);
                 return;
             }
 
             var player = _caster;
-            EndCharge();
+            EndCharge(detonated: true);
             _readyAt = Time.time + cooldown;
             impact.PlayAllFeedback();
             ApplyBurst(player);
@@ -120,8 +122,9 @@ namespace _Members.JJW._01.Code
             }
         }
 
-        private void EndCharge()
+        private void EndCharge(bool detonated = false)
         {
+            guides.Clear();
             _caster = null;
             if (_slow != null)
             {
@@ -129,8 +132,8 @@ namespace _Members.JJW._01.Code
                 _slow = null;
                 _speed = null;
             }
-            if (_zoom != null) _zoom.End(this);
-            _zoom = null;
+            if (_zoom != null) _zoom.End(this, detonated);
+            if (!detonated) _zoom = null;
         }
 
         private void CancelCast()

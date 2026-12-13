@@ -987,66 +987,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
---- !u!1 &1377004681
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1377004683}
-  - component: {fileID: 1377004682}
-  m_Layer: 0
-  m_Name: Sniper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1377004682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1377004681}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6c9b130825c4be4b58a0b5899bf15e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Attack.WeaponSniper
-  <WeaponRenderer>k__BackingField: []
-  onAttackFeedback:
-    m_PersistentCalls:
-      m_Calls: []
-  onHitFeedback:
-    m_PersistentCalls:
-      m_Calls: []
-  waitDuration: 0.5
-  chargeRate: 0.1
-  firePoint: {fileID: 1377004683}
-  bulletPrefab: {fileID: 0}
-  bulletSpeed: 30
-  detectRadius: 10
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 64
---- !u!4 &1377004683
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1377004681}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.14, y: 0.4, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1704540325
 GameObject:
   m_ObjectHideFlags: 0
@@ -1716,6 +1656,14 @@ PrefabInstance:
       propertyPath: agentStats
       value: 
       objectReference: {fileID: 1942813258}
+    - target: {fileID: 7964080026316154258, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7964080026316154258, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8473201162592481840, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 303.99
@@ -1821,6 +1769,10 @@ PrefabInstance:
       propertyPath: managedReferences[2278676351983551049].m_Value
       value: 
       objectReference: {fileID: 85432697}
+    - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
+      propertyPath: <EnemyData>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 0b344a90e0fbf384aa375390887df3c9, type: 2}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.91
@@ -1883,4 +1835,3 @@ SceneRoots:
   - {fileID: 202612133}
   - {fileID: 3490852629146600374}
   - {fileID: 1369026243}
-  - {fileID: 1377004683}
