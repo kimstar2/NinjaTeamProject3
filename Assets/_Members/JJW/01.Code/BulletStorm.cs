@@ -3,6 +3,7 @@ using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _TevLib.ModuleSystem;
 using UnityEngine;
+using BossHealth = _Members.CJY.Scripts.BossHealth;
 
 namespace _Members.JJW._01.Code
 {
@@ -73,6 +74,7 @@ namespace _Members.JJW._01.Code
 
         private void AttackBulletStorm()
         {
+            var sandevistan = GetComponentInParent<SandevistanAbility>();
             attackOverlap.Detect();
 
             for (int i = 0; i < attackOverlap.Count; i++)
@@ -80,7 +82,18 @@ namespace _Members.JJW._01.Code
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
                     DamageData damageData = new DamageData(damage, Vector2.zero);
-                    damageable.ApplyDamage(damageData);
+                    if (sandevistan != null && sandevistan.IsActive)
+                    {
+                        if (damageable.OwnerAgent == null && damageable is not BossHealth) continue;
+                        var target = damageable is BossHealth boss
+                            ? new MissileTarget(boss, attackOverlap.Result[i])
+                            : new MissileTarget(damageable.OwnerAgent);
+                        if (!target.TryHit(damage, Vector2.zero, null, sandevistan)) continue;
+                    }
+                    else
+                    {
+                        damageable.ApplyDamage(damageData);
+                    }
                     _comboStatApplier.ApplyCombo(damageData);
                 }
             }

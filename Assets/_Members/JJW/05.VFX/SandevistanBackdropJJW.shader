@@ -3,14 +3,16 @@ Shader "JJW/Sandevistan Backdrop"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
-        _EffectTint ("Active Tint", Color) = (0.25098, 0.93725, 0.56078, 0.4)
+        _InverseBrightness ("Inverted Background Brightness", Range(0, 1)) = 1
         _EffectAmount ("Effect Amount", Range(0, 1)) = 0
     }
 
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent" }
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        // 원본과 반전된 배경을 섞고, 이후에 그려지는 캐릭터와 UI는 그대로 둔다.
+        Blend OneMinusDstColor OneMinusSrcAlpha
+        ColorMask RGB
         Cull Off
         ZWrite Off
 
@@ -38,7 +40,7 @@ Shader "JJW/Sandevistan Backdrop"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _EffectTint;
+                float _InverseBrightness;
                 float _EffectAmount;
             CBUFFER_END
 
@@ -49,16 +51,15 @@ Shader "JJW/Sandevistan Backdrop"
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
                 Varyings output = CommonUnlitVertex(input);
-                output.color = input.color * unity_SpriteColor * _EffectTint;
-                output.color.a *= saturate(_EffectAmount);
+                output.color.a = input.color.a * unity_SpriteColor.a * saturate(_EffectAmount);
                 return output;
             }
 
             half4 BackdropFragment(Varyings input) : SV_Target
             {
-                half4 tint = input.color;
-                tint.a *= SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a;
-                return tint;
+                half amount = input.color.a * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a;
+                half brightness = amount * _InverseBrightness;
+                return half4(brightness.xxx, amount);
             }
             ENDHLSL
         }

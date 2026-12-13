@@ -19,6 +19,15 @@ namespace _Members.JJW._01.Code
         [SerializeField] private SpriteRenderer body;
         [SerializeField] private SpriteRenderer backdrop;
 
+        [field: Header("산데비스탄 카메라")]
+        [field: SerializeField, Range(0f, 0.3f)] public float StartZoom { get; private set; } = 0.1f;
+        [field: SerializeField, Range(0f, 0.3f)] public float EndZoom { get; private set; } = 0.15f;
+        [field: SerializeField, Min(0f)] public float StartShake { get; private set; } = 0.2f;
+        [field: SerializeField, Min(0f)] public float EndShake { get; private set; } = 0.32f;
+
+        private SandevistanCameraJJW _cameraEffect;
+        private MMF_MapColorJJW _map;
+
         private void Awake()
         {
             ConnectTargets();
@@ -39,6 +48,7 @@ namespace _Members.JJW._01.Code
                 feedbacks.RestoreInitialValues();
             }
             StopEffects();
+            if (_cameraEffect != null) _cameraEffect.Cancel(this);
             ConnectTargets();
             if (feedbacks != null && ability != null && body != null && backdrop != null)
                 feedbacks.Initialization();
@@ -66,15 +76,21 @@ namespace _Members.JJW._01.Code
 
             foreach (MMF_Feedback feedback in feedbacks.FeedbacksList)
             {
-                if (feedback is MMF_SpriteRenderer spriteFeedback
+                // 시네머신에서 줌과 흔들림을 같이 처리한다. FEEL 수신기가 있는 씬에서도 한 번만 흔든다.
+                if (Application.isPlaying && feedback is MMF_CameraShake shake)
+                {
+                    shake.Active = false;
+                }
+                else if (feedback is MMF_SpriteRenderer spriteFeedback
                     && spriteFeedback.BoundSpriteRenderer != body)
                 {
                     spriteFeedback.BoundSpriteRenderer = body;
                     changed = true;
                 }
-                else if (feedback is MMF_MapColorJJW mapFeedback
-                    && mapFeedback.TargetRenderer != backdrop)
+                else if (feedback is MMF_MapColorJJW mapFeedback)
                 {
+                    _map = mapFeedback;
+                    if (mapFeedback.TargetRenderer == backdrop) continue;
                     mapFeedback.TargetRenderer = backdrop;
                     changed = true;
                 }
@@ -120,18 +136,34 @@ namespace _Members.JJW._01.Code
             }
 
             ability.Activate();
+            if (!ability.IsActive) return;
+
+            float duration = trail.EmissionDuration;
+            _map?.Follow(ability, duration);
+            feedbacks.ComputeCachedTotalDuration();
             trail.PlayTrail();
+            _cameraEffect = SandevistanCameraJJW.Begin(this, duration);
         }
 
         public void StopEffects()
         {
+            // FEEL은 완료 시에도 StopEffects를 호출한다. 정상 종료의 줌아웃과 잔상 페이드는 유지한다.
+            bool interrupted = ability != null && ability.IsActive;
             if (ability != null) ability.Deactivate();
-            if (trail != null) trail.StopTrail();
+            _map?.ClearBackdrop();
+            if (interrupted)
+            {
+                if (_cameraEffect != null) _cameraEffect.Cancel(this);
+                if (trail != null) trail.StopTrail();
+            }
         }
 
         private void OnDisable()
         {
-            if (Application.isPlaying) StopEffects();
+            if (!Application.isPlaying) return;
+            StopEffects();
+            if (_cameraEffect != null) _cameraEffect.Cancel(this);
+            if (trail != null) trail.StopTrail();
         }
     }
 
