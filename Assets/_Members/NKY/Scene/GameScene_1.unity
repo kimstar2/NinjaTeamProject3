@@ -1017,6 +1017,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Attack.WeaponSniper
   <WeaponRenderer>k__BackingField: []
+  onAttackFeedback:
+    m_PersistentCalls:
+      m_Calls: []
+  onHitFeedback:
+    m_PersistentCalls:
+      m_Calls: []
   waitDuration: 0.5
   chargeRate: 0.1
   firePoint: {fileID: 1377004683}
@@ -1326,6 +1332,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1499368639307433337, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_fontSize
+      value: 19.9
+      objectReference: {fileID: 0}
     - target: {fileID: 1527763164043121666, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 200
@@ -1381,6 +1391,10 @@ PrefabInstance:
     - target: {fileID: 2648246382373740686, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3213040408423115481, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_fontSize
+      value: 19.9
       objectReference: {fileID: 0}
     - target: {fileID: 3251084112481117335, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: targetStat
@@ -1505,6 +1519,10 @@ PrefabInstance:
     - target: {fileID: 4762755957547317740, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864714115349835496, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_fontSize
+      value: 19.9
       objectReference: {fileID: 0}
     - target: {fileID: 5535850521435697855, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1640,11 +1658,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7196466721843934565, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 59
       objectReference: {fileID: 0}
     - target: {fileID: 7196466721843934565, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 969
       objectReference: {fileID: 0}
     - target: {fileID: 7200916971339221969, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: agentStats
@@ -1698,6 +1716,22 @@ PrefabInstance:
       propertyPath: agentStats
       value: 
       objectReference: {fileID: 1942813258}
+    - target: {fileID: 8473201162592481840, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 303.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473201162592481840, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 197.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473201162592481840, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 136.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473201162592481840, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -83.59
+      objectReference: {fileID: 0}
     - target: {fileID: 8678665253088797784, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
