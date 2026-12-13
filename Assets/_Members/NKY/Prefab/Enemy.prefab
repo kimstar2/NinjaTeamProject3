@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c23b0e4ccc41e8a9c9adf57336f999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.TestEnemy
-  <EnemyData>k__BackingField: {fileID: 11400000, guid: 16bfb5c26b8cbb44c9aea3eb40a6f6a6, type: 2}
+  <EnemyData>k__BackingField: {fileID: 11400000, guid: 9676412202a00aa449c639fb65dbd362, type: 2}
   hitFlash: {fileID: 0}
   stateEvent: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
   <Item>k__BackingField: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
@@ -203,7 +203,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
-  agentRadius: 5
   body: {fileID: 5658266984671285055}
 --- !u!1 &2262585331751361872
 GameObject:
@@ -806,7 +805,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
-  skillData: {fileID: 0}
+  <SkillData>k__BackingField: {fileID: 0}
   knockBack: {fileID: 0}
 --- !u!1001 &363356955836620781
 PrefabInstance:

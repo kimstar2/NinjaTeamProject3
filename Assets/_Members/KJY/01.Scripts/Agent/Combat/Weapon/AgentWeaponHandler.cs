@@ -53,7 +53,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
             weaponGo.gameObject.SetActive(false);
             weaponGo.SetOwner(ModuleOwner);
             weaponGo.SetWeaponData(weaponData);
-            
+
+            if (_weapons.ContainsKey(weaponData.WeaponType)) // 딕셔너리, 키 이름은 코드에 맞게
+                return;
+
             _weapons.Add(weaponData.WeaponType,weaponGo);
         }
 

@@ -1,5 +1,6 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Player;
+using _Members.NKY.Scripts.Enemy;
 using Cysharp.Threading.Tasks;
 using Unity.Behavior;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private float spawnDelay;
         [SerializeField] private int enemyCount;
         [SerializeField] private Transform[] spawner;
+        [SerializeField] private EnemyDataListSo so;
 
         public bool CanSpawn { get; set; }
 
@@ -53,12 +55,18 @@ namespace _Members.KDH.Scripts.Map
 
                         var entity = Instantiate(_mapLoader.CurrentMapData.mapEnemyData.GetRandomEnemy(), spawner[i].position, Quaternion.identity);
                         _mapLoader.EnemyList.EnemyHealthCompos.Add(entity.GetComponentInChildren<HealthCompo>());
-
+                        var testEnemy = entity.GetComponent<AbstractEnemy>();
+                        testEnemy.SetEnemy(GetRandomEnemyData());
                         entity.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
                         targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
                     }
                 }
             }
+        }
+        private EnemyDataSo GetRandomEnemyData()
+        {
+            int index = UnityEngine.Random.Range(0, so.dataList.Count);
+            return so.dataList[index];
         }
     }
 }

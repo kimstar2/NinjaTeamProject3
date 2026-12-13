@@ -13,7 +13,6 @@ namespace _Members.KDH.Scripts.Object
                 if (entity == elevator)
                 {
                     continue;
-
                 }
 
                 Destroy(entity.gameObject);
