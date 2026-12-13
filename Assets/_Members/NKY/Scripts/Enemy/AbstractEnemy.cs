@@ -86,6 +86,8 @@ namespace _Members.NKY.Scripts.Enemy
             {
                 SkillCompo.Init(EnemyData.skillData);
             }
+
+            Sr.sprite = EnemyData.enemySprite;
         }
         
 

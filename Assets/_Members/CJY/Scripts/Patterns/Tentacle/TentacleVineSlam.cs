@@ -1,5 +1,6 @@
 using System.Collections;
 using _Members.CJY.Scripts.Visual;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -13,6 +14,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
         [SerializeField] private float windup = 0.7f;
         [SerializeField] private float interval = 0.35f;
         [SerializeField] private float damageMulti = 1.5f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundClipSO slamSound;
 
         public override IEnumerator Play()
         {
@@ -29,6 +33,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                 yield return WaitHit(windup);
 
                 HitBox(center, size, angles[i], Damage(damageMulti));
+                PlaySfx(slamSound);
                 HitVisual(visual);
                 yield return new WaitForSeconds(interval);
             }
