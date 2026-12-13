@@ -1176,6 +1176,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7800789418321718268, guid: e1e1bff92cddd998743cef74493a700d, type: 3}
+      propertyPath: managedReferences[2278676351983551049].m_Value
+      value: 
+      objectReference: {fileID: 1379000799}
     - target: {fileID: 8407074427676631617, guid: e1e1bff92cddd998743cef74493a700d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.14534
@@ -215001,6 +215005,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+--- !u!1 &1379000799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8364655869833384756, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+  m_PrefabInstance: {fileID: 1379000798}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1484312700
 GameObject:
   m_ObjectHideFlags: 0
@@ -215117,7 +215126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: duration
@@ -215127,6 +215136,10 @@ PrefabInstance:
       propertyPath: knockBack
       value: 
       objectReference: {fileID: 205864541}
+    - target: {fileID: 7800789418321718268, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: managedReferences[2278676351983551049].m_Value
+      value: 
+      objectReference: {fileID: 1379000799}
     - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -215737,7 +215750,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1001 &1337099729786719828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216917,7 +216930,7 @@ MonoBehaviour:
           m_Value0: 17147036390600267239
           m_Value1: 5362676930994536774
         Name: TargetGo
-        m_Value: {fileID: 0}
+        m_Value: {fileID: 1379000799}
     - rid: 2278676351983551050
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -217148,7 +217161,7 @@ MonoBehaviour:
   <EnemyData>k__BackingField: {fileID: 11400000, guid: e21aacc6b399d5b4f9e7d964cd69323a, type: 2}
   hitFlash: {fileID: 392850062}
   stateEvent: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
-  <Item>k__BackingField: {fileID: 0}
+  <Item>k__BackingField: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
 --- !u!114 &8059269991344045399
 MonoBehaviour:
   m_ObjectHideFlags: 0
