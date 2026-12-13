@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace _Members.JJW._01.Code
 {
-    public class EzrealSkill : MonoBehaviour
+    public class EzrealSkill : PlayerSkills
     {
         private PlayerController _playerController;
         [SerializeField] private Rigidbody2D bulletPrefab;
@@ -40,6 +40,14 @@ namespace _Members.JJW._01.Code
             {
                 _availableBullets.Enqueue(CreateBullet());
             }
+        }
+
+        protected override void OnUseSkill()
+        {
+            if (_animator != null)
+                EzrealCharge();
+            else
+                OnEzrealSkill();
         }
 
         public void EzrealCharge()

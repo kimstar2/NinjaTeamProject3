@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace _Members.JJW._01.Code
 {
-    public sealed class IcathianRainJJW : MonoBehaviour
+    public sealed class IcathianRainJJW : PlayerSkills
     {
         [SerializeField] private DetectEnemy detector;
         [SerializeField] private SpriteRenderer leftFire;
@@ -62,7 +62,8 @@ namespace _Members.JJW._01.Code
             transform.rotation = handler != null ? handler.transform.rotation : _caster.transform.rotation;
         }
 
-        // MagicMissile의 MMF Player가 X를 누른 프레임에 호출한다.
+        protected override void OnUseSkill() => TryCast();
+
         public void TryCast()
         {
             if (!isActiveAndEnabled || _targets != null || _caster == null || _caster.IsDead)
@@ -90,7 +91,6 @@ namespace _Members.JJW._01.Code
             leftFire.enabled = rightFire.enabled = true;
         }
 
-        // PlayerController.Update에서 보간된 조준 각도를 양쪽 발사대에 반영한다.
         private void LateUpdate()
         {
             if (_caster == null || _caster.IsDead)
@@ -153,7 +153,6 @@ namespace _Members.JJW._01.Code
         {
             if (_localPool == null)
             {
-                // 공용 풀에 등록된 씬은 기존 풀을 사용한다.
                 var item = _pool?.Pop(missileItem);
                 if (item is IcathianMissileJJW missile)
                     return missile;
@@ -161,11 +160,9 @@ namespace _Members.JJW._01.Code
                 if (item != null)
                 {
                     _pool.Push(item);
-                    Debug.LogError("미사일 풀에 다른 프리팹이 등록되어 있습니다.", this);
                     return null;
                 }
 
-                // 미등록 씬에서도 같은 TevLib 풀을 쓴다. 발사체는 플레이어와 독립적으로 이동한다.
                 _poolRoot = new GameObject("MagicMissile Pool");
                 if (_poolRoot.scene != gameObject.scene)
                     SceneManager.MoveGameObjectToScene(_poolRoot, gameObject.scene);
@@ -206,7 +203,6 @@ namespace _Members.JJW._01.Code
                 muzzle.enabled = true;
                 Transform origin = muzzle.transform;
                 Vector2 outward = left ? -origin.up : origin.up;
-                // 같은 어깨에서 나가는 탄을 앞뒤로 나눠 첫 궤적이 겹치지 않게 한다.
                 int slots = (_targets.Length + 1 - i % 2) / 2;
                 float fan = i / 2 - (slots - 1) * 0.5f;
                 float reach = 2.1f + _wave * 0.45f;

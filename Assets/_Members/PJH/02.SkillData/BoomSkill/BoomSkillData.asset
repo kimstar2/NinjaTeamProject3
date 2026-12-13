@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
+  m_Name: BoomSkillData
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
+  maxRadius: 3
+  skillID: 1004
+  skillName: Boom
+  skillType: 0
+  spawnPattern: 0
+  targetOffset: 1
+  skillDamage: 20
+  coolTime: 2
+  castTime: 2
+  skillAnimHash: {fileID: 11400000, guid: 157b53cb96bf55b47a011755d85d4168, type: 2}
+  skillPoolItem: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
+  onHitEffects: []
