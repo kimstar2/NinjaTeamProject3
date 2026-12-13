@@ -455,6 +455,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8790701904164530434, guid: 4d72ce13d3d11a843a2907d4bb28a2d1, type: 3}
+      propertyPath: m_Size.x
+      value: 0.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 8790701904164530434, guid: 4d72ce13d3d11a843a2907d4bb28a2d1, type: 3}
+      propertyPath: m_Size.y
+      value: 0.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 8790701904164530434, guid: 4d72ce13d3d11a843a2907d4bb28a2d1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 815424164945274260, guid: 84e078694b18dee49973162b03685b4f, type: 3}
+    - target: {fileID: 8790701904164530434, guid: 4d72ce13d3d11a843a2907d4bb28a2d1, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8799361921530985102, guid: 4d72ce13d3d11a843a2907d4bb28a2d1, type: 3}
       propertyPath: bossHpText
       value: 
