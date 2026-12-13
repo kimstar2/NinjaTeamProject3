@@ -16,9 +16,28 @@ namespace _Members.CJY.Scripts.Visual
 
         private RectTransform _trail;
             
-        private void Start()
+        //private void Start()
+        //{
+        //    slider.maxValue = Health.MaxHp;
+        //    slider.value = Health.CurHp;
+        //    CreateTrail();
+
+        //    Health.OnHealthChanged += SetHp;
+        //}
+
+        private void OnDestroy()
         {
-            Health = FindFirstObjectByType<BossHealth>();
+            if (Health != null) Health.OnHealthChanged -= SetHp;
+        }
+        
+        public void ApplySetting(BossHealth hp)
+        {
+            Health = hp;
+
+            if (Health == null)
+            {
+                return;
+            }
 
             slider.maxValue = Health.MaxHp;
             slider.value = Health.CurHp;
@@ -27,11 +46,6 @@ namespace _Members.CJY.Scripts.Visual
             Health.OnHealthChanged += SetHp;
         }
 
-        private void OnDestroy()
-        {
-            if (Health != null) Health.OnHealthChanged -= SetHp;
-        }
-        
         private void CreateTrail()
         {
             RectTransform fill = slider.fillRect;
