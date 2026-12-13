@@ -12,6 +12,7 @@ namespace _Members.JJW._01.Code
         private PlayerController _playerController;
         private SandevistanAbility _sandevistan;
         private bool Frozen => _sandevistan != null && _sandevistan.IsActive;
+        [SerializeField] private SkillGuides guides = new();
         [SerializeField] private Rigidbody2D bulletPrefab;
         [SerializeField] private float speed = 25f;
         [SerializeField] private float lifetime = 4f;
@@ -81,6 +82,7 @@ namespace _Members.JJW._01.Code
 
         private void EndChargeSlow()
         {
+            guides.Clear();
             _isCharging = false;
             if (_chargeSlow == null)
                 return;
@@ -155,6 +157,14 @@ namespace _Members.JJW._01.Code
             Rigidbody2D bullet = Instantiate(bulletPrefab);
             bullet.gameObject.SetActive(false);
             return bullet;
+        }
+
+        private void LateUpdate()
+        {
+            if (!_isCharging || _playerController == null || _animator == null) return;
+            var state = _animator.GetCurrentAnimatorStateInfo(0);
+            guides.Aim(transform, _playerController.AimDirection,
+                spreadAngle, Mathf.Clamp01(state.normalizedTime));
         }
 
         private void FixedUpdate()

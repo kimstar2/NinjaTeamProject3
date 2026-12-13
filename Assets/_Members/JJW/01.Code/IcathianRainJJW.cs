@@ -10,6 +10,7 @@ namespace _Members.JJW._01.Code
 {
     public sealed class IcathianRainJJW : PlayerSkills
     {
+        [SerializeField] private SkillGuides guides = new();
         [SerializeField] private DetectEnemy detector;
         [SerializeField] private SpriteRenderer leftFire;
         [SerializeField] private SpriteRenderer rightFire;
@@ -21,6 +22,7 @@ namespace _Members.JJW._01.Code
         private const int WaveCount = 3;
         private const float FlashDuration = 0.065f;
         private float _flashStart;
+        private float _lockStart;
         private readonly List<IcathianMissileJJW> _flying = new(30);
         private PlayerController _caster;
         private SandevistanAbility _sandevistan;
@@ -86,6 +88,7 @@ namespace _Members.JJW._01.Code
             foreach (var target in _targets)
                 target.TrackDeath();
 
+            _lockStart = Time.time;
             _wave = 0;
             _nextWaveTime = Time.time + chargeTime;
             _flashStart = Time.time;
@@ -118,6 +121,13 @@ namespace _Members.JJW._01.Code
                 _wave++;
                 _nextWaveTime = Time.time + waveInterval;
             }
+
+            // 발사 초반에만 실제로 선택된 적을 표시한다. 정지 중에도 표시는 사라진다.
+            float lockProgress = (Time.time - _lockStart) / (chargeTime + 0.38f);
+            if (lockProgress < 1f)
+                guides.Lock(transform, _targets, lockProgress);
+            else
+                guides.Clear();
 
             UpdateFlash();
             bool frozen = _sandevistan != null && _sandevistan.IsActive;
@@ -242,6 +252,7 @@ namespace _Members.JJW._01.Code
 
         private void EndCast()
         {
+            guides.Clear();
             if (_targets == null)
                 return;
 

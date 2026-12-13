@@ -90,7 +90,9 @@ Shader "JJW/Static Discharge"
                 half3 art = sprite.rgb + _CoreColor.rgb * (flash * 0.42h * _PulseStrength);
                 // 적의 색과 가산광이 겹쳐 번개의 심까지 하얗게 뜨지 않게 한다.
                 half opacity = saturate(_LightStrength * (halo * fade + 0.35h * flash));
-                return half4(lerp(light, art, sprite.a), lerp(opacity, 1.0h, sprite.a));
+                // 적 가운데의 실루엣과 체력바를 남기고 바깥쪽 전기 파동을 강조한다.
+                half visibility = lerp(0.48h, 0.93h, smoothstep(0.24, 0.76, r));
+                return half4(lerp(light, art, sprite.a), lerp(opacity, 1.0h, sprite.a)) * visibility;
             }
 
             half4 Bolt(float2 uv, float age)
@@ -99,8 +101,8 @@ Shader "JJW/Static Discharge"
                 float edge = abs(side) / _LineRatio;
                 float feather = clamp(fwidth(uv.y) / _LineRatio, 0.001, 0.27);
                 float pulse = 1.0 - smoothstep(0.0, 0.23, abs(uv.x - age / 0.105));
-                float fade = 1.0 - smoothstep(0.084, 0.14, age);
-                float ratio = lerp(_CoreRatio, 0.94, pulse * _PulseStrength);
+                float fade = 1.0 - smoothstep(0.072, 0.14, age);
+                float ratio = lerp(_CoreRatio, 0.83, pulse * _PulseStrength);
                 float rim = smoothstep(ratio - feather, ratio + feather, edge);
                 half3 bolt = lerp(_CoreColor.rgb, _GlowColor.rgb, rim);
                 bolt *= 1.0 + 0.48 * pulse * _PulseStrength;

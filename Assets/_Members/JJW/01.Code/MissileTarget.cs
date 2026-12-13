@@ -15,6 +15,7 @@ namespace _Members.JJW._01.Code
 
         public Transform Root { get; }
         public Vector2 Center => _collider.bounds.center;
+        public Vector2 Extents => _collider.bounds.extents;
         public bool IsAlive
         {
             get

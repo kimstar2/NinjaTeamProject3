@@ -24,7 +24,7 @@ namespace _Members.JJW._01.Code
         public float EmissionDuration => Mathf.Max(0.1f, emissionDuration);
         public SpriteRenderer SourceRenderer => source;
 
-        private readonly List<SpriteRenderer> _images = new();
+        private readonly List<(SpriteRenderer Renderer, float Created)> _images = new();
         private readonly Dictionary<SpriteRenderer, Pose> _weaponPoses = new();
         private PlayerController _playerController;
         private AbstractWeapon _weapon;
@@ -32,7 +32,7 @@ namespace _Members.JJW._01.Code
         private float _emissionRemaining;
         private float _spawnTimer;
         private float _weaponTimer;
-        private int _nextIndex;
+        private int _activeCount;
         private float _activeSpawnInterval;
         private float _fadeDuration;
         private Vector3 _lastPosition;
@@ -50,7 +50,7 @@ namespace _Members.JJW._01.Code
         private int GetRequiredPoolSize()
         {
             float interval = Mathf.Max(0.01f, spawnInterval);
-            return Mathf.Max(poolSize, Mathf.CeilToInt(EmissionDuration / interval) + 1);
+            return Mathf.Max(poolSize, Mathf.CeilToInt(Mathf.Min(EmissionDuration, lifetime) / interval) + 1);
         }
 
         private void EnsurePoolCapacity(int count)
@@ -61,7 +61,7 @@ namespace _Members.JJW._01.Code
                 part.transform.SetParent(_poolRoot, false);
                 SpriteRenderer copy = part.AddComponent<SpriteRenderer>();
                 copy.enabled = false;
-                _images.Add(copy);
+                _images.Add((copy, 0f));
             }
         }
 
@@ -86,25 +86,28 @@ namespace _Members.JJW._01.Code
             float deltaTime = Time.deltaTime;
             if (deltaTime <= 0f) return;
 
-            float previousRemaining = _emissionRemaining;
-            _emissionRemaining -= deltaTime;
-            if (previousRemaining > 0f)
+            // 몸과 무기가 각각 찍힌 시점부터 흐려진다. 살아 있는 잔상만 리스트 앞쪽에 둔다.
+            for (int i = _activeCount - 1; i >= 0; i--)
             {
-                TrySpawnAfterimage(deltaTime);
-                if (_emissionRemaining > 0f) return;
-            }
+                var (part, created) = _images[i];
+                float progress = (Time.time - created) / _fadeDuration;
+                if (progress >= 1f)
+                {
+                    part.enabled = false;
+                    _images[i] = _images[--_activeCount];
+                    _images[_activeCount] = (part, 0f);
+                    continue;
+                }
 
-            float progress = Mathf.Clamp01(-_emissionRemaining / _fadeDuration);
-            float alpha = Mathf.SmoothStep(afterimageOpacity, 0f, progress);
-            for (int i = 0; i < _nextIndex; i++)
-            {
-                SpriteRenderer part = _images[i];
                 Color color = part.color;
-                color.a = alpha;
+                color.a = Mathf.SmoothStep(afterimageOpacity, 0f, progress);
                 part.color = color;
             }
 
-            if (progress >= 1f) StopTrail();
+            if (_emissionRemaining > 0f)
+                TrySpawnAfterimage(deltaTime);
+            _emissionRemaining -= deltaTime;
+            if (_emissionRemaining <= 0f && _activeCount == 0) StopTrail();
         }
 
         private void TrySpawnAfterimage(float deltaTime)
@@ -161,8 +164,9 @@ namespace _Members.JJW._01.Code
 
         private void SpawnAfterimage(SpriteRenderer original)
         {
-            EnsurePoolCapacity(_nextIndex + 1);
-            SpriteRenderer copy = _images[_nextIndex++];
+            EnsurePoolCapacity(_activeCount + 1);
+            SpriteRenderer copy = _images[_activeCount].Renderer;
+            _images[_activeCount++] = (copy, Time.time);
 
             copy.sprite = original.sprite;
             copy.sharedMaterial = afterimageMaterial != null ? afterimageMaterial : original.sharedMaterial;
@@ -186,11 +190,11 @@ namespace _Members.JJW._01.Code
             _hasLastPosition = false;
             _weapon = null;
             _weaponPoses.Clear();
-            for (int i = 0; i < _nextIndex; i++)
+            for (int i = 0; i < _activeCount; i++)
             {
-                if (_images[i] != null) _images[i].enabled = false;
+                if (_images[i].Renderer != null) _images[i].Renderer.enabled = false;
             }
-            _nextIndex = 0;
+            _activeCount = 0;
         }
 
         private void OnDisable()

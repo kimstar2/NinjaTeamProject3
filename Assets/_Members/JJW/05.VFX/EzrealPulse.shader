@@ -167,7 +167,9 @@ Shader "JJW/Ezreal Pulse"
                 }
 
                 half3 rgb = lerp(_LightColor.rgb * light, color, sprite.a);
-                return half4(rgb * input.color.rgb * input.color.a, sprite.a * input.color.a);
+                // 겹쳐 날아가는 세 장의 칼날은 외곽광을 살리고 몸체의 가림만 줄인다.
+                half opacity = _Pattern > 0.5 ? 0.84h : 0.77h;
+                return half4(rgb * input.color.rgb, sprite.a) * (input.color.a * opacity);
             }
             ENDHLSL
         }

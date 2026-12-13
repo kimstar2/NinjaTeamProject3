@@ -112,7 +112,9 @@ Shader "JJW/Icathian Light"
                 half3 glow = lerp(_LightColor.rgb, _HotColor.rgb, hot) * opacity;
                 half3 rgb = lerp(glow, sprite.rgb, sprite.a);
                 half alpha = lerp(opacity, 1.0h, sprite.a);
-                return half4(rgb * input.color.rgb * input.color.a, alpha * input.color.a);
+                // 연속으로 맞아도 표적의 중심을 덮지 않도록 폭발의 외곽만 선명하게 유지한다.
+                half opacityScale = input.phase < 0.0 ? 1.0h : lerp(0.22h, 0.79h, smoothstep(0.0, 0.42, r2));
+                return half4(rgb * input.color.rgb, alpha) * (input.color.a * opacityScale);
             }
             ENDHLSL
         }
