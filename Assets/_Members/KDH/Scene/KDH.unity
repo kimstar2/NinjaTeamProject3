@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &82735853 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2694696792242736710, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+  m_PrefabInstance: {fileID: 1071305136}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &286564482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 66765427669778114, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
@@ -128,6 +133,11 @@ Transform:
 Tilemap:
   m_CorrespondingSourceObject: {fileID: 2278066388179804236, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
   m_PrefabInstance: {fileID: 2056465878}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &493087992 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8430636049290978582, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+  m_PrefabInstance: {fileID: 1071305136}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &503226395
 GameObject:
@@ -194,6 +204,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 798392359366120459, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: nearRadius
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 798392359366120459, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: viewRadius
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 1449492653421648295, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -561,35 +579,35 @@ PrefabInstance:
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[0].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[1].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[2].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[3].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[4].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 493087992}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[5].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[6].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 493087992}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[7].parentTrm
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 82735853}
     - target: {fileID: 6865606637778721465, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Constraints
       value: 4
@@ -617,6 +635,10 @@ PrefabInstance:
     - target: {fileID: 7292855774481479866, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601114016471857899, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: m_RendererIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8755825255482191870, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_AnchorMax.y
