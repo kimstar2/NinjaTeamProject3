@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using NUnit.Framework;
+using UnityEngine;
 
 namespace _Members.KDH.Scripts.Map
 {
@@ -14,7 +15,18 @@ namespace _Members.KDH.Scripts.Map
                 return;
             }
 
-            Instantiate(mapData.bossMap, transform.position, Quaternion.identity);
+            DestroyAnother();
+            Instantiate(mapData.bossMap, bossMapSpawner);
+        }
+
+        private void DestroyAnother()
+        {
+            int count = bossMapSpawner.childCount;
+
+            for (int i = 0; i < count; i++)
+            {
+                Destroy(bossMapSpawner.GetChild(i).gameObject);
+            }
         }
     }
 }

@@ -24,7 +24,7 @@ MonoBehaviour:
   bossMap: {fileID: 7107757033880212773, guid: 0a9a56172fb28334199012bc53e069e9, type: 3}
   seed: 0
   useRandomSeed: 1
-  boss: {fileID: 5197469665318707772, guid: c8d61c11da784774c85de3083c6d54e3, type: 3}
+  boss: {fileID: 2470482713739345491, guid: be54c4785fdcdd3459acd4e8a23e5fe2, type: 3}
   mapTileData: {fileID: 11400000, guid: 13d09565ef08ced4db574490698454ac, type: 2}
   mapEnemyData: {fileID: 11400000, guid: ac6597dd65ef614429ce703b172ec407, type: 2}
   mapObstacleData: {fileID: 11400000, guid: d33abb5ef804672489ef944b7f4b8515, type: 2}
