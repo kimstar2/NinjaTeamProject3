@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace _TevLib.ServiceLocatorSystem.AudioService
 {
+    [DefaultExecutionOrder(-1000)]
     public class AudioService : MonoBehaviour , IAudioService
     {
         [SerializeField] private SoundPlayer soundPlayerPrefab;

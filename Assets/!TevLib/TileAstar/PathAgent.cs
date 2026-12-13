@@ -122,6 +122,7 @@ namespace _TevLib.TileAstar
 
             if (foundNode == null)
                 return (resultPoints, false);
+            
 
             List<AstarNode> rawPath = new List<AstarNode>();
             AstarNode trace = foundNode;
@@ -131,21 +132,9 @@ namespace _TevLib.TileAstar
                 trace = trace.parentNode;
             }
             rawPath.Reverse();
-
-            for (int i = 1; i < rawPath.Count - 1; i++)
-            {
-                Vector3Int beforeDir = rawPath[i].cellPosition - rawPath[i - 1].cellPosition;
-                Vector3Int nextDir = rawPath[i + 1].cellPosition - rawPath[i].cellPosition;
-                if (beforeDir != nextDir)
-                {
-                    resultPoints.Add(rawPath[i].worldPosition);
-                }
-            }
-
-            if (rawPath.Count > 0)
-            {
-                resultPoints.Add(rawPath[^1].worldPosition);
-            }
+            
+            foreach (AstarNode node in rawPath)
+                resultPoints.Add(node.worldPosition);
 
             return (resultPoints, true);
         }
@@ -180,8 +169,6 @@ namespace _TevLib.TileAstar
                     HasPath = true;
                     IsPathStale = false;
                     _lastDestination = destination;
-                    LogPath("직선", pointArr); // 첫 번째 (직선 이동)
-                    LogPath("A*", pointArr);
                     return pointArr.Count;
                 }
 
@@ -201,15 +188,30 @@ namespace _TevLib.TileAstar
                 if (isSuccess && waypoints.Count > 0)
                 {
                     pointArr.Clear();
+                    Vector2 from = transform.position;
+                    int i = 0;
 
-                    if (mapDataSnapshot.GetNodeIfExist(startPosition, out NodeData startNode)
-                        && !CanMoveStraight(transform.position, waypoints[0], obstacleLayer))
+                    while (i < waypoints.Count)
                     {
-                        pointArr.Add(startNode.worldPosition);
+                        int next = i;
+                        for (int j = waypoints.Count - 1; j > i; j--)
+                        {
+                            if (CanMoveStraight(from, ToPivot(waypoints[j]), obstacleLayer))
+                            {
+                                next = j;
+                                break;
+                            }
+                        }
+
+                        from = ToPivot(waypoints[next]);
+                        pointArr.Add(from);
+                        i = next + 1;
                     }
 
-                    for (int i = 0; i < waypoints.Count; i++)
-                        pointArr.Add(waypoints[i]);
+                    HasPath = true;
+                    IsPathStale = false;
+                    _lastDestination = destination;
+                    return pointArr.Count;
                 }
 
                 HasPath = false;
@@ -220,19 +222,15 @@ namespace _TevLib.TileAstar
             {
                 return 0;
             }
-            catch (Exception ex)
-            {
-                Debug.LogError(ex);
-                HasPath = false;
-                IsPathStale = false;
-                return -1;
-            }
             finally
             {
                 _isCalculating = false;
                 _gate.Release();
             }
         }
+
+        private Vector2 ToPivot(Vector3 point)
+            => (Vector2)point - (Vector2)(body.bounds.center - transform.position);
 
         private bool CanMoveStraight(Vector2 start, Vector2 end, LayerMask obstacleMask)
         {
@@ -242,19 +240,10 @@ namespace _TevLib.TileAstar
                 return true;
 
             Vector2 offset = (Vector2)body.bounds.center - (Vector2)transform.position;
-            
-            RaycastHit2D hit = Physics2D.CircleCast(start, agentRadius, dir / distance, distance, obstacleMask);
-            
-            if (showDebug)
-            {
-                _hasCast = true;
-                _castStart = start + offset;
-                _castEnd = end + offset;
-                _castSize = body.bounds.size;
-                _blocked = hit.collider != null;
-                _hitCenter = hit.centroid;
-            }
-            
+            Vector2 size = body.bounds.size * 0.9f;
+
+            RaycastHit2D hit = Physics2D.BoxCast(start + offset, size, 0f, dir / distance, distance, obstacleMask);
+
             return hit.collider == null;
         }
 
@@ -264,54 +253,7 @@ namespace _TevLib.TileAstar
             _cts?.Dispose();
             _gate.Dispose();
         }
-
-        #region Debug
         
-        [Header("Debug")]
-        [SerializeField] private bool showDebug = true;
-
-        private Vector2 _castStart, _castEnd, _castSize, _hitCenter;
-        private bool _hasCast, _blocked;
-        private readonly List<Vector2> _debugPath = new List<Vector2>();
-
-        private void LogPath(string type, List<Vector2> path)
-        {
-            if (!showDebug) return;
-
-            _debugPath.Clear();
-            _debugPath.Add(transform.position);
-            _debugPath.AddRange(path);
-            Debug.Log($"[Path:{type}] {string.Join(" -> ", _debugPath)}", this);
-        }
-
-        private void OnDrawGizmos()
-        {
-            if (!showDebug) return;
-
-            if (_hasCast)
-            {
-                Gizmos.color = _blocked ? Color.red : Color.green;
-                Gizmos.DrawWireCube(_castStart, _castSize);
-                Gizmos.DrawWireCube(_castEnd, _castSize);
-
-                Vector2 h = _castSize * 0.5f;
-                Vector2[] corners = { new(-h.x, -h.y), new(-h.x, h.y), new(h.x, -h.y), new(h.x, h.y) };
-                foreach (Vector2 c in corners)
-                    Gizmos.DrawLine(_castStart + c, _castEnd + c);
-
-                if (_blocked)
-                {
-                    Gizmos.color = Color.yellow; // 처음 부딪힌 위치
-                    Gizmos.DrawWireCube(_hitCenter, _castSize);
-                }
-            }
-
-            Gizmos.color = Color.cyan;
-            for (int i = 1; i < _debugPath.Count; i++)
-                Gizmos.DrawLine(_debugPath[i - 1], _debugPath[i]);
-        }
-
-        #endregion
         #region Helper method
 
         public static Vector3Int WorldToCell(Vector3 worldPosition)

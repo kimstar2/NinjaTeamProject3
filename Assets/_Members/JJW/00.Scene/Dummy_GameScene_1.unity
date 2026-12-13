@@ -1053,6 +1053,7 @@ GameObject:
   - component: {fileID: 870820217}
   - component: {fileID: 870820216}
   - component: {fileID: 870820218}
+  - component: {fileID: 870820220}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -1092,6 +1093,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &870820220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870820215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dbb41a29b3843ac9cb0942420c5a456, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Utils.Cam.ComboChromaticAberration
+  comboApplier: {fileID: 0}
+  peakIntensity: 0.12
+  killPeakIntensity: 0.4
+  fade:
+    dur: 0.35
+    ease: 6
 --- !u!114 &870820218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2602,6 +2621,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: lensFlare.volume
+      value:
+      objectReference: {fileID: 870820216}
+    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+      propertyPath: chromaticAberration
+      value:
+      objectReference: {fileID: 870820220}
     - target: {fileID: 1332868942694670327, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: subHealthBar
       value: 

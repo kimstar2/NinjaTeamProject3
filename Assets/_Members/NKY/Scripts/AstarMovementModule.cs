@@ -26,6 +26,9 @@ namespace _Members.NKY.Scripts
         private Vector3 nextDir;
         private float _multi = 1f;
         
+        private CancellationTokenSource _followCts;
+        private int _requestId;
+        
 
         public override void Init(ModuleOwner owner)
         {
@@ -49,16 +52,6 @@ namespace _Members.NKY.Scripts
             RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir * (MoveSpeed * _multi) + AddVelocity,
                 acceleration * Time.fixedDeltaTime);
         }
-        
-        public bool CanMoveStraightOnMainThread(Vector2 start, Vector2 end)
-        {
-            Vector2 dir = end - start;
-            float distance = dir.magnitude;
-            if (distance <= 0.001f) return true;
-            
-            RaycastHit2D hit = Physics2D.Raycast(start, dir.normalized, distance, obstacleMask);
-            return hit.collider == null;
-        }
 
         public async UniTask StartTargetMove(GameObject target, CancellationToken token)
         {
@@ -73,44 +66,48 @@ namespace _Members.NKY.Scripts
 
         public async UniTask<bool> StartAstarMove(Vector2 destination, CancellationToken token)
         {
-            List<Vector2> currentPath = new List<Vector2>();
-            Vector3 startPos = RbCompo.position;
-            Vector3 endPos = destination;
-            Vector3Int startCellPos = PathAgent.WorldToCell(startPos);
-            Vector3Int destinationCellPos = PathAgent.WorldToCell(endPos);
-            if (!CanMoveStraightOnMainThread(startPos, endPos))
-            {
-                int cornerCount = await PathCompo.GetPath(
-                    startCellPos,
-                    destinationCellPos,
-                    currentPath,
-                    obstacleMask
-                );
-                
-                if(cornerCount <= 0)
-                    return false;
-            }
-            else
-            {
-                currentPath.Add(destination);
-            }
+            int requestId = ++_requestId;
+            List<Vector2> path = new List<Vector2>();
+
+            int count = await PathCompo.GetPath(
+                PathAgent.WorldToCell(RbCompo.position),
+                PathAgent.WorldToCell(destination),
+                path, obstacleMask);
+
+            if (count <= 0 || requestId != _requestId || token.IsCancellationRequested)
+                return false;
+
+            // 새 경로가 준비된 뒤에 이전 이동 끄기
+            _followCts?.Cancel();
+            _followCts?.Dispose();
+            _followCts = CancellationTokenSource.CreateLinkedTokenSource(token);
+            CancellationToken followToken = _followCts.Token;
 
             followToDest = true;
-            foreach (Vector2 point in currentPath)
+            foreach (Vector2 point in path)
             {
-                currentPoint = point;
-                Vector2 direction = currentPoint - RbCompo.position;
-                SetDirection(direction.normalized);
-                await UniTask.WaitUntil(() => Vector2.Distance(currentPoint, RbCompo.position) <= 0.1f,
-                    cancellationToken: token);
-                StopAstarMove();
-                RbCompo.position = point;
+                while (Vector2.Distance(point, RbCompo.position) > 0.1f)
+                {
+                    SetDirection((point - RbCompo.position).normalized); // 매번 방향 갱신
+                    bool canceled = await UniTask.Yield(PlayerLoopTiming.FixedUpdate, followToken)
+                        .SuppressCancellationThrow();
+                    if (canceled)
+                    {
+                        if (token.IsCancellationRequested) StopAstarMove();
+                        return false;
+                    }
+                }
             }
+
+            SetDirection(Vector2.zero);
+            followToDest = false;
             return true;
         }
 
         public void StopAstarMove()
         {
+            _requestId++;
+            _followCts?.Cancel();
             PathCompo.CancelPath();
             SetDirection(Vector2.zero);
             followToDest = false;
