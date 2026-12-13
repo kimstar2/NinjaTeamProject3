@@ -1,6 +1,7 @@
 using _Members.CJY.Scripts;
 using _Members.CJY.Scripts.Visual;
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace _Members.KDH.Scripts.UI
@@ -11,7 +12,7 @@ namespace _Members.KDH.Scripts.UI
 
         private BossHealth _bossHealth;
         [SerializeField] private BossHpBar bossHpBar;
-
+        [SerializeField] private TextMeshProUGUI bossHPText;
         [SerializeField] private GameObject[] uis;
 
         public event Action onActive;
@@ -23,18 +24,22 @@ namespace _Members.KDH.Scripts.UI
 
         private void Start()
         {
-            ToggleUI();
+            ActiveBossUI(false);
         }
 
-        public void ToggleUI()
+        public void ActiveBossUI(bool active)
         {
             foreach (var ui in s_uis)
             {
-                ui.SetActive(!ui.activeSelf);
+                ui.SetActive(active);
             }
 
             _bossHealth = FindFirstObjectByType<BossHealth>();
-            bossHpBar.ApplySetting(_bossHealth);
+            if (_bossHealth != null)
+            {
+                _bossHealth.BossHpText = bossHPText;
+                bossHpBar.ApplySetting(_bossHealth);
+            }
         }
     }
 }

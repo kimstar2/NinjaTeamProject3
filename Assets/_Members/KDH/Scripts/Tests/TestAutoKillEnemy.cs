@@ -11,6 +11,7 @@ namespace _Members.KDH.Scripts
         [SerializeField] private ElevatorGenerator elevatorGenerator;
         [SerializeField] private BSPMapGenerator mapGenerator;
         [SerializeField] private EnemyList enemyList;
+        [SerializeField] private MapLoader mapLoader;
 
         private void Update()
         {
@@ -26,7 +27,7 @@ namespace _Members.KDH.Scripts
             {
                 elevatorGenerator.GetEnemyList(enemyList);
                 elevatorGenerator.GetNode(mapGenerator.GetNearestNode());
-                elevatorGenerator.SpawnElevator();
+                elevatorGenerator.SpawnElevator(mapLoader.CurrentMapData.mapType);
             }
         }
     }

@@ -1,3 +1,4 @@
+using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Player;
 using Cysharp.Threading.Tasks;
 using Unity.Behavior;
@@ -13,15 +14,18 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private int enemyCount;
         [SerializeField] private Transform[] spawner;
 
+        public bool CanSpawn { get; set; }
+
         private void Start()
         {
             _mapLoader = transform.root.GetComponentInChildren<MapLoader>();
+            CanSpawn = true;
             StartEnemyWave().Forget();
         }
 
         private async UniTaskVoid StartEnemyWave()
         {
-            while (true) // 보스 생존 유무에 따라 소환하게 변경해야 함
+            while (CanSpawn)
             {
                 await SpawnEnemyAsync();
                 await UniTask.WaitForSeconds(waveDelay);
@@ -37,7 +41,7 @@ namespace _Members.KDH.Scripts.Map
 
         private async UniTask SpawnEnemyAsync()
         {
-            while (true) // 보스 생존 유무에 따라 소환하게 변경해야 함
+            while (CanSpawn)
             {
                 for (int i = 0; i < enemyCount; i++)
                 {
@@ -45,7 +49,10 @@ namespace _Members.KDH.Scripts.Map
 
                     for (int j = 0; j < spawner.Length; j++)
                     {
+                        if (!CanSpawn) return;
+
                         var entity = Instantiate(_mapLoader.CurrentMapData.mapEnemyData.GetRandomEnemy(), spawner[i].position, Quaternion.identity);
+                        _mapLoader.EnemyList.EnemyHealthCompos.Add(entity.GetComponentInChildren<HealthCompo>());
 
                         entity.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
                         targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
