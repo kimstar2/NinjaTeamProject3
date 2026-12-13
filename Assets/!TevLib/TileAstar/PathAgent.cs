@@ -20,6 +20,7 @@ namespace _TevLib.TileAstar
         public bool PathPending => _isCalculating;
         public bool HasPath { get; private set; }
         public bool IsPathStale { get; private set; }
+        public Vector2 Center => body.bounds.center;
         
         private void Awake()
         {
@@ -161,11 +162,13 @@ namespace _TevLib.TileAstar
                 // 메인 스레드에서 먼저 최종 목적지까지 직선 이동 가능 여부 확인
                 Vector2 startWorld = transform.position;
 
-                if (bakedData.GetNodeIfExist(destination, out NodeData destNode)
-                    && CanMoveStraight(startWorld, destNode.worldPosition, obstacleLayer))
+                Vector2 destCenter = new Vector2(destination.x + 0.5f, destination.y + 0.5f);
+                Vector2 destPivot = ToPivot(destCenter);
+                
+                if (CanMoveStraight(startWorld, destPivot, obstacleLayer))
                 {
                     pointArr.Clear();
-                    pointArr.Add(destNode.worldPosition); // 타일 중앙
+                    pointArr.Add(destPivot);
                     HasPath = true;
                     IsPathStale = false;
                     _lastDestination = destination;

@@ -58,7 +58,10 @@ namespace _Members.NKY.Scripts
             while (token.IsCancellationRequested == false && target != null)
             {
                 token.ThrowIfCancellationRequested();
-                StartAstarMove(target.transform.position, token).Forget();
+                Vector2 targetPos = target.TryGetComponent(out Collider2D col)
+                    ? (Vector2)col.bounds.center
+                    : (Vector2)target.transform.position;
+                StartAstarMove(targetPos, token).Forget();
                 await UniTask.Delay(100, cancellationToken: token);
             }
         }
@@ -68,10 +71,13 @@ namespace _Members.NKY.Scripts
             int requestId = ++_requestId;
             List<Vector2> path = new List<Vector2>();
 
+            Vector2 destCenter = destination;
             int count = await PathCompo.GetPath(
-                PathAgent.WorldToCell(RbCompo.position),
-                PathAgent.WorldToCell(destination),
+                PathAgent.WorldToCell(PathCompo.Center),
+                PathAgent.WorldToCell(destCenter),
                 path, obstacleMask);
+            Debug.Log($"count={count}, pos={RbCompo.position}, " +
+                      $"first={(count > 0 ? path[0] : Vector2.zero)}, speed={MoveSpeed * _multi}");
 
             if (count <= 0 || requestId != _requestId || token.IsCancellationRequested)
                 return false;
@@ -81,10 +87,16 @@ namespace _Members.NKY.Scripts
             _followCts?.Dispose();
             _followCts = CancellationTokenSource.CreateLinkedTokenSource(token);
             CancellationToken followToken = _followCts.Token;
+            
+            int start = 0;
+            if (path.Count > 1 &&
+                Vector2.Dot(RbCompo.position - path[0], path[1] - path[0]) > 0f)
+                start = 1;
 
             followToDest = true;
-            foreach (Vector2 point in path)
+            for (int i = start; i < path.Count; i++)
             {
+                Vector2 point = path[i];
                 while (Vector2.Distance(point, RbCompo.position) > 0.1f)
                 {
                     SetDirection((point - RbCompo.position).normalized); // 매번 방향 갱신
