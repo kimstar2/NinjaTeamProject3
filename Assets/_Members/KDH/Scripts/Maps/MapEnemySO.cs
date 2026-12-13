@@ -8,5 +8,11 @@ namespace _Members.KDH.Scripts.Map
     {
         [Min(1)] public int spawnLength;
         public List<GameObject> enemies;
+
+        public GameObject GetRandomEnemy()
+        {
+            int index = Random.Range(0, enemies.Count);
+            return enemies[index];
+        }
     }
 }

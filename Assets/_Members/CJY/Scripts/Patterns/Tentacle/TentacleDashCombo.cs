@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
@@ -23,9 +24,13 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             Boss.RenderCompo.PlayAnim(BossAnim.PATTERN4);
 
             yield return DashRoutine(target, false);
+
+            Vector2 spinCenter = BossPos;
+            PatternVisual spinVisual = ShowCircle(spinCenter, spinRadius);
             yield return WaitHit(stepDelay, false);
 
-            HitCircle(BossPos, spinRadius, Damage());
+            HitCircle(spinCenter, spinRadius, Damage());
+            HitVisual(spinVisual);
 
             yield return DashRoutine(target, true);
         }
@@ -40,6 +45,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             Vector2 dir = toTarget.sqrMagnitude > 0.001f ? toTarget.normalized : Vector2.right;
 
             Boss.RenderCompo.Flip(target.position);
+
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            PatternVisual visual = ShowBox(start + dir * (dist * 0.5f), new Vector2(dist, dashWidth), angle);
 
             ResetHits();
             Boss.MoveCompo.Move(dir, dashSpeed);
@@ -64,6 +72,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             }
 
             Boss.MoveCompo.StopMove();
+            HitVisual(visual);
         }
     }
 }

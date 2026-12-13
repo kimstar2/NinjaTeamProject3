@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using _Members.CJY.Scripts.Visual;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.PJH._01.Script.Skill;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns
@@ -15,7 +18,11 @@ namespace _Members.CJY.Scripts.Patterns
         [SerializeField] private bool useGlobalCool = true;
         [SerializeField] private float minRange = 0f;
         [SerializeField] private float maxRange = 99f;
-        
+
+        [Header("Visual")]
+        [SerializeField] private Sprite boxSprite;
+        [SerializeField] private Sprite circleSprite;
+
         public bool UseGlobalCool => useGlobalCool;
 
         protected Boss Boss { get; private set; }
@@ -23,6 +30,7 @@ namespace _Members.CJY.Scripts.Patterns
         protected Vector2 BossPos => Boss.transform.position;
 
         private readonly HashSet<Object> _hitOnce = new();
+        private readonly List<PatternVisual> _visuals = new();
         private float _readyTime;
         private bool _hitSignal;
 
@@ -58,6 +66,7 @@ namespace _Members.CJY.Scripts.Patterns
 
         public void Cancel()
         {
+            ClearVisuals();
             OnCancel();
         }
 
@@ -136,6 +145,45 @@ namespace _Members.CJY.Scripts.Patterns
 
             Rigidbody2D rb = agent.GetComponent<Rigidbody2D>();
             if (rb != null) rb.linearVelocity += force;
+        }
+
+        protected PatternVisual ShowBox(Vector2 center, Vector2 size, float angle)
+        {
+            return ShowVisual(Boss.BoxVisual, center, size, angle, boxSprite);
+        }
+
+        protected PatternVisual ShowCircle(Vector2 center, float radius)
+        {
+            return ShowVisual(Boss.CircleVisual, center, Vector2.one * (radius * 2f), 0f, circleSprite);
+        }
+
+        protected void HitVisual(PatternVisual visual)
+        {
+            if (visual == null) return;
+
+            _visuals.Remove(visual);
+            visual.Hit();
+        }
+
+        private PatternVisual ShowVisual(PoolItemSO item, Vector2 center, Vector2 size, float angle, Sprite sprite)
+        {
+            if (item == null) return null;
+
+            IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+            if (pool?.Pop(item) is not PatternVisual visual) return null;
+
+            visual.Show(center, size, angle, sprite);
+            _visuals.Add(visual);
+            return visual;
+        }
+
+        private void ClearVisuals()
+        {
+            foreach (PatternVisual visual in _visuals)
+            {
+                if (visual != null) visual.Release();
+            }
+            _visuals.Clear();
         }
 
         public void ReceiveHit() => _hitSignal = true;

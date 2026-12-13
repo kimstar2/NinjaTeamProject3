@@ -1035,6 +1035,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Utils.Cam.ComboChromaticAberration
   comboApplier: {fileID: 870820221}
   peakIntensity: 0.12
+  killPeakIntensity: 0.4
   fade:
     dur: 0.35
     ease: 6
@@ -1767,6 +1768,11 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
   m_PrefabInstance: {fileID: 993611488}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1430345758 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5570238668626059552, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+  m_PrefabInstance: {fileID: 1905996159}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1505525865
 GameObject:
@@ -214952,6 +214958,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1293225210}
     m_Modifications:
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[4].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 571a73d917ffa684095761049f9091d5, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[5].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 97aa9b5639d6cf6448cbea65ad6eea2a, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[4].parentTrm
+      value: 
+      objectReference: {fileID: 1430345758}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[5].parentTrm
+      value: 
+      objectReference: {fileID: 1430345758}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: m_Name
       value: PoolService

@@ -17,6 +17,8 @@ public partial class CanUseSkillCondition : Condition
     {
         if(_skillModule == null)
             return false;
+        if(_skillModule.SkillData == null)
+            return false;
         return _skillModule.CanUseSkill && !_skillModule.IsUsingSkill;
     }
 

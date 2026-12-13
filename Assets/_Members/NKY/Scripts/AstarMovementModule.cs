@@ -1,34 +1,29 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.NKY.Scripts.Interface;
 using _TevLib.ModuleSystem;
 using _TevLib.TileAstar;
 using Cysharp.Threading.Tasks;
-using NaughtyAttributes;
 using UnityEngine;
 
 namespace _Members.NKY.Scripts
 {
     public class AstarMovementModule : MonoModule, IAstarMoveable, IVelocityAddable
-    { 
+    {
         [SerializeField] private float acceleration = 40f;
-        [field:SerializeField] public float MoveSpeed { get; private set; }
+        [field: SerializeField] public float MoveSpeed { get; private set; }
         [SerializeField] private LayerMask obstacleMask;
+        [SerializeField] private float forcedRepathInterval = 1f;
+
         public Rigidbody2D RbCompo { get; private set; }
         public Vector2 MoveDir { get; private set; }
         public PathAgent PathCompo { get; private set; }
         public Vector2 AddVelocity { get; private set; }
-        private Vector2 currentPoint;
-        private bool followToDest;
-        private Vector3 nextDir;
+
         private float _multi = 1f;
-        
         private CancellationTokenSource _followCts;
         private int _requestId;
-        
 
         public override void Init(ModuleOwner owner)
         {
@@ -37,30 +32,48 @@ namespace _Members.NKY.Scripts
             PathCompo = owner.GetComponent<PathAgent>();
 
             if (PathCompo == null)
-            {
                 Debug.LogError("Path composer not found");
-            }
 
             if (RbCompo == null)
-            {
                 Debug.LogError("Rb composer not found");
-            }
         }
 
         private void FixedUpdate()
         {
-            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity, MoveDir * (MoveSpeed * _multi) + AddVelocity,
+            RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity,
+                MoveDir * (MoveSpeed * _multi) + AddVelocity,
                 acceleration * Time.fixedDeltaTime);
         }
 
         public async UniTask StartTargetMove(GameObject target, CancellationToken token)
         {
-            while (token.IsCancellationRequested == false && target != null)
+            if (target == null)
+                return;
+
+            target.TryGetComponent(out Collider2D targetBody);
+            Vector3Int lastCell = new Vector3Int(int.MinValue, 0, 0);
+            float nextRepath = 0f;
+            
+            await UniTask.Delay(Random.Range(0, 100), cancellationToken: token);
+            
+            while (target != null)
             {
                 token.ThrowIfCancellationRequested();
-                StartAstarMove(target.transform.position, token).Forget();
+
+                Vector2 targetPos = targetBody != null
+                    ? targetBody.bounds.center
+                    : target.transform.position;
+                Vector3Int cell = PathAgent.WorldToCell(targetPos);
+
+                // 타겟 셀이 바뀌었거나 일정 시간이 지났을 때만 재탐색
+                if (cell != lastCell || Time.time >= nextRepath)
+                {
+                    lastCell = cell;
+                    nextRepath = Time.time + forcedRepathInterval;
+                    StartAstarMove(targetPos, token).Forget();
+                }
+
                 await UniTask.Delay(100, cancellationToken: token);
-                
             }
         }
 
@@ -70,7 +83,7 @@ namespace _Members.NKY.Scripts
             List<Vector2> path = new List<Vector2>();
 
             int count = await PathCompo.GetPath(
-                PathAgent.WorldToCell(RbCompo.position),
+                PathAgent.WorldToCell(PathCompo.Center),
                 PathAgent.WorldToCell(destination),
                 path, obstacleMask);
 
@@ -83,14 +96,15 @@ namespace _Members.NKY.Scripts
             _followCts = CancellationTokenSource.CreateLinkedTokenSource(token);
             CancellationToken followToken = _followCts.Token;
 
-            followToDest = true;
             foreach (Vector2 point in path)
             {
-                while (Vector2.Distance(point, RbCompo.position) > 0.1f)
+                while ((point - RbCompo.position).sqrMagnitude > 0.01f)
                 {
-                    SetDirection((point - RbCompo.position).normalized); // 매번 방향 갱신
+                    SetDirection((point - RbCompo.position).normalized);
+
                     bool canceled = await UniTask.Yield(PlayerLoopTiming.FixedUpdate, followToken)
                         .SuppressCancellationThrow();
+
                     if (canceled)
                     {
                         if (token.IsCancellationRequested) StopAstarMove();
@@ -100,7 +114,6 @@ namespace _Members.NKY.Scripts
             }
 
             SetDirection(Vector2.zero);
-            followToDest = false;
             return true;
         }
 
@@ -110,26 +123,11 @@ namespace _Members.NKY.Scripts
             _followCts?.Cancel();
             PathCompo.CancelPath();
             SetDirection(Vector2.zero);
-            followToDest = false;
-        }
-        
-        public void SetDirection(Vector2 moveDir)
-        {
-            MoveDir = moveDir;
         }
 
-        public void SetMulti(float multi)
-        {
-            _multi = multi;
-        }
-
-        public void SetSpeed(float speed)
-        {
-            MoveSpeed = speed;
-        }
-        public void SetAddVelocity(Vector2 velocity)
-        {
-            AddVelocity = velocity;
-        }
+        public void SetDirection(Vector2 moveDir) => MoveDir = moveDir;
+        public void SetMulti(float multi) => _multi = multi;
+        public void SetSpeed(float speed) => MoveSpeed = speed;
+        public void SetAddVelocity(Vector2 velocity) => AddVelocity = velocity;
     }
 }

@@ -6,7 +6,7 @@ namespace _Members.CJY.Scripts.Visual
 {
     public class BossHpBar : MonoBehaviour
     {
-        [SerializeField] private BossHealth health;
+        [field: SerializeField] public BossHealth Health { get; set; }
         [SerializeField] private Slider slider;
 
         [SerializeField] private float hitTime = 0.15f;
@@ -15,21 +15,37 @@ namespace _Members.CJY.Scripts.Visual
         [SerializeField] private Color trailColor = new(1f, 0.55f, 0.1f);
 
         private RectTransform _trail;
+            
+        //private void Start()
+        //{
+        //    slider.maxValue = Health.MaxHp;
+        //    slider.value = Health.CurHp;
+        //    CreateTrail();
 
-        private void Start()
-        {
-            slider.maxValue = health.MaxHp;
-            slider.value = health.CurHp;
-            CreateTrail();
-
-            health.OnHealthChanged += SetHp;
-        }
+        //    Health.OnHealthChanged += SetHp;
+        //}
 
         private void OnDestroy()
         {
-            if (health != null) health.OnHealthChanged -= SetHp;
+            if (Health != null) Health.OnHealthChanged -= SetHp;
         }
         
+        public void ApplySetting(BossHealth hp)
+        {
+            Health = hp;
+
+            if (Health == null)
+            {
+                return;
+            }
+
+            slider.maxValue = Health.MaxHp;
+            slider.value = Health.CurHp;
+            CreateTrail();
+
+            Health.OnHealthChanged += SetHp;
+        }
+
         private void CreateTrail()
         {
             RectTransform fill = slider.fillRect;
@@ -47,7 +63,7 @@ namespace _Members.CJY.Scripts.Visual
             slider.DOValue(hp, hitTime).SetLink(gameObject);
 
             _trail.DOKill();
-            _trail.DOAnchorMax(new Vector2((float)hp / health.MaxHp, 1f), trailTime)
+            _trail.DOAnchorMax(new Vector2((float)hp / Health.MaxHp, 1f), trailTime)
                 .SetDelay(trailDelay)
                 .SetEase(Ease.OutCubic)
                 .SetLink(gameObject);

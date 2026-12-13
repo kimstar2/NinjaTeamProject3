@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -46,6 +47,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                 if (dir == Vector2.zero) dir = Vector2.down;
                 Vector2 perp = new(-dir.y, dir.x);
 
+                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                PatternVisual visual = ShowBox(start + dir * (distance * 0.5f), new Vector2(distance, width), angle);
+
                 bool judged = false;
                 float prevAlong = 0f;
                 float t = 0f;
@@ -73,6 +77,8 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                     prevAlong = along;
                     yield return null;
                 }
+
+                HitVisual(visual);
                 yield return new WaitForSeconds(interval);
             }
         }

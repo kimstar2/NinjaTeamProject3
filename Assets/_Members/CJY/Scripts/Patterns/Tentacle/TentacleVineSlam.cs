@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -24,9 +25,11 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
                 Vector2 center = target.position;
                 Boss.RenderCompo.PlayAnim(BossAnim.PATTERN1);
+                PatternVisual visual = ShowBox(center, size, angles[i]);
                 yield return WaitHit(windup);
 
                 HitBox(center, size, angles[i], Damage(damageMulti));
+                HitVisual(visual);
                 yield return new WaitForSeconds(interval);
             }
         }
