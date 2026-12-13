@@ -1,37 +1,7 @@
 fileFormatVersion: 2
-guid: 668bedbef84d92c48bad124d8c9964a1
+guid: 162504662d714670af30c898cc16df6c
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 3964950612975916220
-    second: Charge06_0
-  - first:
-      213: 1579979891369584247
-    second: Charge06_1
-  - first:
-      213: 3142538835943831742
-    second: Charge06_2
-  - first:
-      213: 8832799494658309453
-    second: Charge06_3
-  - first:
-      213: -3537751334837042120
-    second: Charge06_4
-  - first:
-      213: 9198478169875179369
-    second: Charge06_5
-  - first:
-      213: 3167041727538074076
-    second: Charge06_6
-  - first:
-      213: 3821429865356684398
-    second: Charge06_7
-  - first:
-      213: 8069251602537918204
-    second: Charge06_8
-  - first:
-      213: -8417883209861408042
-    second: Charge06_9
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -61,10 +31,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 64
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -73,14 +43,14 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -99,23 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 64
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -125,232 +82,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: Charge06_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 11
-        width: 11
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cb495664395560730800000000000000
-      internalID: 3964950612975916220
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_1
-      rect:
-        serializedVersion: 2
-        x: 11
-        y: 53
-        width: 42
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 776285117573de510800000000000000
-      internalID: 1579979891369584247
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_2
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 46
-        width: 6
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb83d41eb6a8c9b20800000000000000
-      internalID: 3142538835943831742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_3
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 21
-        width: 15
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d4dbb5b9758649a70800000000000000
-      internalID: 8832799494658309453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_4
-      rect:
-        serializedVersion: 2
-        x: 53
-        y: 11
-        width: 11
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 834cf5f97e167eec0800000000000000
-      internalID: -3537751334837042120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_5
-      rect:
-        serializedVersion: 2
-        x: 11
-        y: 12
-        width: 34
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 967689de82f87af70800000000000000
-      internalID: 9198478169875179369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_6
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 36
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cd11fb6eba793fb20800000000000000
-      internalID: 3167041727538074076
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_7
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 19
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e6c67aa3732780530800000000000000
-      internalID: 3821429865356684398
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_8
-      rect:
-        serializedVersion: 2
-        x: 11
-        y: 0
-        width: 42
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cfe268c649dbbff60800000000000000
-      internalID: 8069251602537918204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Charge06_9
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 7
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6da5c7b02dbad2b80800000000000000
-      internalID: -8417883209861408042
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 90ab2b3adae34793b30ea687caf30df7
     internalID: 0
     vertices: []
     indices: 
@@ -359,19 +96,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Charge06_0: 3964950612975916220
-      Charge06_1: 1579979891369584247
-      Charge06_2: 3142538835943831742
-      Charge06_3: 8832799494658309453
-      Charge06_4: -3537751334837042120
-      Charge06_5: 9198478169875179369
-      Charge06_6: 3167041727538074076
-      Charge06_7: 3821429865356684398
-      Charge06_8: 8069251602537918204
-      Charge06_9: -8417883209861408042
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
-  assetBundleVariant: 
+  assetBundleVariant:

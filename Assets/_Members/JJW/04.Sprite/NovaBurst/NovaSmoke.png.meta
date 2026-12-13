@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7f095c3eac2bad540a117892177ddf2d
+guid: 64d07153ce827a84c954d64c824e80c7
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -41,6 +41,15 @@ TextureImporter:
   - first:
       213: -1284794657609507871
     second: NovaSmoke_12
+  - first:
+      213: -1328230917539592442
+    second: NovaSmoke_13
+  - first:
+      213: 8125173897149319875
+    second: NovaSmoke_14
+  - first:
+      213: -4926668126372909626
+    second: NovaSmoke_15
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -73,8 +82,8 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
-    aniso: 1
+    filterMode: 0
+    aniso: 0
     mipBias: 0
     wrapU: 1
     wrapV: 1
@@ -93,7 +102,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 0
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -108,10 +117,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 64
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -132,6 +141,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -139,10 +174,10 @@ TextureImporter:
       name: NovaSmoke_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 51
-        width: 8
-        height: 8
+        x: 2
+        y: 49
+        width: 11
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,10 +196,10 @@ TextureImporter:
       name: NovaSmoke_1
       rect:
         serializedVersion: 2
-        x: 20
-        y: 51
-        width: 8
-        height: 9
+        x: 18
+        y: 49
+        width: 12
+        height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,10 +218,10 @@ TextureImporter:
       name: NovaSmoke_2
       rect:
         serializedVersion: 2
-        x: 35
-        y: 50
-        width: 10
-        height: 11
+        x: 32
+        y: 48
+        width: 15
+        height: 13
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,10 +240,10 @@ TextureImporter:
       name: NovaSmoke_3
       rect:
         serializedVersion: 2
-        x: 51
-        y: 50
-        width: 10
-        height: 12
+        x: 48
+        y: 48
+        width: 16
+        height: 14
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -227,10 +262,10 @@ TextureImporter:
       name: NovaSmoke_4
       rect:
         serializedVersion: 2
-        x: 2
-        y: 33
-        width: 12
-        height: 13
+        x: 0
+        y: 32
+        width: 16
+        height: 15
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -249,10 +284,10 @@ TextureImporter:
       name: NovaSmoke_5
       rect:
         serializedVersion: 2
-        x: 17
-        y: 33
-        width: 14
-        height: 14
+        x: 0
+        y: 16
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -271,10 +306,10 @@ TextureImporter:
       name: NovaSmoke_6
       rect:
         serializedVersion: 2
-        x: 33
-        y: 33
-        width: 15
-        height: 14
+        x: 15
+        y: 32
+        width: 17
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -293,10 +328,10 @@ TextureImporter:
       name: NovaSmoke_7
       rect:
         serializedVersion: 2
-        x: 49
-        y: 33
-        width: 15
-        height: 14
+        x: 15
+        y: 16
+        width: 17
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -315,10 +350,10 @@ TextureImporter:
       name: NovaSmoke_8
       rect:
         serializedVersion: 2
-        x: 1
-        y: 18
-        width: 15
-        height: 13
+        x: 27
+        y: 2
+        width: 24
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -337,10 +372,10 @@ TextureImporter:
       name: NovaSmoke_9
       rect:
         serializedVersion: 2
-        x: 2
-        y: 3
-        width: 13
-        height: 11
+        x: 31
+        y: 32
+        width: 17
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -359,10 +394,10 @@ TextureImporter:
       name: NovaSmoke_10
       rect:
         serializedVersion: 2
-        x: 17
-        y: 3
-        width: 15
-        height: 28
+        x: 47
+        y: 32
+        width: 17
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -381,10 +416,10 @@ TextureImporter:
       name: NovaSmoke_11
       rect:
         serializedVersion: 2
-        x: 33
+        x: 47
         y: 3
-        width: 14
-        height: 28
+        width: 17
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -403,10 +438,10 @@ TextureImporter:
       name: NovaSmoke_12
       rect:
         serializedVersion: 2
-        x: 49
-        y: 8
-        width: 14
-        height: 23
+        x: 0
+        y: 4
+        width: 6
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -417,6 +452,72 @@ TextureImporter:
       bones: []
       spriteID: 1eb9dd7e01e7b2ee0800000000000000
       internalID: -1284794657609507871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NovaSmoke_13
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 10
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6078c5c840d219de0800000000000000
+      internalID: -1328230917539592442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NovaSmoke_14
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 0
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca8cd54c9a62c070800000000000000
+      internalID: 8125173897149319875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NovaSmoke_15
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdad411175f0abb0800000000000000
+      internalID: -4926668126372909626
       vertices: []
       indices: 
       edges: []
@@ -440,6 +541,9 @@ TextureImporter:
       NovaSmoke_10: -4367664940656183112
       NovaSmoke_11: -5902987117893276754
       NovaSmoke_12: -1284794657609507871
+      NovaSmoke_13: -1328230917539592442
+      NovaSmoke_14: 8125173897149319875
+      NovaSmoke_15: -4926668126372909626
       NovaSmoke_2: -7805864784782101074
       NovaSmoke_3: -379004937002052194
       NovaSmoke_4: -2159484014593727462
