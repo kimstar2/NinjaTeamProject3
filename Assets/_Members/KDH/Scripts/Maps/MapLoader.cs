@@ -13,6 +13,7 @@ namespace _Members.KDH.Scripts.Map
 
         [Header("Components")]
         [SerializeField] private BSPMapGenerator _mapGenerator;
+        [SerializeField] private BossMapGenerator _bossMapGenerator;
         [SerializeField] private TilemapGenerator _tilemapGenerator;
         [SerializeField] private MapColliderGenerator _colliderGenerator;
         [SerializeField] private MapObstacleGenerator _obstacleGenerator;
@@ -50,7 +51,9 @@ namespace _Members.KDH.Scripts.Map
             }
             else
             {
-
+                _bossMapGenerator.GenerateMap(_defaultMapData);
+                _spawnPointer.PlayerSpawn();
+                _spawnPointer.BossSpawn(_defaultMapData);
             }
         }
 

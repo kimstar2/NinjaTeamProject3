@@ -16,8 +16,8 @@ MonoBehaviour:
   minNodeSize: 15
   mapWidth: 90
   mapHeight: 90
-  mapDepth: 3
-  roadDepth: 4
+  mapDepth: 10
+  roadDepth: 2
   splitMinRatio: 0.3
   minRandomSize: 0.5
   maxRandomSize: 0.8

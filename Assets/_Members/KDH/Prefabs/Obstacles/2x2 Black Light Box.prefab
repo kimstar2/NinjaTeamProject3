@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 6558114880929320950}
   - component: {fileID: 8495266540695850465}
   - component: {fileID: 7882764350420928332}
-  m_Layer: 11
+  m_Layer: 9
   m_Name: 2x2 Black Light Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -190,8 +190,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b00e3211fdcc234797f7e5d0b60ff4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightObstacle
-  randomIntensity: 1
-  isReverseDir: 1
+  randomMaxRange: 30
+  randomMaxIntensity: 0.25
   innerOuterRadius: {x: 180, y: 360}
   colorList:
   - {r: 1, g: 0, b: 0, a: 1}

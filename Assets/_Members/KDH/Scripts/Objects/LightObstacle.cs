@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using System.Collections.Generic;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -9,8 +8,8 @@ namespace _Members.KDH.Scripts.Object
     public class LightObstacle : MonoBehaviour
     {
         private Light2D _lightObj;
-        [SerializeField, Range(1, 4)] private float randomMaxIntensity = 1;
-        [SerializeField] private bool isReverseDir;
+        [SerializeField, Range(1, 50)] private float randomMaxRange = 10;
+        [SerializeField, Range(0, 10)] private float randomMaxIntensity = 1;
         [SerializeField, MinMaxSlider(0f, 360f)] private Vector2 innerOuterRadius = new Vector2(180f, 360f);
         [SerializeField] private List<Color> colorList = new List<Color>();
 
@@ -21,15 +20,20 @@ namespace _Members.KDH.Scripts.Object
 
         private void Start()
         {
-            _lightObj.intensity = GetRangeIntensity();
+            _lightObj.intensity = GetRangeIntensity(randomMaxIntensity);
+            _lightObj.pointLightInnerRadius = randomMaxRange / 2;
+            _lightObj.pointLightOuterRadius = randomMaxRange;
             _lightObj.color = GetRangeColor();
-            if (GetRandomIntZeroToOne() == 0)
+            _lightObj.pointLightInnerAngle = innerOuterRadius.x;
+            _lightObj.pointLightOuterAngle = innerOuterRadius.y;
+
+            if (GetIsRound())
             {
-                _lightObj.pointLightInnerRadius = isReverseDir ? innerOuterRadius.x : innerOuterRadius.y;
+                transform.rotation = Quaternion.identity;
             }
             else
             {
-                _lightObj.pointLightInnerRadius = isReverseDir ? -innerOuterRadius.x : -innerOuterRadius.y;
+                transform.rotation = Quaternion.Euler(0, 0, 180);
             }
         }
 
@@ -40,16 +44,16 @@ namespace _Members.KDH.Scripts.Object
             return colorList[index];
         }
 
-        private float GetRangeIntensity()
+        private float GetRangeIntensity(float value)
         {
-            return Random.Range(0, randomMaxIntensity);
+            return Random.Range(0, value);
         }
 
-        private int GetRandomIntZeroToOne()
+        private bool GetIsRound()
         {
-            int value = Random.Range(0, 1);
+            int value = Random.Range(0, 2);
 
-            return value;
+            return value == 0 ? true : false;
         }
     }
 }

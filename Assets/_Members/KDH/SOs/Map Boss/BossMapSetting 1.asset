@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cdafb6681dacaa45a641933dbf571ff, type: 3}
+  m_Name: BossMapSetting 1
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.MapSettingSO
+  mapType: 1
+  minNodeSize: 15
+  mapWidth: 90
+  mapHeight: 90
+  mapDepth: 10
+  roadDepth: 2
+  splitMinRatio: 0.3
+  minRandomSize: 0.5
+  maxRandomSize: 0.8
+  bossMap: {fileID: 7107757033880212773, guid: 0a9a56172fb28334199012bc53e069e9, type: 3}
+  seed: 0
+  useRandomSeed: 1
+  boss: {fileID: 5197469665318707772, guid: c8d61c11da784774c85de3083c6d54e3, type: 3}
+  mapTileData: {fileID: 11400000, guid: 13d09565ef08ced4db574490698454ac, type: 2}
+  mapEnemyData: {fileID: 11400000, guid: ac6597dd65ef614429ce703b172ec407, type: 2}
+  mapObstacleData: {fileID: 11400000, guid: d33abb5ef804672489ef944b7f4b8515, type: 2}
