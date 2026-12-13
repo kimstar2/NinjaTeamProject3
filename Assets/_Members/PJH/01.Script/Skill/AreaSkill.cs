@@ -14,6 +14,9 @@ namespace _Members.PJH._01.Script.Skill
 {
     public class AreaSkill : AbstractSkill
     {
+            
+        [SerializeField, Min(0f)] private float effectRadius;
+        private Vector3 _prefabScale;
 
         [SerializeField] private float radiusProgress;
         
@@ -25,27 +28,48 @@ namespace _Members.PJH._01.Script.Skill
         private bool _isAttacking;
         private bool hasApplidHit;
 
-        private RangeWarning rangeWarning;
-
 
         protected override void Awake()
         {
             base.Awake();
-            rangeWarning = GetComponentInChildren<RangeWarning>();
-
+            _prefabScale = transform.localScale;
         }
 
+        protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
+        {
+            Vector3 parentScale = warning.parent.lossyScale;
+            float diameter = SkillData.maxRadius * 2f;
+
+            warning.position = hitArea.TargetTransform.position;
+            warning.localScale = new Vector3(
+                diameter / (spriteSize.x * Mathf.Abs(parentScale.x)),
+                diameter / (spriteSize.y * Mathf.Abs(parentScale.y)),
+                1f);
+        }
 
         public override void UseSkill()
         {
-            hasApplidHit = false;
-            CastAfterWarning(CancellationToken.None).Forget();
+            UseSkillAsync(destroyCancellationToken).Forget();
+        }
+
+
+        private void FitEffectToRadius()
+        {
+            if (effectRadius <= 0f) return;
+            
+            float ratio = Mathf.Max(0.0001f, SkillData.maxRadius / effectRadius);
+            
+            transform.localScale = new Vector3(_prefabScale.x * ratio, _prefabScale.y * ratio, _prefabScale.z);
         }
 
         public override async UniTask UseSkillAsync(CancellationToken token)
         {
             hasApplidHit = false;
-            await CastAfterWarning(token);
+            FitEffectToRadius();
+
+            if (!await CastAfterWarning(token))
+                return;
+
             await base.UseSkillAsync(token);
         }
 
@@ -83,73 +107,19 @@ namespace _Members.PJH._01.Script.Skill
                     {
                         if (!hitCollider.Add(hitArea.Result[i])) continue;
                         Vector2 dir = (hitArea.Result[i].transform.position - transform.position).normalized;
-                        player.ApplyDamage(new DamageData(SkillData.skillDamage,dir));
-                        CheckSkillStatusEffect(player);
+                        ApplySkillHit(player, dir);
                     }
                 }
                 await UniTask.NextFrame(ct); 
             }
         }
 
-        private void CheckSkillStatusEffect(IDamageable player)
-        {
-            if (player is Hitbox hitbox && hitbox.OwnerAgent != null)
-            {
-                var statusEffect = hitbox.OwnerAgent.GetModule<StatusEffects>();
+        
 
-                if (statusEffect != null)
-                {
-                    foreach (var effect in SkillData.onHitEffects)
-                    {
-                        if (effect.type == StatusEffectType.Slow)
-                            statusEffect.ApplySlow(effect.slowAmount, effect.duration);
-                    }
-                }
-            }
-        }
-
-
-        private async UniTask CastAfterWarning(CancellationToken token)
-        {
-            float duration = SkillData.castTime;
-
-
-            if (duration > 0f)
-            {
-                ShowRangeWarning();
-                
-                if(rangeWarning != null)
-                    rangeWarning.PlayColor(BaseColor, MaxColor, SkillData.castTime);
-                
-                await UniTask.WaitForSeconds(SkillData.castTime, cancellationToken: token);
-            }
-            
-            if(rangeWarning != null)
-                rangeWarning.SetActiveFalse();
-        }
         
         
-        private void ShowRangeWarning()
-        {
-            if (rangeWarning == null ||
-                !rangeWarning.TryGetComponent<SpriteRenderer>(out var render) ||
-                render.sprite == null)
-                return;
-
-            Transform warning = rangeWarning.transform;
-            Vector3 spriteSize = render.sprite.bounds.size;
-            Vector3 parentScale = warning.parent.lossyScale;
-            float diameter = SkillData.maxRadius * 2f;
-
-            render.color = BaseColor;
-            warning.position = hitArea.TargetTransform.position;
-            warning.localScale = new Vector3(
-                diameter / (spriteSize.x * Mathf.Abs(parentScale.x)),
-                diameter / (spriteSize.y * Mathf.Abs(parentScale.y)),
-                1f);
-
-            rangeWarning.SetActiveTrue();
-        }
+        
+   
 
         
         

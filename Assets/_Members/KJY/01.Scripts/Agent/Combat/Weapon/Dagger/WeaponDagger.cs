@@ -1,4 +1,5 @@
 ﻿using _Members.KJY._01.Scripts.Object.Detector;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.ModuleSystem;
 using DG.Tweening;
 using UnityEngine;
@@ -32,20 +33,23 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
             if (!data.IsAttacking) return;
             
             BeginAttack();
+            PlayAttackFeedback();
             
             IsAttacking = true;
             CanChange = false;
             
             AttackTween();
+            float damage = AttackPower;
             attackOverlap.Detect();
             for (int i = 0; i < attackOverlap.Count; i++)
             {
-                if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
-                {
-                    AttackSuccess();
-                    DamageData = new DamageData(2f, data.WorldMousePos,damageable);
-                    damageable.ApplyDamage(DamageData);
-                }
+                if (!attackOverlap.Result[i].TryGetComponent(out IDamageable damageable)) continue;
+                if (damageable.OwnerAgent is Ghost)
+                    continue;
+                
+                DamageData = new DamageData(damage, data.WorldMousePos, damageable);
+                damageable.ApplyDamage(DamageData);
+                AttackSuccess();
             }
         }
         

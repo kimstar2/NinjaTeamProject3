@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Utils;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using DG.Tweening;
@@ -16,7 +17,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         [SerializeField, Min(0f)] private float scale;
         [SerializeField] private BoxOverlap attackOverlap;
         [SerializeField] private LayerMask wallLayers;
-        [SerializeField] private Vector2 damageRange = new Vector2(2f, 6f);
+        [SerializeField] private Vector2 damageMultiplierRange = new Vector2(0.4f, 1.2f);
         [SerializeField] private Vector2 widthRange = new Vector2(0.12f, 0.5f);
 
         [Header("Feedback")]
@@ -27,7 +28,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
         private readonly List<RaycastHit2D> _wallHits = new List<RaycastHit2D>();
         private readonly HashSet<IDamageable> _damaged = new HashSet<IDamageable>();
 
-        public bool Fire(Vector2 aimPosition, float charge, Transform owner , out DamageData damageData)
+        public bool Fire(Vector2 aimPosition, float charge, float attackPower, Transform owner, out DamageData damageData)
         {
             Vector2 origin = startAttackPosition.position;
             Vector2 direction = (aimPosition - origin).normalized;
@@ -36,7 +37,8 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
             float distance = GetBeamDistance(origin, direction, width, owner);
             Vector2 end = origin + direction * distance;
             
-            damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction,null);
+            float damage = attackPower * Mathf.Lerp(damageMultiplierRange.x, damageMultiplierRange.y, charge);
+            damageData = new DamageData(damage, direction);
             
             _damaged.Clear();
             if (distance > 0f)
@@ -46,12 +48,12 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Razer
                 attackOverlap.Detect();
                 for (int i = 0; i < attackOverlap.Count; i++)
                 {
-                    if (attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) &&
-                        _damaged.Add(damageable))
-                    {
-                        damageable.ApplyDamage(damageData);
-                        damageData = new DamageData(Mathf.Lerp(damageRange.x, damageRange.y, charge), direction,damageable);
-                    }
+                    if (!attackOverlap.Result[i].TryGetComponent<IDamageable>(out var damageable) ||
+                        !_damaged.Add(damageable)) continue;
+                    if (damageable.OwnerAgent is Ghost) continue;
+                    
+                    damageData = new DamageData(damage, direction, damageable);
+                    damageable.ApplyDamage(damageData);
                 }
             }
 

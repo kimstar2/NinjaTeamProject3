@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger;
 using _Members.KJY._01.Scripts.Object.Rotate;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using Cysharp.Threading.Tasks;
@@ -57,7 +59,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         {
             try
             {
-                await UniTask.WaitUntil(() => CurrentWeapon is {CanChange: true});
+                // await UniTask.WaitUntil(() => /**/CurrentWeapon is {CanChange: true});
 
                 if (!_weapons.TryGetValue(weaponType, out AbstractWeapon weapon)) return;
                 

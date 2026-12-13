@@ -2,14 +2,15 @@ using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _TevLib.ModuleSystem;
-using NaughtyAttributes;
 using UnityEngine;
-using UnityEngine.Events;
+using BossHealth = _Members.CJY.Scripts.BossHealth;
 
 namespace _Members.JJW._01.Code
 {
-    public class BulletStorm : MonoModule
+    public class BulletStorm : PlayerSkills, IInitModule
     {
+        public ModuleOwner Owner { get; private set; }
+
         [field:SerializeField] public float AttackInterval { get; private set; }= 0.4f;
         [field: SerializeField] public float StormDuration { get; private set; } = 7f;
 
@@ -17,22 +18,25 @@ namespace _Members.JJW._01.Code
         [SerializeField] private GameObject bulletStormEffect;
         [SerializeField] private float damage;
         
+        private int _activationFrame;
         private float _duration;
         private float _damageDuration;
         private ComboStatApplier _comboStatApplier;
-        
 
-        public override void Init(ModuleOwner owner)
+        public void Init(ModuleOwner owner)
         {
-            base.Init(owner);
+            Owner = owner;
             bulletStormEffect.SetActive(false);
             _comboStatApplier = owner.GetModule<ComboStatApplier>();
         }
+
+        protected override void OnUseSkill() => OnBulletStorm();
 
         public void OnBulletStorm()
         {
             Debug.Log("지옥불 난사");
 
+            _activationFrame = Time.frameCount;
             _duration = 0f;
             _damageDuration = 0f;
 
@@ -47,7 +51,8 @@ namespace _Members.JJW._01.Code
 
         private void Update()
         {
-            if (!bulletStormEffect.activeSelf)
+            // 첫 타격은 발동 즉시 처리하므로 다음 프레임부터 간격을 잰다.
+            if (!bulletStormEffect.activeSelf || Time.frameCount == _activationFrame)
                 return;
 
             _duration += Time.deltaTime;
@@ -69,6 +74,7 @@ namespace _Members.JJW._01.Code
 
         private void AttackBulletStorm()
         {
+            var sandevistan = GetComponentInParent<SandevistanAbility>();
             attackOverlap.Detect();
 
             for (int i = 0; i < attackOverlap.Count; i++)
@@ -76,7 +82,18 @@ namespace _Members.JJW._01.Code
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
                     DamageData damageData = new DamageData(damage, Vector2.zero);
-                    damageable.ApplyDamage(damageData);
+                    if (sandevistan != null && sandevistan.IsActive)
+                    {
+                        if (damageable.OwnerAgent == null && damageable is not BossHealth) continue;
+                        var target = damageable is BossHealth boss
+                            ? new MissileTarget(boss, attackOverlap.Result[i])
+                            : new MissileTarget(damageable.OwnerAgent);
+                        if (!target.TryHit(damage, Vector2.zero, null, sandevistan)) continue;
+                    }
+                    else
+                    {
+                        damageable.ApplyDamage(damageData);
+                    }
                     _comboStatApplier.ApplyCombo(damageData);
                 }
             }

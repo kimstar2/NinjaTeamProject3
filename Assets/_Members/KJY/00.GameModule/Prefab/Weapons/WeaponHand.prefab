@@ -33,6 +33,8 @@ Transform:
   m_Children:
   - {fileID: 6384818589045078966}
   - {fileID: 557312079196168409}
+  - {fileID: 6102000000000011}
+  - {fileID: 6102000000000021}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4492510753118516371
@@ -50,6 +52,36 @@ MonoBehaviour:
   <WeaponRenderer>k__BackingField:
   - {fileID: 5276464629020529805}
   - {fileID: 9106187629102422814}
+  onAttackFeedback:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6102000000000012}
+        m_TargetAssemblyTypeName: _TevLib.FeedbackSystem.FeedbackPlayer, Assembly-CSharp
+        m_MethodName: PlayAllFeedback
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
+  onHitFeedback:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6102000000000022}
+        m_TargetAssemblyTypeName: _TevLib.FeedbackSystem.FeedbackPlayer, Assembly-CSharp
+        m_MethodName: PlayAllFeedback
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
   <LeftHand>k__BackingField: {fileID: 9010954155250083393}
   <RightHand>k__BackingField: {fileID: 1280296272934861255}
 --- !u!50 &4387124193444856428
@@ -189,7 +221,6 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 1
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 8969211085109685915}
-  damage: 5
   outwardMotion:
     dur: 0.1
     ease: 27
@@ -348,7 +379,6 @@ MonoBehaviour:
   <IsRightHand>k__BackingField: 0
   attackRange: {x: 1, y: 2}
   attackOverlap: {fileID: 7184662665467854001}
-  damage: 5
   outwardMotion:
     dur: 0.1
     ease: 27
@@ -717,3 +747,126 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 8532373465282994763, guid: 26506286482adea41ab7ef4926ab61ff, type: 3}
   m_PrefabInstance: {fileID: 5291443237326892291}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6102000000000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6102000000000011}
+  - component: {fileID: 6102000000000012}
+  - component: {fileID: 6102000000000013}
+  m_Layer: 0
+  m_Name: AttackFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6102000000000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3676078336990377889}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6102000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
+--- !u!114 &6102000000000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: a97cf8f3b380716418801c95f411ad50, type: 2}
+  channel: 0
+--- !u!1 &6102000000000020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6102000000000021}
+  - component: {fileID: 6102000000000022}
+  - component: {fileID: 6102000000000023}
+  m_Layer: 0
+  m_Name: HitFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6102000000000021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3676078336990377889}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6102000000000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
+--- !u!114 &6102000000000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102000000000020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: d72177a933fd56d47a697b1dc0e9127a, type: 2}
+  - {fileID: 11400000, guid: 9652c83bfe039dc40a103b7f505371be, type: 2}
+  - {fileID: 11400000, guid: 29a7f47e24c97ba4c8f29c6aa4005599, type: 2}
+  - {fileID: 11400000, guid: 3a1ac70829d12a24098a71594c4680c6, type: 2}
+  channel: 0

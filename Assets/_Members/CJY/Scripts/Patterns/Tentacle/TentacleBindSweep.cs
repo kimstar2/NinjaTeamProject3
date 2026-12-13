@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -6,9 +7,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
     // 패턴3
     public class TentacleBindSweep : BossPattern
     {
-        [SerializeField] private Color bindColor = new(0.2f, 0.5f, 1f, 0.7f);
         [SerializeField] private int count = 3;
-        [SerializeField] private float windup = 0.5f;
         [SerializeField] private float width = 14f;
         [SerializeField] private float distance = 9f;
         [SerializeField] private float sweepTime = 0.5f;
@@ -37,21 +36,19 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
         public override IEnumerator Play()
         {
-            Boss.PlayAnim("Pattern3");
+            Transform target = Target;
 
             for (int i = 0; i < count; i++)
             {
+                Boss.RenderCompo.PlayAnim(BossAnim.PATTERN3);
+
                 Vector2 start = BossPos;
-                Vector2 dir = Target != null ? ((Vector2)Target.position - start).normalized : Vector2.down;
+                Vector2 dir = target != null ? ((Vector2)target.position - start).normalized : Vector2.down;
                 if (dir == Vector2.zero) dir = Vector2.down;
                 Vector2 perp = new(-dir.y, dir.x);
-                float dirAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-                Vector2 areaCenter = start + dir * (distance * 0.5f);
-                SpriteRenderer area = Track(BossTelegraph.Box(areaCenter, new Vector2(distance, width), dirAngle, warnColor));
-                yield return new WaitForSeconds(windup);
-
-                SpriteRenderer bar = Track(BossTelegraph.Box(start, new Vector2(width, 0.25f), dirAngle + 90f, bindColor));
+                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                PatternVisual visual = ShowBox(start + dir * (distance * 0.5f), new Vector2(distance, width), angle);
 
                 bool judged = false;
                 float prevAlong = 0f;
@@ -61,11 +58,10 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                 {
                     t += Time.deltaTime;
                     float along = Mathf.Lerp(0f, distance, t / sweepTime);
-                    bar.transform.position = start + dir * along;
 
-                    if (!judged && Target != null)
+                    if (!judged && target != null)
                     {
-                        Vector2 rel = (Vector2)Target.position - start;
+                        Vector2 rel = (Vector2)target.position - start;
                         float targetAlong = Vector2.Dot(rel, dir);
                         float targetAcross = Vector2.Dot(rel, perp);
 
@@ -74,7 +70,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                         {
                             judged = true;
                             if (_targetSpeed > moveThreshold)
-                                ApplyStun(Target, stunTime);
+                                ApplyStun(target, stunTime);
                         }
                     }
 
@@ -82,8 +78,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
                     yield return null;
                 }
 
-                Untrack(bar);
-                Untrack(area);
+                HitVisual(visual);
                 yield return new WaitForSeconds(interval);
             }
         }

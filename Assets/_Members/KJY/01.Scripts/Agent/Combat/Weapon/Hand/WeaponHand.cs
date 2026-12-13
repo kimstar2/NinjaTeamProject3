@@ -36,14 +36,13 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         {
             if (!data.IsAttacking) return;
             BeginAttack();
+            PlayAttackFeedback();
             
             CanChange = false;
             IsAttacking = true;
             
-            if (_rightIsLast)
-                LeftHand.Attack(data.WorldMousePos);
-            else
-                RightHand.Attack(data.WorldMousePos);
+            AgentHand hand = _rightIsLast ? LeftHand : RightHand;
+            hand.Attack(data.WorldMousePos, AttackPower);
             _rightIsLast = !_rightIsLast;
         }
         

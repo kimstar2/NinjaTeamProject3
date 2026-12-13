@@ -1,8 +1,8 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using _Members.CJY.Scripts.Feedback;
 using _Members.CJY.Scripts.Patterns;
 using _Members.KJY._01.Scripts.Object.Detector;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -21,30 +21,32 @@ namespace _Members.CJY.Scripts
         [SerializeField] private BossDataSO bossData;
         public BossDataSO BossData => bossData;
 
-        [Header("Visual")]
-        [SerializeField] private Animator animator;
-        
         [Header("Hit")]
         [SerializeField] private BoxOverlap boxHit;
         [SerializeField] private CircleOverlap circleHit;
         public BoxOverlap BoxHit => boxHit;
         public CircleOverlap CircleHit => circleHit;
-        
+
+        [Header("Pattern Visual")]
+        [SerializeField] private PoolItemSO boxVisual;
+        [SerializeField] private PoolItemSO circleVisual;
+        public PoolItemSO BoxVisual => boxVisual;
+        public PoolItemSO CircleVisual => circleVisual;
+
         [SerializeField] private BossPattern attack;
         [SerializeField] private BossPattern[] patterns = new BossPattern[4];
 
         public Transform Target { get; private set; }
         public bool IsDead => HealthCompo != null && HealthCompo.IsDead;
         public bool IsPatternPlaying => _playing != null;
-        
-        private HashSet<string> _animTriggers;
 
         private BossPattern _playing;
         private Coroutine _patternRoutine;
         private bool _holdBattle;
+        private float _globalPatternReadyTime;
+        public bool IsAllCoolReady => Time.time >= _globalPatternReadyTime;
         # endregion
-
-        #region 
+        
         private void Awake()
         {
             MoveCompo = GetComponent<BossMover>();
@@ -63,12 +65,19 @@ namespace _Members.CJY.Scripts
             
             _bt.SetVariableValue("DetectRange", bossData.DetectRange);
             _bt.SetVariableValue("AttackRange", bossData.AttackRange);
+            _bt.SetVariableValue("Boss", this);
+            _bt.SetVariableValue("Attack", attack);
+            for (int i = 0; i < patterns.Length; i++)
+            {
+                _bt.SetVariableValue($"Pattern{i + 1}", patterns[i]);
+            }
         }
 
         private void Start()
         {
             HealthCompo.OnDead += HandleDead;
             HealthCompo.OnHit += HandleHit;
+            RenderCompo.OnBossHit += HandleBossHit;
 
             if (!_holdBattle) StartBattle();
         }
@@ -78,6 +87,7 @@ namespace _Members.CJY.Scripts
             if (HealthCompo == null) return;
             HealthCompo.OnDead -= HandleDead;
             HealthCompo.OnHit -= HandleHit;
+            RenderCompo.OnBossHit -= HandleBossHit;
         }
 
         private void Update()
@@ -86,6 +96,8 @@ namespace _Members.CJY.Scripts
 
             Target = DetectTarget();
             _bt.SetVariableValue("Target", Target);
+            RenderCompo.SetMove(MoveCompo.CurrentSpeed);
+            
             if (Target != null && !IsPatternPlaying)
                 RenderCompo.Flip(Target.position);
         }
@@ -94,10 +106,8 @@ namespace _Members.CJY.Scripts
         {
             Collider2D col = Physics2D.OverlapCircle(transform.position, bossData.DetectRange, bossData.AttackTarget);
             return col != null ? col.transform : null;
-        }
-        #endregion
-
-        #region 전투 시작
+        } 
+        
         public void HoldBattle()
         {
             _holdBattle = true;
@@ -108,11 +118,17 @@ namespace _Members.CJY.Scripts
         {
             _holdBattle = false;
             _bt.enabled = true;
+            _globalPatternReadyTime = Time.time + bossData.PatternCool;
         }
-        #endregion
 
-        #region 패턴 
-
+        private void StartGlobalCool(BossPattern pattern)
+        {
+            if (pattern.UseGlobalCool)
+            {
+                _globalPatternReadyTime = Time.time + bossData.PatternCool;
+            }
+        }
+        
         public void PlayPattern(BossPattern pattern)
         {
             StopPattern();
@@ -130,54 +146,44 @@ namespace _Members.CJY.Scripts
             if (_patternRoutine != null) StopCoroutine(_patternRoutine);
             _patternRoutine = null;
 
+            StartGlobalCool(_playing);
             _playing.Cancel();
             _playing = null;
             MoveCompo.StopMove();
+            RenderCompo.StopAnim();
         }
 
         private IEnumerator PatternWrapper(BossPattern pattern)
         {
             yield return pattern.Play();
+            StartGlobalCool(pattern);
             _patternRoutine = null;
             _playing = null;
         }
-        #endregion
 
-        #region 피격
         private void HandleHit(int damage)
         {
             if (HitFeedback != null) HitFeedback.PlayFeedback();
         }
+        private void HandleBossHit()
+        {
+            if (_playing == null) return;
 
+            _playing.ReceiveHit();
+        }
+        
         private void HandleDead()
         {
             StopPattern();
             MoveCompo.StopMove();
             Target = null;
             _bt.enabled = false;
-
-            PlayAnim("Dead");
+            
+            RenderCompo.PlayAnim(BossAnim.DEAD);
             foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
                 col.enabled = false;
         }
-        #endregion
-
-        public void PlayAnim(string trigger)
-        {
-            if (animator == null) return;
-
-            if (_animTriggers == null)
-            {
-                _animTriggers = new HashSet<string>();
-                foreach (AnimatorControllerParameter p in animator.parameters)
-                {
-                    if (p.type == AnimatorControllerParameterType.Trigger) _animTriggers.Add(p.name);
-                }
-            }
-
-            if (_animTriggers.Contains(trigger)) animator.SetTrigger(trigger);
-        }
-
+        
         private void OnDrawGizmos()
         {
             if (bossData == null) return;

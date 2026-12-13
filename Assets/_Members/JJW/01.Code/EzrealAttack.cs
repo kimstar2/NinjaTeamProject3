@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _Members.JJW._01.Code;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
@@ -9,12 +10,14 @@ public class EzrealAttack : MonoBehaviour
     [SerializeField]private BoxOverlap attackOverlap;
     [SerializeField] private float damage;
     private ComboStatApplier _comboStatApplier;
+    private SandevistanAbility _sandevistan;
 
     private readonly HashSet<Collider2D> _hitColliders = new();
 
-    public void SetComboStatApplier(ComboStatApplier comboStatApplier)
+    public void SetComboStatApplier(ComboStatApplier comboStatApplier, SandevistanAbility sandevistan = null)
     {
         _comboStatApplier = comboStatApplier;
+        _sandevistan = sandevistan;
     }
 
     private void OnEnable()
@@ -24,6 +27,7 @@ public class EzrealAttack : MonoBehaviour
 
     private void Update()
     {
+        if (_sandevistan != null && _sandevistan.IsActive) return;
         OnEzralAttack();
     }
 
@@ -46,4 +50,3 @@ public class EzrealAttack : MonoBehaviour
         }
     }
 }
-

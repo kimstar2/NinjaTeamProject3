@@ -7,6 +7,7 @@ namespace _Members.KDH.Scripts.Map
 {
     public class EnemyList : MonoBehaviour
     {
+        [SerializeField] private MapLoader mapLoader;
         public List<HealthCompo> EnemyHealthCompos { get; private set; } = new List<HealthCompo>();
 
         public void AddEnemis(IReadOnlyList<BehaviorGraphAgent> enemis)
@@ -24,7 +25,15 @@ namespace _Members.KDH.Scripts.Map
             foreach (var enemy in EnemyHealthCompos)
             {
                 enemy.OnDead += () => elevatorGenerator.GetNode(mapGenerators.GetNearestNode());
-                enemy.OnDead += elevatorGenerator.SpawnElevator;
+                enemy.OnDead += () => elevatorGenerator.SpawnElevator(mapLoader.CurrentMapData.mapType);
+            }
+        }
+
+        public void AllKillEnemy()
+        {
+            foreach (var enemy in EnemyHealthCompos)
+            {
+                enemy.TakeDamage(6767676767);
             }
         }
 

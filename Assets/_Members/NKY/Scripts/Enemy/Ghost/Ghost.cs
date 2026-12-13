@@ -1,11 +1,9 @@
-﻿using System;
-using _Members.KJY._01.Scripts.Agent;
+﻿using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat;
+using _Members.KJY._01.Scripts.Player.Stats;
 using _TevLib.Extension.Particle;
-using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace _Members.NKY.Scripts.Enemy.Ghost
@@ -17,6 +15,7 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
         public GameObject GameObject => gameObject;
         
         public EnemyDataSo Data {get; private set;}
+        public AgentStats StatsCompo { get; private set; }
         private SpriteRenderer _sr;
 
         public override void Awake()
@@ -25,10 +24,17 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             _sr = GetComponentInChildren<SpriteRenderer>();
         }
 
+        protected override void InitializeModules()
+        {
+            base.InitializeModules();
+            StatsCompo = GetModule<AgentStats>();
+        }
+
         public void SetData(EnemyDataSo data)
         {
             Data = data;
-
+            StatsCompo.TryGetStat(StatType.Health, out var health);
+            health.baseValue = 1;
             _sr.sprite = data.enemySprite;
         }
 
@@ -42,6 +48,12 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             effect.SetPositionAndPlay(transform.position);
 
             ServiceLocator.GetService<IPoolingService>().Push(this);
+        }
+
+        protected override void HandleDamageApplied(DamageData dmgData)
+        {
+            if(dmgData.IsGetGhost)
+                base.HandleDamageApplied(dmgData);
         }
 
         public void ResetItem()

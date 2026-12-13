@@ -27,7 +27,7 @@ namespace _Members.NKY.Scripts.Action
             _agent = Self?.Value?.GetComponent<AbstractEnemy>();
 
             GameObject target = Target?.Value;
-
+            
             if (target == null || _agent == null)
                 return Status.Failure;
 
@@ -52,7 +52,11 @@ namespace _Members.NKY.Scripts.Action
         {
             try
             {
+                Debug.Log($"[{Time.frameCount}] 추적 시작");
                 await _agent.MoveCompo.StartTargetMove(target, token);
+                _isSuccess = true; // 빠져 있던 줄
+                float dist = Vector2.Distance(_agent.transform.position, target.transform.position);
+                Debug.Log($"[{Time.frameCount}] 이동 종료, 남은 거리 {dist}");
             }
             catch (OperationCanceledException)
             {
@@ -62,6 +66,7 @@ namespace _Members.NKY.Scripts.Action
             {
                 Debug.LogException(e);
                 _isSuccess = false;
+                throw;
             }
             finally
             {

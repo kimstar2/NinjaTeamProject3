@@ -8,9 +8,16 @@ namespace _Members.KJY._01.Scripts.Utils
     
     public class WaitOnPlay : MonoBehaviour
     {
+        [SerializeField] private bool playOnAwake;
         [SerializeField] private WaitOnPlayGroup[] waitOnPlay;
         private CancellationTokenSource _cts;
-        
+
+        private void Awake()
+        {
+            if (playOnAwake)
+                Play();
+        }
+
         public void Play()
         {
             _cts?.KillToken();

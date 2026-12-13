@@ -20,7 +20,10 @@ namespace _Members.JJW._01.Code
         private Vector2 _start;
         private Vector2 _control1;
         private Vector2 _control2;
-        private float _startTime;
+        private Vector2 _aim;
+        private float _lastTick;
+        private float _elapsed;
+        private bool _retarget;
         private bool _impact;
         private bool _finisher;
 
@@ -59,18 +62,20 @@ namespace _Members.JJW._01.Code
             _renderer.sprite = _missileSprite;
             _impact = false;
             _trail.emitting = false;
-            _trail.Clear();
         }
 
         internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher)
         {
             _target = target;
             _finisher = finisher;
-            _startTime = Time.time;
+            _lastTick = Time.time;
+            _elapsed = 0f;
+            _retarget = false;
+            _aim = target.Center;
             _start = origin.position;
 
             // 양쪽 어깨에서 부채꼴로 펼친 뒤, 표적 옆을 돌아 들어간다.
-            Vector2 toTarget = target.Center - _start;
+            Vector2 toTarget = _aim - _start;
             Vector2 normal = Vector2.Perpendicular(toTarget.normalized);
             if (Vector2.Dot(normal, spread) < 0f)
                 normal = -normal;
@@ -80,6 +85,8 @@ namespace _Members.JJW._01.Code
             transform.position = _start;
             transform.right = spread;
             transform.localScale = Vector3.one * 0.8f;
+            // 풀에서 꺼낸 미사일의 이전 위치가 발사대와 이어지지 않도록 이동 후 초기화한다.
+            _trail.Clear();
             _trail.emitting = true;
         }
 
@@ -92,16 +99,17 @@ namespace _Members.JJW._01.Code
             return 0.36f * launch + 0.64f * dash;
         }
 
-        internal bool Advance(int damage, ComboStatApplier combo, out bool landed)
+        internal bool Advance(int damage, ComboStatApplier combo, bool frozen = false)
         {
-            landed = false;
-            float elapsed = Time.time - _startTime;
+            float delta = Time.time - _lastTick;
+            _lastTick = Time.time;
             if (_impact)
             {
-                if (elapsed >= impactTime)
+                _elapsed += delta;
+                if (_elapsed >= impactTime)
                     return false;
 
-                int frame = Mathf.FloorToInt(elapsed / impactTime * impactFrames.Length);
+                int frame = Mathf.FloorToInt(_elapsed / impactTime * impactFrames.Length);
                 _renderer.sprite = impactFrames[frame];
                 return true;
             }
@@ -109,13 +117,24 @@ namespace _Members.JJW._01.Code
             if (!_target.IsAlive)
                 return false;
 
-            float progress = Mathf.Clamp01(elapsed / flightTime);
+            if (frozen)
+            {
+                _retarget = true;
+                return true;
+            }
+
+            // 정지 중 표적이 움직여도 남은 비행 시간에 걸쳐 새 위치를 따라간다.
+            _aim = _retarget
+                ? Vector2.Lerp(_aim, _target.Center, delta / Mathf.Max(0.0001f, flightTime - _elapsed))
+                : _target.Center;
+            _elapsed += delta;
+            float progress = Mathf.Clamp01(_elapsed / flightTime);
             float t = FlightProgress(progress);
             float u = 1f - t;
             Vector2 position = u * u * u * _start
                              + 3f * u * u * t * _control1
                              + 3f * u * t * t * _control2
-                             + t * t * t * _target.Center;
+                             + t * t * t * _aim;
             Vector2 direction = position - (Vector2)transform.position;
             transform.position = position;
             if (direction.sqrMagnitude > 0.000001f)
@@ -126,12 +145,11 @@ namespace _Members.JJW._01.Code
             if (progress < 1f)
                 return true;
 
-            landed = _target.TryHit(damage, direction.normalized, combo);
-            if (!landed)
+            if (!_target.TryHit(damage, direction.normalized, combo))
                 return false;
 
             _impact = true;
-            _startTime = Time.time;
+            _elapsed = 0f;
             _trail.emitting = false;
             _renderer.sprite = impactFrames[0];
             transform.localScale = Vector3.one * (_finisher ? 2.45f : 1.85f);

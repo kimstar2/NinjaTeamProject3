@@ -1,3 +1,6 @@
+using _Members.KJY._01.Scripts.Agent.Combat;
+using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
+using _Members.KJY._01.Scripts.Utils;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.SoundSystem;
@@ -9,38 +12,56 @@ namespace _TevLib.FeedbackSystem.Feedbacks
 {
     public class SoundFeedback : AbstractFeedback
     {
-        [SerializeField] private SoundClipSO soundClip;
+        [SerializeField] private SoundClipSO[] soundClips;
         [SerializeField] private int channel = 0;
-        
         private float _endTime;
+        private SoundClipSO _curSoundClip;
 
         public override bool IsPlaying => Time.time < _endTime;
-        
+
+        public void PlaySound(SoundClipSO sound)
+        {
+            _curSoundClip = sound;
+            if (_curSoundClip.audioType == AudioType.Sfx)
+            {
+                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip , channel);
+                _endTime =  Time.time + _curSoundClip.clip.length;
+            }
+            else if (_curSoundClip.audioType == AudioType.Bgm)
+                ServiceLocator.GetService<IAudioService>().PlayBgm(_curSoundClip);
+        }
+
         public override void PlayFeedback()
         {
-            if (soundClip == null)
+            if (soundClips.TryGetRandom(out SoundClipSO clip))
+                _curSoundClip = clip;
+            else
+                return;
+            
+            if (_curSoundClip == null)
             {
                 Debug.LogWarning("[SoundFeedback] Sound clip is null");
                 return;
             }
 
-            if (soundClip.audioType == AudioType.Sfx)
+            if (_curSoundClip.audioType == AudioType.Sfx)
             {
-                ServiceLocator.GetService<IAudioService>().PlaySfx(soundClip , channel);
-                _endTime =  Time.time + soundClip.clip.length;
+                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip , channel);
+                _endTime =  Time.time + _curSoundClip.clip.length;
             }
-            else if (soundClip.audioType == AudioType.Bgm)
-                ServiceLocator.GetService<IAudioService>().PlayBgm(soundClip);
+            else if (_curSoundClip.audioType == AudioType.Bgm)
+                ServiceLocator.GetService<IAudioService>().PlayBgm(_curSoundClip);
         }
 
         public override void StopFeedback()
         {
-            if (soundClip.audioType == AudioType.Sfx)
+            if (_curSoundClip == null) return;
+            if (_curSoundClip.audioType == AudioType.Sfx)
             {
                 ServiceLocator.GetService<IAudioService>().StopSfx(channel);
                 _endTime = 0;
             }
-            else if (soundClip.audioType == AudioType.Bgm)
+            else if (_curSoundClip.audioType == AudioType.Bgm)
                 ServiceLocator.GetService<IAudioService>().StopBgm();
         }
     }

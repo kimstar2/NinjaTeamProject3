@@ -1,5 +1,4 @@
 using _Members.KJY._01.Scripts.Player;
-using _TevLib.TileAstar;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
@@ -10,12 +9,9 @@ namespace _Members.KDH.Scripts.Map
     {
         private int _spawnLength;
         private MapEnemySO _data;
-        private PathBaker _enemyPathBaker;
         private readonly List<BehaviorGraphAgent> _enemyBTs = new List<BehaviorGraphAgent>();
-        private readonly List<PathBaker> _astarBakers = new List<PathBaker>();
         private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
-        public IReadOnlyList<PathBaker> AstarBakers => _astarBakers;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
         
 
@@ -29,7 +25,6 @@ namespace _Members.KDH.Scripts.Map
         {
             _enemyPoints.Clear();
             _enemyBTs.Clear();
-            _astarBakers.Clear();
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
         }
 
@@ -52,7 +47,6 @@ namespace _Members.KDH.Scripts.Map
                     {
                         var enemy = Instantiate(GetRandomEnemy(), new Vector2(x, y), Quaternion.identity);
                         _enemyBTs.Add(enemy.GetComponent<BehaviorGraphAgent>());
-                        _astarBakers.Add(enemy.GetComponentInChildren<PathBaker>());
                         _enemyPoints.Add(new Vector2Int((int)enemy.transform.position.x, (int)enemy.transform.position.y));
                     }
                 }
@@ -73,20 +67,11 @@ namespace _Members.KDH.Scripts.Map
 
         public void ApplyMap(TilemapGenerator tileMapGenerator)
         {
-            foreach (var enemy in AstarBakers)
-            {
-                enemy.GroundMap = tileMapGenerator.FloorTilemap;
-                enemy.ObstaclesMap = tileMapGenerator.WallTilemap;
-                _enemyPathBaker = enemy;
-            }
-
             foreach (var enemy in EnemyBTs)
             {
                 enemy.BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
                 targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
             }
-
-            _enemyPathBaker.BakeMap();
         }
     }
 }

@@ -21,7 +21,6 @@ public class DetectEnemy : MonoBehaviour
         Vector2 center = hitArea.TargetTransform.position;
         hitArea.Detect();
 
-        // 버퍼가 가득 차면 반경 안의 모든 후보를 다시 받아 거리순으로 고른다.
         if (hitArea.Count == hitArea.Result.Length)
         {
             var allHits = new List<Collider2D>(hitArea.Count * 2);

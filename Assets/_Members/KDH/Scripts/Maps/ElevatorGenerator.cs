@@ -1,5 +1,4 @@
 ﻿using _Members.KDH.Scripts.Object;
-using _Members.KJY._01.Scripts.Agent.Combat;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,10 +10,9 @@ namespace _Members.KDH.Scripts.Map
         private BSPNode _node;
 
         [SerializeField] private GameObject elevatorPrefab;
+        [SerializeField] private UnityEvent onCreated;
 
         public ElevatorAll Elevators { get; private set; }
-
-        [SerializeField] private UnityEvent onCreated;
 
         public void GetNode(BSPNode node)
         {
@@ -26,13 +24,23 @@ namespace _Members.KDH.Scripts.Map
             _enemyList = enemyList;
         }
 
-        public void SpawnElevator()
+        public void SpawnElevator(MapType type)
         {
-            if (_enemyList.IsCleared())
+            if (type == MapType.enemyStage)
             {
-                var obj = Instantiate(elevatorPrefab, _node.Room.center, Quaternion.identity);
+                if (_enemyList.IsCleared())
+                {
+                    var obj = Instantiate(elevatorPrefab, _node.Room.center, Quaternion.identity);
+                    Elevators = obj.GetComponent<ElevatorAll>();
+
+                    onCreated?.Invoke();
+                }
+            }
+            else if (type == MapType.bossStage)
+            {
+                var obj = Instantiate(elevatorPrefab, new Vector3(0, 10, 0), Quaternion.identity);
                 Elevators = obj.GetComponent<ElevatorAll>();
-             
+
                 onCreated?.Invoke();
             }
         }

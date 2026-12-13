@@ -105,3 +105,11 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+Assets/_Members/NKY/So/TestBakeData.asset.meta
+
+# Universal Sound FX: keep the weapons category and package version notes.
+/Assets/Universal Sound FX/*
+!/Assets/Universal Sound FX/WEAPONS/
+!/Assets/Universal Sound FX/WEAPONS.meta
+!/Assets/Universal Sound FX/version_history.txt
+!/Assets/Universal Sound FX/version_history.txt.meta

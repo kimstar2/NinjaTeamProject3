@@ -7,9 +7,11 @@ using UnityEngine;
 
 namespace _Members.JJW._01.Code
 {
-    public class EzrealSkill : MonoBehaviour
+    public class EzrealSkill : PlayerSkills
     {
         private PlayerController _playerController;
+        private SandevistanAbility _sandevistan;
+        private bool Frozen => _sandevistan != null && _sandevistan.IsActive;
         [SerializeField] private Rigidbody2D bulletPrefab;
         [SerializeField] private float speed = 25f;
         [SerializeField] private float lifetime = 4f;
@@ -30,16 +32,25 @@ namespace _Members.JJW._01.Code
         private bool _isCharging;
 
         private readonly Queue<Rigidbody2D> _availableBullets = new();
-        private readonly List<(Rigidbody2D Bullet, float ReturnAt)> _activeBullets = new();
+        private readonly List<(Rigidbody2D Bullet, float ReturnAt, Vector2 Velocity)> _activeBullets = new();
 
         private void Awake()
         {
             _playerController = GetComponentInParent<PlayerController>();
+            _sandevistan = GetComponentInParent<SandevistanAbility>();
             _animator = GetComponentInChildren<Animator>();
             for (int i = 0; i < 3; i++)
             {
                 _availableBullets.Enqueue(CreateBullet());
             }
+        }
+
+        protected override void OnUseSkill()
+        {
+            if (_animator != null)
+                EzrealCharge();
+            else
+                OnEzrealSkill();
         }
 
         public void EzrealCharge()
@@ -129,13 +140,14 @@ namespace _Members.JJW._01.Code
             Vector2 direction = rotation * Vector3.right;
 
             if (bullet.TryGetComponent<EzrealAttack>(out var attack))
-                attack.SetComboStatApplier(comboStatApplier);
+                attack.SetComboStatApplier(comboStatApplier, _sandevistan);
 
             bullet.transform.SetPositionAndRotation(transform.position, rotation);
             bullet.gameObject.SetActive(true);
-            bullet.linearVelocity = direction * speed;
-
-            _activeBullets.Add((bullet, Time.time + lifetime));
+            Vector2 velocity = direction * speed;
+            bullet.linearVelocity = velocity;
+            bullet.simulated = !Frozen;
+            _activeBullets.Add((bullet, Time.time + lifetime, velocity));
         }
 
         private Rigidbody2D CreateBullet()
@@ -143,6 +155,21 @@ namespace _Members.JJW._01.Code
             Rigidbody2D bullet = Instantiate(bulletPrefab);
             bullet.gameObject.SetActive(false);
             return bullet;
+        }
+
+        private void FixedUpdate()
+        {
+            bool frozen = Frozen;
+            for (int i = 0; i < _activeBullets.Count; i++)
+            {
+                var shot = _activeBullets[i];
+                bool wasFrozen = !shot.Bullet.simulated;
+                if (wasFrozen == frozen) continue;
+                if (frozen) shot.Velocity = shot.Bullet.linearVelocity;
+                shot.Bullet.simulated = !frozen;
+                if (!frozen) shot.Bullet.linearVelocity = shot.Velocity;
+                _activeBullets[i] = shot;
+            }
         }
 
         private void Update()
@@ -155,7 +182,13 @@ namespace _Members.JJW._01.Code
 
             for (int i = _activeBullets.Count - 1; i >= 0; i--)
             {
-                if (Time.time >= _activeBullets[i].ReturnAt)
+                if (Frozen)
+                {
+                    var shot = _activeBullets[i];
+                    shot.ReturnAt += Time.deltaTime;
+                    _activeBullets[i] = shot;
+                }
+                else if (Time.time >= _activeBullets[i].ReturnAt)
                 {
                     ReturnBullet(i);
                 }
@@ -170,6 +203,7 @@ namespace _Members.JJW._01.Code
             if (bullet == null)
                 return;
 
+            bullet.simulated = true;
             bullet.linearVelocity = Vector2.zero;
             bullet.angularVelocity = 0f;
             bullet.gameObject.SetActive(false);

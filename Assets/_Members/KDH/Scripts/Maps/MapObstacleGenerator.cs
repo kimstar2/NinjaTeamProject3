@@ -74,20 +74,21 @@ namespace _Members.KDH.Scripts.Map
             }
         }
 
+
         private MapObstacleDataSO RandomGetObstacle()
         {
             int index = Random.Range(0, _mapObstacleData.obstacles.Count);
             return _mapObstacleData.obstacles[index];
         }
 
-        private void DestroyObstacles()
+        public void DestroyObstacles()
         {
             foreach (var obj in _obstacles)
                 Destroy(obj);
             _obstacles.Clear();
 
             foreach (var p in _blockedTiles)
-                _tilemapGenerator.ObstacleTileMap.SetTile(p, nullTileBase);
+                _tilemapGenerator.WallTilemap.SetTile(p, null);
             _blockedTiles.Clear();
         }
 

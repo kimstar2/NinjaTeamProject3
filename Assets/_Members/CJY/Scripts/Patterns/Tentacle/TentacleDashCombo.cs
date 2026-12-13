@@ -1,56 +1,53 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using _Members.KJY._01.Scripts.Object.Detector;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
 {
-    // 패턴4 
+    // 패턴4
     public class TentacleDashCombo : BossPattern
     {
-        [SerializeField] private float dashWindup = 0.6f;
         [SerializeField] private float dashSpeed = 18f;
         [SerializeField] private float dashMaxDistance = 10f;
         [SerializeField] private float dashWidth = 1.5f;
         [SerializeField] private float spinRadius = 3f;
-        [SerializeField] private float spinWindup = 0.35f;
         [SerializeField] private float knockbackPower = 14f;
         [SerializeField] private float stepDelay = 0.3f;
 
         public override IEnumerator Play()
         {
-            yield return DashRoutine("Pattern4_Dash", false);
-            yield return new WaitForSeconds(stepDelay);
+            Transform target = Target;
+            if (target == null) yield break;
 
-            Boss.PlayAnim("Pattern4_Spin");
-            SpriteRenderer warn = Track(BossTelegraph.Circle(BossPos, spinRadius, warnColor));
-            yield return new WaitForSeconds(spinWindup);
-            Untrack(warn);
+            ClearHitSignal();
+            Boss.RenderCompo.PlayAnim(BossAnim.PATTERN4);
 
-            Vector2 center = BossPos;
-            HitCircle(center, spinRadius, Damage());
-            yield return Flash(BossTelegraph.Circle(center, spinRadius, hitColor));
-            yield return new WaitForSeconds(stepDelay);
+            yield return DashRoutine(target, false);
 
-            yield return DashRoutine("Pattern4_Push", true);
+            Vector2 spinCenter = BossPos;
+            PatternVisual spinVisual = ShowCircle(spinCenter, spinRadius);
+            yield return WaitHit(stepDelay, false);
+
+            HitCircle(spinCenter, spinRadius, Damage());
+            HitVisual(spinVisual);
+
+            yield return DashRoutine(target, true);
         }
 
-        private IEnumerator DashRoutine(string anim, bool knockback)
+        private IEnumerator DashRoutine(Transform target, bool knockback)
         {
-            if (Target == null) yield break;
+            if (target == null) yield break;
 
             Vector2 start = BossPos;
-            Vector2 toTarget = (Vector2)Target.position - start;
+            Vector2 toTarget = (Vector2)target.position - start;
             float dist = Mathf.Min(toTarget.magnitude + 1f, dashMaxDistance);
             Vector2 dir = toTarget.sqrMagnitude > 0.001f ? toTarget.normalized : Vector2.right;
+
+            Boss.RenderCompo.Flip(target.position);
+
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-
-            Boss.RenderCompo.Flip(Target.position);
-            Boss.PlayAnim(anim);
-
-            SpriteRenderer warn = Track(BossTelegraph.Box(start + dir * (dist * 0.5f),
-                new Vector2(dist, dashWidth), angle, warnColor));
-            yield return new WaitForSeconds(dashWindup);
-            Untrack(warn);
+            PatternVisual visual = ShowBox(start + dir * (dist * 0.5f), new Vector2(dist, dashWidth), angle);
 
             ResetHits();
             Boss.MoveCompo.Move(dir, dashSpeed);
@@ -75,6 +72,7 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             }
 
             Boss.MoveCompo.StopMove();
+            HitVisual(visual);
         }
     }
 }

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.MapSettingSOList
   list:
   - {fileID: 11400000, guid: a828834b112b72841a7828e81bc8aee8, type: 2}
+  - {fileID: 11400000, guid: 1ad15a262bfb18b4db45a2481edf74ff, type: 2}

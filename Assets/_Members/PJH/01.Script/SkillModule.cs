@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Threading;
+using _Members.KJY._01.Scripts.Player;
+using _Members.NKY.Scripts;
 using _Members.NKY.Scripts.Enemy;
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
@@ -15,25 +17,34 @@ namespace _Members.PJH._01.Script
     public class SkillModule : MonoModule 
     {
         
-        [SerializeField] private SkillDataSO skillData;
+        [field:SerializeField] public SkillDataSO SkillData { get; private set; }
         private IPoolingService _poolService;
-        public bool CanUseSkill => currentTime >= lastSkillTime + skillData.coolTime;
+        public bool CanUseSkill => currentTime >= lastSkillTime + SkillData.coolTime;
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
+
+        [SerializeField] private KnockbackFeedBack knockBack;
 
         public event Action OnStartSkill;
         public event Action OnEndSkill;
         
 
+        private bool UsesHomingBurst =>
+            SkillData != null &&
+            SkillData.skillPoolItem != null &&
+            SkillData.skillPoolItem.prefab != null &&
+            SkillData.skillPoolItem.prefab.TryGetComponent<HomingBurstSkill>(out _);
+
         private void Start()
         {
             _poolService = ServiceLocator.GetService<IPoolingService>();
+            lastSkillTime = Time.time;
         }
 
         public void Init(SkillDataSO data)
         {
-            skillData = data;
+            SkillData = data;
         }
 
         private void Update()
@@ -44,18 +55,23 @@ namespace _Members.PJH._01.Script
         public void Skill()
         {
             if(!CanUseSkill || IsUsingSkill ||
-               !TryPrepareCast(out var first, out var second)) 
+               !TryPrepareCast(allowSceneTarget: true, out var skills))
                 return;
-            
+
             lastSkillTime = Time.time;
-            
-            first.UseSkill();
-            
-            if(second != null)
-                second.UseSkill();
+
+            foreach (AbstractSkill skill in skills)
+                skill.UseSkill();
             
         }
 
+
+        private void PlayGun(Vector2 firstDir)
+        {
+            knockBack.SetKnockbackNoLimit(-firstDir, 3000f);
+            knockBack.PlayFeedback();
+        }
+        
         private void PrepareSkill(AbstractSkill skill)
         {
             skill.transform.position = transform.position;
@@ -75,21 +91,32 @@ namespace _Members.PJH._01.Script
 
         public async UniTask SkillAsync(CancellationToken token)
         {
-            if(!CanUseSkill || IsUsingSkill || token.IsCancellationRequested ||
-               !TryPrepareCast(out var first, out var second)) return;
+            if (!CanUseSkill || IsUsingSkill || token.IsCancellationRequested) return;
+
+            lastSkillTime = Time.time; // 준비에 실패해도 바로 재시도하지 않음
+
+            if (!TryPrepareCast(allowSceneTarget: false, out var skills))
+            {
+                Debug.LogWarning($"[{name}] 스킬 준비 실패: {SkillData.name}", this);
+                return;
+            }
 
             OnStartSkill?.Invoke();
             IsUsingSkill = true;
 
             try
             {
-                if (second == null)
+                if (skills.Length == 1)
                 {
-                    await first.UseSkillAsync(token);
+                    await skills[0].UseSkillAsync(token);
                 }
                 else
                 {
-                    await UniTask.WhenAll(first.UseSkillAsync(token), second.UseSkillAsync(token));
+                    var casts = new UniTask[skills.Length];
+                    for (int i = 0; i < skills.Length; i++)
+                        casts[i] = skills[i].UseSkillAsync(token);
+
+                    await UniTask.WhenAll(casts);
                 }
 
                 lastSkillTime = Time.time;
@@ -104,51 +131,134 @@ namespace _Members.PJH._01.Script
 
 
 
-        private bool TryPrepareCast(out AbstractSkill first, out AbstractSkill second)
+        private bool TryPrepareCast(bool allowSceneTarget, out AbstractSkill[] skills)
         {
-            first = null;
-            second = null;
+            skills = null;
             GameObject target = FindSkillTarget();
 
-            if (skillData.spawnPattern == SpawnPattern.CasterPosition)
+            if (SkillData.spawnPattern == SpawnPattern.CasterPosition)
             {
-                first = SpawnSkillAt(transform.position);
+                if (SkillData.skillPoolItem != null &&
+                    SkillData.skillPoolItem.prefab != null &&
+                    SkillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var projectilePrefab) &&
+                    (SkillData.projectileCount > 1 || projectilePrefab.UseScenePoolFallback))
+                {
+                    if (target == null && allowSceneTarget)
+                        target = FindPlayerInScene();
+
+                    return TryPrepareProjectiles(target, out skills);
+                }
+
+                AbstractSkill first = SpawnSkillAt(transform.position);
+                if (first == null)
+                    return false;
 
                 if (first is ProjectileSkill projectile && target != null)
                 {
-                    projectile.SetDirection(target.transform.position - first.transform.position);
+                    projectile.AimAt(target.transform, 0f, SkillData.trackTargetDuringCast);
                 }
-                
-                return first != null;
+                else if (first is HomingBurstSkill burst && !burst.TrySetTarget(target))
+                {
+                    burst.EndDestroy();
+                    return false;
+                }
+
+                skills = new[] { first };
+                return true;
             }
 
             if (target == null)
                 return false;
-            
+
             Vector3 center = target.transform.position;
             float angle = Random.Range(0, Mathf.PI * 2);
-            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * skillData.targetOffset;
-            
-            first = SpawnSkillAt(center + offset);
-            if (first == null) return false;
-            
-            second = SpawnSkillAt(center - offset);
-            if (second == null)
+            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * SkillData.targetOffset;
+
+            AbstractSkill left = SpawnSkillAt(center + offset);
+            if (left == null)
+                return false;
+
+            AbstractSkill right = SpawnSkillAt(center - offset);
+            if (right == null)
             {
-                first.EndDestroy();
+                left.EndDestroy();
                 return false;
             }
 
+            skills = new[] { left, right };
             return true;
+        }
 
+        private bool TryPrepareProjectiles(GameObject target, out AbstractSkill[] skills)
+        {
+            skills = null;
+            if (target == null)
+                return false;
 
+            Vector3 origin = transform.position;
+            Vector2 aim = (Vector2)(target.transform.position - origin);
+            if (aim.sqrMagnitude <= Mathf.Epsilon)
+                return false;
+
+            int count = Mathf.Clamp(SkillData.projectileCount, 1, 32);
+            float halfAngle = Mathf.Clamp(SkillData.projectileSpreadAngle, 0f, 180f) * 0.5f;
+            var shots = new AbstractSkill[count];
+            for (int i = 0; i < count; i++)
+            {
+                AbstractSkill spawned = SpawnSkillAt(origin);
+                if (spawned is not ProjectileSkill projectile)
+                {
+                    spawned?.EndDestroy();
+                    for (int j = 0; j < i; j++)
+                        shots[j].EndDestroy();
+
+                    return false;
+                }
+
+                float offset = count == 1 ? 0f : Mathf.Lerp(-halfAngle, halfAngle, (float)i / (count - 1));
+                projectile.AimAt(target.transform, offset, SkillData.trackTargetDuringCast);
+                
+                if(i == (count - 1) / 2 && knockBack != null)
+                    projectile.SetLaunchCallBack(PlayGun);
+                
+                if (i != (count - 1) / 2)
+                    projectile.SuppressLaunchFeedback();
+
+                shots[i] = projectile;
+            }
+
+            skills = shots;
+            return true;
+        }
+
+        private GameObject FindPlayerInScene()
+        {
+            foreach (PlayerController player in FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
+            {
+                if (player.gameObject.scene == gameObject.scene)
+                    return player.gameObject;
+            }
+
+            return null;
         }
 
         private AbstractSkill SpawnSkillAt(Vector3 position)
         {
-            if (skillData.skillPoolItem == null) return null;
+            if (SkillData.skillPoolItem == null) return null;
             
-            IPoolable item = _poolService.Pop(skillData.skillPoolItem);
+            IPoolable item = _poolService?.Pop(SkillData.skillPoolItem);
+            if (item == null && SkillData.skillPoolItem.prefab != null &&
+                (UsesHomingBurst ||
+                 (SkillData.skillPoolItem.prefab.TryGetComponent<ProjectileSkill>(out var prefab) &&
+                  prefab.UseScenePoolFallback)))
+            {
+                item = HomingBurstSkill.RentLocal(
+                    SkillData.skillPoolItem, gameObject.scene, SkillData.skillPoolItem.count, out var pool);
+                if (item is HomingBurstSkill burst)
+                    burst.SetLocalCastPool(pool);
+                else if (item is ProjectileSkill projectile)
+                    projectile.SetLocalPool(pool);
+            }
 
             if (item is AbstractSkill skill)
             {
@@ -164,6 +274,7 @@ namespace _Members.PJH._01.Script
         private GameObject FindSkillTarget()
         {
             if (Owner is AbstractEnemy enemy &&
+                enemy.AgentGraphCompo != null &&
                 enemy.AgentGraphCompo.
                     BlackboardReference.
                     GetVariableValue<GameObject>
