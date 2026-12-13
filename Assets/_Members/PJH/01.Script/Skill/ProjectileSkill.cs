@@ -19,6 +19,7 @@ namespace _Members.PJH._01.Script.Skill
         [SerializeField, Min(0.01f)] private float maxTravelDistance = 10f;
 
         private readonly List<RaycastHit2D> _hits = new();
+        private readonly HashSet<IDamageable> _piercedTargets = new();
         private Vector2 _direction;
         private Transform _aimTarget;
         private Quaternion _aimOffset;
@@ -122,8 +123,13 @@ namespace _Members.PJH._01.Script.Skill
             _remainingDistance = maxTravelDistance;
             _onLaunched?.Invoke(_direction);
 
-            if (_playLaunchFeedback && impactFeedback != null)
-                impactFeedback.PlayFeedbacks();
+            if (_playLaunchFeedback)
+            {
+                PlayActivationSound();
+
+                if (impactFeedback != null)
+                    impactFeedback.PlayFeedbacks();
+            }
         }
 
         private void LateUpdate()
@@ -179,6 +185,7 @@ namespace _Members.PJH._01.Script.Skill
             float step = Mathf.Min(speed * Time.fixedDeltaTime, _remainingDistance);
             int count = hitArea.Cast(hitArea.TargetTransform.position, _direction, step, _hits);
 
+            bool pierces = ActiveSkillData.pierceTargets;
             float nearestDistance = float.PositiveInfinity;
             IDamageable nearestTarget = null;
 
@@ -193,10 +200,25 @@ namespace _Members.PJH._01.Script.Skill
                     nearestDistance = hit.distance;
                     nearestTarget = null;
                 }
-                else if (hit.collider.TryGetComponent<IDamageable>(out var target))
+                else if (!pierces && hit.collider.TryGetComponent<IDamageable>(out var target))
                 {
                     nearestDistance = hit.distance;
                     nearestTarget = target;
+                }
+            }
+
+            if (pierces)
+            {
+                // The nearest wall limits which targets this step can reach.
+                for (int i = 0; i < count; i++)
+                {
+                    RaycastHit2D hit = _hits[i];
+                    if (hit.distance < nearestDistance && hit.collider != null &&
+                        hit.collider.TryGetComponent<IDamageable>(out var target) &&
+                        _piercedTargets.Add(target))
+                    {
+                        ApplySkillHit(target, _direction);
+                    }
                 }
             }
 
@@ -221,7 +243,9 @@ namespace _Members.PJH._01.Script.Skill
 
         private void OnDisable()
         {
+            _piercedTargets.Clear();
             _localPool = null;
+            _onLaunched = null;
             _playLaunchFeedback = true;
             _aimTarget = null;
             _direction = Vector2.zero;

@@ -79,6 +79,8 @@ namespace _Members.PJH._01.Script.Skill
             _isAttacking = true;
             hasApplidHit = true; // 빗나가도 이번 시전의 판정은 끝
 
+            PlayActivationSound();
+
             _cts?.KillToken();
             _cts = new CancellationTokenSource();
             HitAsync(_cts.Token).Forget();

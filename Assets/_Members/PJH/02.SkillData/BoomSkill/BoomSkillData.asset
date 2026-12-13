@@ -23,6 +23,7 @@ MonoBehaviour:
   castTime: 0.8
   skillAnimHash: {fileID: 11400000, guid: 157b53cb96bf55b47a011755d85d4168, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
+  activationSound: {fileID: 11400000, guid: 8d3132255dea4d4e94e31041a56e2443, type: 2}
   projectileCount: 1
   projectileSpreadAngle: 0
   trackTargetDuringCast: 0

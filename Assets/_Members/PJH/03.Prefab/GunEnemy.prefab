@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8407074427676631617
 Transform:
   m_ObjectHideFlags: 0
@@ -45,6 +45,8 @@ Transform:
   - {fileID: 8143369207385695964}
   - {fileID: 4272168475916086293}
   - {fileID: 6324407610576702870}
+  - {fileID: 5019521109169895023}
+  - {fileID: 1956259229571166378}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7800789418321718268
@@ -124,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c23b0e4ccc41e8a9c9adf57336f999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.TestEnemy
-  <EnemyData>k__BackingField: {fileID: 11400000, guid: 744d7fe7d21cac77b025ea3d9363e5a3, type: 2}
+  <EnemyData>k__BackingField: {fileID: 11400000, guid: 38df16e43e2867e43af9c5b8034f3d90, type: 2}
   hitFlash: {fileID: 0}
   stateEvent: {fileID: 11400000, guid: 5432a1c7e7cea3848997f9960c5119c1, type: 2}
   <Item>k__BackingField: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
@@ -198,15 +200,73 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1308430913691757781}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed83731ceb204fc0b3e980bffca2a6a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathAgent
   bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
-  agentRadius: 5
   body: {fileID: 5658266984671285055}
-  showDebug: 1
+--- !u!1 &1929089065926631174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1956259229571166378}
+  - component: {fileID: 2691504718136070981}
+  - component: {fileID: 4683722051907435185}
+  m_Layer: 0
+  m_Name: OnAttackFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1956259229571166378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929089065926631174}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.563, y: -0.008, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407074427676631617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2691504718136070981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929089065926631174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
+--- !u!114 &4683722051907435185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929089065926631174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 0}
+  channel: 0
 --- !u!1 &2262585331751361872
 GameObject:
   m_ObjectHideFlags: 0
@@ -252,6 +312,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Ghost.GhostModule
   ghostPool: {fileID: 11400000, guid: f69493268befc17498f2e358fc68de50, type: 2}
+--- !u!1 &2357711560587409483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5019521109169895023}
+  - component: {fileID: 5498557259275047891}
+  - component: {fileID: 6541695291779433997}
+  m_Layer: 0
+  m_Name: OnAttackFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5019521109169895023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2357711560587409483}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.563, y: -0.008, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407074427676631617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5498557259275047891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2357711560587409483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
+--- !u!114 &6541695291779433997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2357711560587409483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 3db346fe64dc4cd9a5d07ec8e420b5d5, type: 2}
+  channel: 0
 --- !u!1 &2469533509176365453
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,6 +758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
+  <WallMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   isDrawGizmo: 1
@@ -812,7 +933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.KnockbackFeedBack
   knockbackEase: 15
-  duration: 0.2
+  duration: 0.3
   maxForce: 200
   decay: 50
 --- !u!1 &8899379680118993841
@@ -859,7 +980,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64494eb91b6fbc049811b132e59a723e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
-  skillData: {fileID: 11400000, guid: 0abbeae68790d3eff73abcd9bc8ac376, type: 2}
+  <SkillData>k__BackingField: {fileID: 11400000, guid: 87395389cac989a49af4cc1fdc68be1b, type: 2}
+  knockBack: {fileID: 5515467869142031658}
+  onProjectileLaunchFeedback: {fileID: 5498557259275047891}
 --- !u!1001 &363356955836620781
 PrefabInstance:
   m_ObjectHideFlags: 0

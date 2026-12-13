@@ -308,8 +308,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.ProjectileSkill
   <SkillData>k__BackingField: {fileID: 11400000, guid: 0abbeae68790d3eff73abcd9bc8ac376, type: 2}
   <Item>k__BackingField: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
-  <BaseColor>k__BackingField: {r: 1, g: 0.08, b: 0.035, a: 0.17}
-  <MaxColor>k__BackingField: {r: 1, g: 0.08, b: 0.035, a: 0.55}
+  <BaseColor>k__BackingField: {r: 1, g: 1, b: 0, a: 0.17}
+  <MaxColor>k__BackingField: {r: 1, g: 0.08, b: 0.035, a: 0.29411766}
   hitArea: {fileID: 8252835011390744439}
   impactFeedback: {fileID: 5361765720783354058}
   wallLayers:
