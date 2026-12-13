@@ -210,7 +210,7 @@ namespace _Members.JJW._01.Code
                 float fan = i / 2 - (slots - 1) * 0.5f;
                 float reach = 2.1f + _wave * 0.45f;
                 Vector2 spread = outward * reach + (Vector2)origin.right * (fan * 1.3f - 0.85f);
-                missile.Launch(target, origin, spread, _wave == WaveCount - 1);
+                missile.Launch(target, origin, spread, _wave == WaveCount - 1, muzzle.sharedMaterial);
                 _flying.Add(missile);
             }
 

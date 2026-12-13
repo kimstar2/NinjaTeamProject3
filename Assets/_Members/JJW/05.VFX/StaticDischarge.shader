@@ -3,10 +3,10 @@ Shader "JJW/Static Discharge"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
-        _CoreColor ("Mint Core", Color) = (0.47, 0.74, 0.70, 1)
-        _GlowColor ("Teal Edge", Color) = (0.13, 0.49, 0.49, 1)
-        _LightStrength ("Light Strength", Range(0,1)) = 0.42
-        _PulseStrength ("Pulse Strength", Range(0,1)) = 0.8
+        _CoreColor ("Mint Core", Color) = (0.58, 0.89, 0.85, 1)
+        _GlowColor ("Teal Edge", Color) = (0.09, 0.64, 0.67, 1)
+        _LightStrength ("Light Strength", Range(0,1)) = 0.55
+        _PulseStrength ("Pulse Strength", Range(0,1)) = 0.84
         [PerRendererData] _PulseStart ("Pulse Start", Float) = 0
         [PerRendererData] _LineRatio ("Line Width Ratio", Range(0,1)) = 0
         [PerRendererData] _CoreRatio ("Core Width Ratio", Range(0,1)) = 0.4
@@ -14,7 +14,8 @@ Shader "JJW/Static Discharge"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline"
+               "CanUseSpriteAtlas"="False" "DisableBatching"="True" }
         Blend One OneMinusSrcAlpha
         Cull Off
         ZWrite Off
@@ -24,6 +25,7 @@ Shader "JJW/Static Discharge"
             Tags { "LightMode"="Universal2D" }
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -50,43 +52,79 @@ Shader "JJW/Static Discharge"
             Varyings Vert(float3 positionOS : POSITION, float2 uv : TEXCOORD0)
             {
                 Varyings output;
+                // 적중 스프라이트만 넓혀 도트 바깥에 빛이 퍼질 여백을 만든다.
+                if (_LineRatio <= 0.0)
+                {
+                    positionOS.xy *= 1.45;
+                    uv = (uv - 0.5) * 1.45 + 0.5;
+                }
                 output.positionCS = TransformObjectToHClip(positionOS);
                 output.uv = uv;
                 return output;
             }
 
-            // 불투명한 픽셀은 원색을 유지하고 빈 곳에만 빛을 더한다.
-            half4 ApplyLight(half4 color, half intensity)
+            half4 Burst(float2 uv, float age)
             {
-                half3 light = _GlowColor.rgb * (_LightStrength * intensity);
-                return half4(lerp(light, color.rgb, color.a), color.a);
+                float2 p = uv * 2.0 - 1.0;
+                float r = length(p);
+                half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, saturate(uv));
+                sprite.a *= step(max(abs(p.x), abs(p.y)), 1.0);
+
+                // 64픽셀 그리드에서 끊어진 전기 파동이 바깥으로 번진다.
+                float2 q = abs((floor(p * 32.0) + 0.5) / 32.0);
+                float major = max(q.x, q.y);
+                float minor = min(q.x, q.y);
+                float t = saturate(age / 0.21);
+                float fade = 1.0 - smoothstep(0.18, 1.0, t);
+                float front = 0.18 + 0.96 * (1.0 - (1.0 - t) * (1.0 - t));
+                float zig = abs(frac(minor * 5.0) - 0.5) * 0.13;
+                float arc = abs(major + minor * 0.42 + zig - front);
+                float gaps = smoothstep(0.1, 0.32, abs(frac(minor * 2.6 + t) - 0.5));
+                half sparks = (1.0 - smoothstep(0.01, 0.048, arc)) * gaps * fade;
+
+                half flash = exp2(-6.0 * r * r) * (1.0 - smoothstep(0.02, 0.11, age));
+                half halo = exp2(-2.9 * r * r) + 0.30 * exp2(-35.0 * (r - front) * (r - front));
+                half3 light = _GlowColor.rgb * (halo * fade + 0.32h * flash)
+                            + _CoreColor.rgb * (0.8h * sparks + 0.15h * flash);
+                light *= _LightStrength * (1.0 - smoothstep(1.12, 1.44, r));
+                half3 art = sprite.rgb + _CoreColor.rgb * (flash * 0.42h * _PulseStrength);
+                // 적의 색과 가산광이 겹쳐 번개의 심까지 하얗게 뜨지 않게 한다.
+                half opacity = saturate(_LightStrength * (halo * fade + 0.35h * flash));
+                return half4(lerp(light, art, sprite.a), lerp(opacity, 1.0h, sprite.a));
+            }
+
+            half4 Bolt(float2 uv, float age)
+            {
+                float side = uv.y * 2.0 - 1.0;
+                float edge = abs(side) / _LineRatio;
+                float feather = clamp(fwidth(uv.y) / _LineRatio, 0.001, 0.27);
+                float pulse = 1.0 - smoothstep(0.0, 0.23, abs(uv.x - age / 0.105));
+                float fade = 1.0 - smoothstep(0.084, 0.14, age);
+                float ratio = lerp(_CoreRatio, 0.94, pulse * _PulseStrength);
+                float rim = smoothstep(ratio - feather, ratio + feather, edge);
+                half3 bolt = lerp(_CoreColor.rgb, _GlowColor.rgb, rim);
+                bolt *= 1.0 + 0.48 * pulse * _PulseStrength;
+                half alpha = 1.0 - smoothstep(1.0 - feather, 1.0 + feather, edge);
+
+                // 같은 LineRenderer 안에서 서로 반대쪽으로 갈라지는 가는 두 잔가지.
+                float branch = frac(uv.x * 2.0);
+                float direction = uv.x < 0.5 ? 1.0 : -1.0;
+                float kink = abs(frac(branch * 3.0) - 0.5) * 0.44;
+                float offset = (branch * 0.92 + kink) * direction;
+                float fork = 1.0 - smoothstep(0.025, 0.105, abs(side - offset));
+                fork *= smoothstep(0.05, 0.25, branch) * (1.0 - smoothstep(0.55, 0.88, branch));
+                float halo = 1.0 - smoothstep(_LineRatio, 1.0, abs(side));
+                half3 light = _GlowColor.rgb * (halo * halo * (0.55 + pulse * _PulseStrength));
+                light += _CoreColor.rgb * (fork * (0.65 + 0.35 * pulse));
+                return half4(lerp(light * _LightStrength, bolt, alpha) * fade, alpha * fade);
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float age = _Time.y - _PulseStart;
-                // 같은 머티리얼을 사용하는 적중 스프라이트에는 선 폭이 없다.
+                float age = max(0.0, _Time.y - _PulseStart);
                 if (_LineRatio <= 0.0)
-                {
-                    half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
-                    float2 p = input.uv * 2.0 - 1.0;
-                    float falloff = 1.0 - smoothstep(0.0, 1.0, dot(p, p));
-                    float fade = 1.0 - smoothstep(0.035, 0.20, age);
-                    return ApplyLight(sprite, falloff * fade);
-                }
-
-                float side = abs(input.uv.y * 2.0 - 1.0);
-                float edge = side / _LineRatio;
-                float feather = clamp(fwidth(input.uv.y) / _LineRatio, 0.001, 0.24);
-                // Stretch UV를 따라 민트색 심이 한 번 넓어졌다가 원래 폭으로 돌아온다.
-                float position = age / 0.115;
-                float pulse = 1.0 - smoothstep(0.05, 0.23, abs(input.uv.x - position));
-                float ratio = lerp(_CoreRatio, 0.9, pulse * _PulseStrength);
-                float rim = smoothstep(ratio - feather, ratio + feather, edge);
-                half4 bolt = lerp(_CoreColor, _GlowColor, rim);
-                bolt.a *= 1.0 - smoothstep(1.0 - feather, 1.0 + feather, edge);
-                float glow = 1.0 - smoothstep(_LineRatio, 1.0, side);
-                return ApplyLight(bolt, glow * glow * (0.45 + 0.55 * pulse * _PulseStrength));
+                    return Burst(input.uv, age);
+                return Bolt(input.uv, age);
             }
             ENDHLSL
         }

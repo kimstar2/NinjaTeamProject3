@@ -15,6 +15,9 @@ namespace _Members.JJW._01.Code
     public sealed class StaticChain : PlayerSkills
     {
         [SerializeField, Min(0.1f)] private float duration = 6f;
+
+        [Header("스태틱 추가 피해 (대상당)")]
+        [Tooltip("평타 피해와 별개로 첫 대상과 번개가 튕긴 각 대상에게 한 번씩 주는 피해입니다.")]
         [SerializeField, Min(1)] private int bonusDamage = 10;
 
         [Header("연쇄 번개 (첫 적 포함)")]

@@ -10,18 +10,25 @@ namespace _Members.PJH._01.Script.Skill
     public abstract class AbstractSkill : MonoBehaviour, IPoolable
     {
         [Header("Skill Info")]
-        [field:SerializeField] public SkillDataSO SkillData { get; private set; }
-        [field: SerializeField] public PoolItemSO Item {get; private set;} 
-        
+        [field: SerializeField]
+        public SkillDataSO SkillData { get; private set; }
+
+        private SkillDataSO _castSkillData;
+
+        protected SkillDataSO ActiveSkillData => _castSkillData != null
+            ? _castSkillData
+            : SkillData;
+
+        [field: SerializeField] public PoolItemSO Item { get; private set; }
+
         protected Animator animator;
-        
-        [Header("Radius Info")]
-        protected RangeWarning rangeWarning;
-        [field: SerializeField] public Color BaseColor {get; private set;}
-        [field: SerializeField] public Color MaxColor {get; private set;}
+
+        [Header("Radius Info")] protected RangeWarning rangeWarning;
+        [field: SerializeField] public Color BaseColor { get; private set; }
+        [field: SerializeField] public Color MaxColor { get; private set; }
 
         private bool isSkillEnd;
-        
+
         protected virtual void Awake()
         {
             animator = GetComponent<Animator>();
@@ -37,7 +44,12 @@ namespace _Members.PJH._01.Script.Skill
 
         }
 
-        public virtual async UniTask UseSkillAsync(CancellationToken token)
+        public void SetCastSkillData(SkillDataSO data)
+        {
+            _castSkillData = data;
+        }
+
+    public virtual async UniTask UseSkillAsync(CancellationToken token)
         {
             isSkillEnd = false;
             SkillAnimation();
@@ -57,7 +69,7 @@ namespace _Members.PJH._01.Script.Skill
                 return false;
             }
 
-            float duration = SkillData.castTime;
+            float duration = ActiveSkillData.castTime;
             if (duration <= 0f)
                 return true;
 
@@ -97,7 +109,7 @@ namespace _Members.PJH._01.Script.Skill
 
                 if (statusEffect != null)
                 {
-                    foreach (var effect in SkillData.onHitEffects)
+                    foreach (var effect in ActiveSkillData.onHitEffects)
                     {
                         if (effect.type == StatusEffectType.Slow)
                             statusEffect.ApplySlow(effect.slowAmount, effect.duration);
@@ -110,13 +122,14 @@ namespace _Members.PJH._01.Script.Skill
         
         protected void ApplySkillHit(IDamageable target, Vector2 direction)
         {
-            target.ApplyDamage(new DamageData(SkillData.skillDamage, direction));
+            target.ApplyDamage(new DamageData(ActiveSkillData.skillDamage, direction));
             CheckSkillStatusEffect(target);
         }
 
         public GameObject GameObject => gameObject;
         public void ResetItem()
         {
+            _castSkillData = null;
         }
         
         public virtual void EndDestroy()

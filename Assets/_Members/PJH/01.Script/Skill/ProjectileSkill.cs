@@ -31,6 +31,7 @@ namespace _Members.PJH._01.Script.Skill
         private Pool _localPool;
 
         private Action<Vector2> _onLaunched; 
+        private Material _defaultProjectileMaterial;
 
         public bool UseScenePoolFallback => useScenePoolFallback;
 
@@ -42,6 +43,9 @@ namespace _Members.PJH._01.Script.Skill
 
             if (rangeWarning != null)
                 rangeWarning.TryGetComponent(out _warningRenderer);
+            
+            if(projectileRenderer != null)
+                _defaultProjectileMaterial = projectileRenderer.material;
         }
 
         internal void SetLocalPool(Pool pool)
@@ -113,8 +117,7 @@ namespace _Members.PJH._01.Script.Skill
                 UpdateAimDirection(_aimTarget);
             _aimTarget = null;
 
-            if (projectileRenderer != null)
-                projectileRenderer.enabled = true;
+            ChangeMaterial();
 
             _remainingDistance = maxTravelDistance;
             _onLaunched?.Invoke(_direction);
@@ -153,8 +156,14 @@ namespace _Members.PJH._01.Script.Skill
                 1f);
         }
 
-        private void NuckBack(Vector2 dir)
+        private void ChangeMaterial()
         {
+            Material shotMaterial = ActiveSkillData.projectileMaterial;
+            
+            projectileRenderer.sharedMaterial = shotMaterial != null ?
+                shotMaterial : _defaultProjectileMaterial;
+
+            projectileRenderer.enabled = true;
         }
 
         private bool IsWall(Collider2D collider)

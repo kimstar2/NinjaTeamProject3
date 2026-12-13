@@ -15,6 +15,7 @@ namespace _Members.JJW._01.Code
 
         private SpriteRenderer _renderer;
         private Sprite _missileSprite;
+        private Material _baseMaterial;
         private TrailRenderer _trail;
         private MissileTarget _target;
         private Vector2 _start;
@@ -31,8 +32,9 @@ namespace _Members.JJW._01.Code
         {
             _renderer = GetComponent<SpriteRenderer>();
             _missileSprite = _renderer.sprite;
+            _baseMaterial = _renderer.sharedMaterial;
             _trail = gameObject.AddComponent<TrailRenderer>();
-            _trail.sharedMaterial = _renderer.sharedMaterial;
+            _trail.sharedMaterial = _baseMaterial;
             _trail.sortingOrder = _renderer.sortingOrder - 1;
             _trail.time = 0.115f;
             _trail.minVertexDistance = 0.03f;
@@ -64,8 +66,11 @@ namespace _Members.JJW._01.Code
             _trail.emitting = false;
         }
 
-        internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher)
+        internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher,
+            Material lightMaterial = null)
         {
+            // 적과 같은 미사일 풀을 쓴다. 발사체에만 플레이어의 광원 머티리얼을 적용한다.
+            _renderer.sharedMaterial = lightMaterial != null ? lightMaterial : _baseMaterial;
             _target = target;
             _finisher = finisher;
             _lastTick = Time.time;
@@ -159,6 +164,7 @@ namespace _Members.JJW._01.Code
         private void OnDisable()
         {
             _target = null;
+            _renderer.sharedMaterial = _baseMaterial;
             _trail.emitting = false;
             _trail.Clear();
         }

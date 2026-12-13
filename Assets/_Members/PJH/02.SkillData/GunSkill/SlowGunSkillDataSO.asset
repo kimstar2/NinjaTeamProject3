@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
+  m_Name: SlowGunSkillDataSO
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
+  maxRadius: 0
+  skillID: 1008
+  skillName: Gun
+  skillType: 1
+  spawnPattern: 0
+  targetOffset: 1
+  skillDamage: 10
+  coolTime: 3
+  castTime: 0.55
+  skillAnimHash: {fileID: 11400000, guid: 5a9f7331fc866c445c866b4d824eb42b, type: 2}
+  skillPoolItem: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
+  projectileMaterial: {fileID: 2100000, guid: 958dade37a0d09f4595705e433cfbd0c, type: 2}
+  projectileCount: 1
+  projectileSpreadAngle: 60
+  trackTargetDuringCast: 1
+  onHitEffects:
+  - type: 2
+    duration: 0.6
+    slowAmount: 0.8

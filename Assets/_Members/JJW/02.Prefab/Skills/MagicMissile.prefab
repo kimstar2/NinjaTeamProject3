@@ -237,7 +237,7 @@ MonoBehaviour:
   leftFire: {fileID: 603974874057018982}
   rightFire: {fileID: 2017330311193829862}
   missileItem: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
-  damagePerMissile: 10
+  damagePerMissile: 15
   chargeTime: 0.06
   waveInterval: 0.08
 --- !u!1 &5218437173446580754
@@ -298,7 +298,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6657e4c810de44ef966757668bb601ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -389,7 +389,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6657e4c810de44ef966757668bb601ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

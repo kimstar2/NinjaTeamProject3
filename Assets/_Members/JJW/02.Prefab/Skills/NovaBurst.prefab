@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.NovaBurst
   radius: 8
-  damage: 30
+  damage: 60
   chargeTime: 0.5
   cooldown: 3
   chargeSlowAmount: 0.45
