@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 3051f18d792ad564389d69b4bec2666b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3919794809239841889
+    second: thermal-column_0
+  - first:
+      213: -5755628977466527205
+    second: thermal-column_1
+  - first:
+      213: 4296378461778033905
+    second: thermal-column_2
+  - first:
+      213: -8803437892551790
+    second: thermal-column_3
+  - first:
+      213: -3243435251805676659
+    second: thermal-column_4
+  - first:
+      213: -2567792342270818479
+    second: thermal-column_5
+  - first:
+      213: -6778066413046061613
+    second: thermal-column_6
+  - first:
+      213: 2341074376200032526
+    second: thermal-column_7
+  - first:
+      213: -5702883161511258766
+    second: thermal-column_8
+  - first:
+      213: -61401551825957423
+    second: thermal-column_9
+  - first:
+      213: -554699131182573579
+    second: thermal-column_10
+  - first:
+      213: 3115819295994725090
+    second: thermal-column_11
+  - first:
+      213: -5640462132177091091
+    second: thermal-column_12
+  - first:
+      213: -1055064724955596866
+    second: thermal-column_13
+  - first:
+      213: -8433516864504889932
+    second: thermal-column_14
+  - first:
+      213: -7303820211162826199
+    second: thermal-column_15
+  - first:
+      213: 3939584474705707076
+    second: thermal-column_16
+  - first:
+      213: -2061109036983814887
+    second: thermal-column_17
+  - first:
+      213: 7076002302660457329
+    second: thermal-column_18
+  - first:
+      213: 3689138466631197559
+    second: thermal-column_19
+  - first:
+      213: 8778251777734846953
+    second: thermal-column_20
+  - first:
+      213: 6497607699362431214
+    second: thermal-column_21
+  - first:
+      213: -1161906945859987055
+    second: thermal-column_22
+  - first:
+      213: 3210817475435065025
+    second: thermal-column_23
+  - first:
+      213: 4343203136956187393
+    second: thermal-column_24
+  - first:
+      213: 2201774941391789138
+    second: thermal-column_25
+  - first:
+      213: -5457498518300981674
+    second: thermal-column_26
+  - first:
+      213: 3747502469601121710
+    second: thermal-column_27
+  - first:
+      213: 580930868865157642
+    second: thermal-column_28
+  - first:
+      213: 1284476775375102037
+    second: thermal-column_29
+  - first:
+      213: 7272925410110734345
+    second: thermal-column_30
+  - first:
+      213: 6829928231189053721
+    second: thermal-column_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 36
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thermal-column_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 769
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c292d6c98e56630800000000000000
+      internalID: 3919794809239841889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 760
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12b92b80f5ef10b0800000000000000
+      internalID: -5755628977466527205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_2
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 752
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc3be2a27dcf9b30800000000000000
+      internalID: 4296378461778033905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_3
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 745
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bbc93e159b0eff0800000000000000
+      internalID: -8803437892551790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_4
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 740
+        width: 104
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b942ca2d00df2d0800000000000000
+      internalID: -3243435251805676659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_5
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 736
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157cafd287e5d5cd0800000000000000
+      internalID: -2567792342270818479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_6
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 590
+        width: 116
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5226252887fe1a0800000000000000
+      internalID: -6778066413046061613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_7
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e011c2addba2d7020800000000000000
+      internalID: 2341074376200032526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_8
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2759092daf94bd0b0800000000000000
+      internalID: -5702883161511258766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_9
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd81ca2d9bd52ff0800000000000000
+      internalID: -61401551825957423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_10
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f715a044105d48f0800000000000000
+      internalID: -554699131182573579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_11
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2c212342d9d3b20800000000000000
+      internalID: 3115819295994725090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_12
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 589
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5ca82439d09b1b0800000000000000
+      internalID: -5640462132177091091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_13
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7f9fdf838ab51f0800000000000000
+      internalID: -1055064724955596866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_14
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd7beb281126fa80800000000000000
+      internalID: -8433516864504889932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_15
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a325a173e93aa90800000000000000
+      internalID: -7303820211162826199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_16
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4404a79f4373ca630800000000000000
+      internalID: 3939584474705707076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_17
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9157b3740487563e0800000000000000
+      internalID: -2061109036983814887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_18
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1733cef9a92033260800000000000000
+      internalID: 7076002302660457329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_19
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 445
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77328c6b3e3723330800000000000000
+      internalID: 3689138466631197559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_20
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9a3d09b7d92d970800000000000000
+      internalID: 8778251777734846953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_21
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0475ad6c32c2a50800000000000000
+      internalID: 6497607699362431214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_22
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199d4fde9c310efe0800000000000000
+      internalID: -1161906945859987055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_23
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce6ce57b7d1f8c20800000000000000
+      internalID: 3210817475435065025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_24
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103c2a5ed38264c30800000000000000
+      internalID: 4343203136956187393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_25
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c9309c4a64e8e10800000000000000
+      internalID: 2201774941391789138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_26
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 301
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656037e33021344b0800000000000000
+      internalID: -5457498518300981674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_27
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 157
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5597714adc10430800000000000000
+      internalID: 3747502469601121710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_28
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 158
+        width: 116
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a44cd1c81ef0800800000000000000
+      internalID: 580930868865157642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_29
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 158
+        width: 116
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550e87e52d063d110800000000000000
+      internalID: 1284476775375102037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_30
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 158
+        width: 116
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900009b702f9ee460800000000000000
+      internalID: 7272925410110734345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thermal-column_31
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 159
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9118f6d2a87c8ce50800000000000000
+      internalID: 6829928231189053721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thermal-column_0: 3919794809239841889
+      thermal-column_1: -5755628977466527205
+      thermal-column_10: -554699131182573579
+      thermal-column_11: 3115819295994725090
+      thermal-column_12: -5640462132177091091
+      thermal-column_13: -1055064724955596866
+      thermal-column_14: -8433516864504889932
+      thermal-column_15: -7303820211162826199
+      thermal-column_16: 3939584474705707076
+      thermal-column_17: -2061109036983814887
+      thermal-column_18: 7076002302660457329
+      thermal-column_19: 3689138466631197559
+      thermal-column_2: 4296378461778033905
+      thermal-column_20: 8778251777734846953
+      thermal-column_21: 6497607699362431214
+      thermal-column_22: -1161906945859987055
+      thermal-column_23: 3210817475435065025
+      thermal-column_24: 4343203136956187393
+      thermal-column_25: 2201774941391789138
+      thermal-column_26: -5457498518300981674
+      thermal-column_27: 3747502469601121710
+      thermal-column_28: 580930868865157642
+      thermal-column_29: 1284476775375102037
+      thermal-column_3: -8803437892551790
+      thermal-column_30: 7272925410110734345
+      thermal-column_31: 6829928231189053721
+      thermal-column_4: -3243435251805676659
+      thermal-column_5: -2567792342270818479
+      thermal-column_6: -6778066413046061613
+      thermal-column_7: 2341074376200032526
+      thermal-column_8: -5702883161511258766
+      thermal-column_9: -61401551825957423
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

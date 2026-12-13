@@ -105,8 +105,6 @@ namespace _Members.PJH._01.Script.Skill
                             statusEffect.ApplyStun(effect.duration);
                     }
                 }
-                
-                
             }
         }
         
