@@ -462,6 +462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
+  <WallMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
   bakedData: {fileID: 11400000, guid: dae4025ab299d784bb6e590289a9cb9d, type: 2}
   isDrawGizmo: 1
@@ -725,7 +726,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[4].item
@@ -740,6 +741,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[7].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[4].parentTrm
       value: 
       objectReference: {fileID: 1603202775}
@@ -749,6 +754,10 @@ PrefabInstance:
       objectReference: {fileID: 1603202775}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[6].parentTrm
+      value: 
+      objectReference: {fileID: 1603202775}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[7].parentTrm
       value: 
       objectReference: {fileID: 1603202775}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}

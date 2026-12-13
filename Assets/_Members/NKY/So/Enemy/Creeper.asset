@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
   m_Name: Creeper
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
-  enemySprite: {fileID: 0}
+  enemySprite: {fileID: -731365450131232053, guid: dea9cbfcdf6d0174db41462709d90340, type: 3}
   enemyAnim: {fileID: 0}
-  enemyType: 0
-  isElite: 0
-  eliteElemental: 0
-  maxHealth: 0
-  defense: 0
-  moveSpeed: 0
-  attack: 0
-  attackRange: 0
-  attackCooldown: 0
-  weaponData: {fileID: 0}
-  skillData: {fileID: 0}
-  detectRange: 0
-  outDetectRange: 0
+  enemyType: 2
+  isElite: 1
+  eliteElemental: 1
+  maxHealth: 150
+  defense: 50
+  moveSpeed: 2.5
+  attack: 40
+  attackRange: 1
+  attackCooldown: 0.3
+  weaponData: {fileID: 11400000, guid: 83fb98ec0f1376c40bc84dd2f1b312cb, type: 2}
+  skillData: {fileID: 11400000, guid: da16af0a60201a74d98b44c25fdfdfe8, type: 2}
+  detectRange: 12
+  outDetectRange: 25

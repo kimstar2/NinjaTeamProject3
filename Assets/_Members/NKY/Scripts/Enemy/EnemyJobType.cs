@@ -3,6 +3,7 @@
     public enum EnemyJobType
     {
         Rush, // 돌격
-        Bomb  // 크리퍼
+        Bomb,  // 크리퍼
+        Null
     }
 }
