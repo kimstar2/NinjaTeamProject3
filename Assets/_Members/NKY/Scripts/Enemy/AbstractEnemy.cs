@@ -44,7 +44,8 @@ namespace _Members.NKY.Scripts.Enemy
             base.AfterInitializeModules();
             
             HealthCompo.OnHit += Hit;
-            SkillCompo.OnStartSkill += AttackCancel;
+            if (EnemyData.isElite && SkillCompo != null)
+                SkillCompo.OnStartSkill += AttackCancel;
         }
 
         protected override void InitializeModules()
@@ -170,7 +171,8 @@ namespace _Members.NKY.Scripts.Enemy
         {
             base.OnDestroy();
             HealthCompo.OnHit -= Hit;
-            SkillCompo.OnStartSkill -= AttackCancel;
+            if (EnemyData.isElite && SkillCompo != null)
+                SkillCompo.OnStartSkill -= AttackCancel;
         }
 
 
