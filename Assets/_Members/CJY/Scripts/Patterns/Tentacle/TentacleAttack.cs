@@ -1,4 +1,5 @@
 using System.Collections;
+using _Members.CJY.Scripts.Visual;
 using UnityEngine;
 
 namespace _Members.CJY.Scripts.Patterns.Tentacle
@@ -10,16 +11,21 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
         [SerializeField] private float windup = 0.5f;
         [SerializeField] private float recover = 0.4f;
 
-        private Transform _target;
+        private Vector2 _center;
+        private PatternVisual _visual;
 
         public override IEnumerator Play()
         {
-            _target = Target;
-            if (_target == null) yield break;
+            Transform target = Target;
+            if (target == null) yield break;
 
-            Boss.RenderCompo.Flip(_target.position);
+            float facing = target.position.x < BossPos.x ? -1f : 1f;
+            _center = BossPos + Vector2.right * (facing * boxSize.x * 0.5f);
+
+            Boss.RenderCompo.Flip(target.position);
             Boss.RenderCompo.PlayAnim(BossAnim.ATTACK);
-            yield return new WaitForSeconds(windup);
+            _visual = ShowBox(_center, boxSize, 0f);
+            yield return WaitHit(windup);
 
             AttackTime();
             yield return new WaitForSeconds(recover);
@@ -27,11 +33,9 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
 
         public void AttackTime()
         {
-            if (_target == null) return;
-
-            float facing = _target.position.x < BossPos.x ? -1f : 1f;
-            Vector2 center = BossPos + Vector2.right * (facing * boxSize.x * 0.5f);
-            HitBox(center, boxSize, 0f, Damage());
+            HitBox(_center, boxSize, 0f, Damage());
+            HitVisual(_visual);
+            _visual = null;
         }
     }
 }

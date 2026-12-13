@@ -14,7 +14,6 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         [field: SerializeField] public bool IsRightHand { get; private set; }
         [SerializeField, MinMaxRangeSlider(1f, 10f)] private Vector2 attackRange;
         [SerializeField] private CircleOverlap attackOverlap;
-        [SerializeField] private float damage = 10f;
 
         [Header("Tween Setting")]
         [SerializeField] private TweenMotion outwardMotion;
@@ -27,6 +26,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
         private Vector2 _previousCenter;
         private Vector3 _originPos;
         private Tween _motion;
+        private float _attackDamage;
 
         public event Action<DamageData> OnAttackSuccess;
         public event Action OnAttackMotionEnd;
@@ -34,9 +34,10 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
         private void Awake() => _originPos = transform.localPosition;
 
-        public void Attack(Vector2 pos)
+        public void Attack(Vector2 pos, float attackDamage)
         {
             _motion?.Kill();
+            _attackDamage = attackDamage;
             transform.localPosition = _originPos;
             float distance = Vector2.Distance(pos, transform.position);
             Vector3 end = Vector3.right * Mathf.Clamp(distance, attackRange.x, attackRange.y);
@@ -63,7 +64,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
             if (target != null)
             {
-                var damageData = new DamageData(damage, transform.right, target);
+                var damageData = new DamageData(_attackDamage, transform.right, target);
                 target.ApplyDamage(damageData);
                 onHit?.Invoke();
                 OnAttackSuccess?.Invoke(damageData);

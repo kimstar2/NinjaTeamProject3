@@ -54,6 +54,7 @@ namespace _Members.PJH._01.Script
 
         [Range(1, 32)] public int projectileCount = 1;
         [Range(0f, 180f)] public float projectileSpreadAngle;
+        public bool trackTargetDuringCast;
         
         
         

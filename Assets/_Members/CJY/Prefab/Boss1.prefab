@@ -47,7 +47,7 @@ MonoBehaviour:
   <TargetTransform>k__BackingField: {fileID: 4356202577038231654}
   <ContactFilter>k__BackingField:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 3680651626741801540}
   - component: {fileID: 5390897792584615991}
   - component: {fileID: 8799361921530985102}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Boss1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +214,8 @@ MonoBehaviour:
   bossData: {fileID: 11400000, guid: 62a0d3d805414f94dbebf5208da5cba3, type: 2}
   boxHit: {fileID: 2647201749130951500}
   circleHit: {fileID: 4779250772185901137}
+  boxVisual: {fileID: 11400000, guid: 571a73d917ffa684095761049f9091d5, type: 2}
+  circleVisual: {fileID: 11400000, guid: 97aa9b5639d6cf6448cbea65ad6eea2a, type: 2}
   attack: {fileID: 5529643276705524506}
   patterns:
   - {fileID: 9092422368535172378}
@@ -326,7 +328,7 @@ MonoBehaviour:
   <TargetTransform>k__BackingField: {fileID: 4766425059982457479}
   <ContactFilter>k__BackingField:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
@@ -394,6 +396,8 @@ MonoBehaviour:
   useGlobalCool: 0
   minRange: 0
   maxRange: 99
+  boxSprite: {fileID: 0}
+  circleSprite: {fileID: 0}
   boxSize: {x: 4, y: 2}
   windup: 0.3
   recover: 0.5
@@ -413,6 +417,8 @@ MonoBehaviour:
   useGlobalCool: 1
   minRange: 0
   maxRange: 8
+  boxSprite: {fileID: 0}
+  circleSprite: {fileID: 0}
   count: 3
   width: 14
   distance: 9
@@ -436,6 +442,8 @@ MonoBehaviour:
   useGlobalCool: 1
   minRange: 5
   maxRange: 11
+  boxSprite: {fileID: 0}
+  circleSprite: {fileID: 0}
   dashSpeed: 16
   dashMaxDistance: 10
   dashWidth: 1.5
@@ -458,6 +466,8 @@ MonoBehaviour:
   useGlobalCool: 1
   minRange: 4
   maxRange: 11
+  boxSprite: {fileID: 0}
+  circleSprite: {fileID: 0}
   windup: 1
   crossSpeed: 4
   maxDistance: 11
@@ -480,6 +490,8 @@ MonoBehaviour:
   useGlobalCool: 1
   minRange: 3
   maxRange: 10
+  boxSprite: {fileID: 0}
+  circleSprite: {fileID: 0}
   angles:
   - 90
   - 60

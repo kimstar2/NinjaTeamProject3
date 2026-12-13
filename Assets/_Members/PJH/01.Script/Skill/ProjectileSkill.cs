@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using _Members.KJY._01.Scripts.Agent.Combat;
@@ -19,6 +20,9 @@ namespace _Members.PJH._01.Script.Skill
 
         private readonly List<RaycastHit2D> _hits = new();
         private Vector2 _direction;
+        private Transform _aimTarget;
+        private Quaternion _aimOffset;
+        private SpriteRenderer _warningRenderer;
         private float _remainingDistance;
         private bool _playLaunchFeedback = true;
 
@@ -26,13 +30,18 @@ namespace _Members.PJH._01.Script.Skill
         [SerializeField] private bool useScenePoolFallback;
         private Pool _localPool;
 
-        internal bool UseScenePoolFallback => useScenePoolFallback;
+        private Action<Vector2> _onLaunched; 
+
+        public bool UseScenePoolFallback => useScenePoolFallback;
 
         protected override void Awake()
         {
             base.Awake();
             if (projectileRenderer == null)
                 projectileRenderer = GetComponent<SpriteRenderer>();
+
+            if (rangeWarning != null)
+                rangeWarning.TryGetComponent(out _warningRenderer);
         }
 
         internal void SetLocalPool(Pool pool)
@@ -48,12 +57,35 @@ namespace _Members.PJH._01.Script.Skill
                 base.EndDestroy();
         }
 
+
+        public void SetLaunchCallBack(Action<Vector2> callBack)
+        {
+            _onLaunched = callBack;
+        }
+
         public void SetDirection(Vector2 direction)
         {
             _direction = direction.normalized;
+
+            if (projectileRenderer != null && _direction != Vector2.zero)
+                projectileRenderer.transform.right = _direction;
         }
 
-        internal void SuppressLaunchFeedback()
+        public void AimAt(Transform target, float angleOffset, bool trackDuringCast)
+        {
+            _aimOffset = Quaternion.AngleAxis(angleOffset, Vector3.forward);
+            _aimTarget = trackDuringCast ? target : null;
+            UpdateAimDirection(target);
+        }
+
+        private void UpdateAimDirection(Transform target)
+        {
+            Vector2 aim = target.position - transform.position;
+            if (aim != Vector2.zero)
+                SetDirection(_aimOffset * (Vector3)aim);
+        }
+
+        public void SuppressLaunchFeedback()
         {
             _playLaunchFeedback = false;
         }
@@ -77,13 +109,28 @@ namespace _Members.PJH._01.Script.Skill
             if (!await CastAfterWarning(token))
                 return;
 
+            if (_aimTarget != null)
+                UpdateAimDirection(_aimTarget);
+            _aimTarget = null;
+
             if (projectileRenderer != null)
                 projectileRenderer.enabled = true;
 
             _remainingDistance = maxTravelDistance;
+            _onLaunched?.Invoke(_direction);
 
             if (_playLaunchFeedback && impactFeedback != null)
                 impactFeedback.PlayFeedbacks();
+        }
+
+        private void LateUpdate()
+        {
+            if (_aimTarget == null)
+                return;
+
+            UpdateAimDirection(_aimTarget);
+            if (_warningRenderer != null && _warningRenderer.gameObject.activeInHierarchy && _warningRenderer.sprite != null)
+                SetWarningShape(_warningRenderer.transform, _warningRenderer.sprite.bounds.size);
         }
 
         protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
@@ -104,6 +151,10 @@ namespace _Members.PJH._01.Script.Skill
                 length / spriteSize.x,
                 hitArea.Radius * 2f / spriteSize.y,
                 1f);
+        }
+
+        private void NuckBack(Vector2 dir)
+        {
         }
 
         private bool IsWall(Collider2D collider)
@@ -163,6 +214,7 @@ namespace _Members.PJH._01.Script.Skill
         {
             _localPool = null;
             _playLaunchFeedback = true;
+            _aimTarget = null;
             _direction = Vector2.zero;
             _remainingDistance = 0f;
         }

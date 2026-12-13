@@ -60,7 +60,6 @@ namespace _Members.NKY.Scripts
                 token.ThrowIfCancellationRequested();
                 StartAstarMove(target.transform.position, token).Forget();
                 await UniTask.Delay(100, cancellationToken: token);
-                
             }
         }
 

@@ -1,14 +1,19 @@
 ﻿using System;
-using _Members.KJY._01.Scripts.Player;
+using _Members.KJY._01.Scripts.Player.Stats;
 using _TevLib.ModuleSystem;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 {
     public abstract class AbstractWeapon : MonoBehaviour , IWeapon
     {
         [field:SerializeField] public SpriteRenderer[] WeaponRenderer { get; set; }
+        [SerializeField] private UnityEvent onAttackFeedback;
+        [SerializeField] private UnityEvent onHitFeedback;
         public ModuleOwner WeaponOwner { get; private set; }
+        private AgentStats _ownerStats;
+        protected float AttackPower => _ownerStats != null ? _ownerStats.GetStatOrDefault(StatType.AttackPower) : 0f;
 
         protected DamageData DamageData;
         public event Action<DamageData> OnAttackSuccess;
@@ -23,6 +28,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
         public virtual void SetOwner(ModuleOwner moduleOwner)
         {
             WeaponOwner = moduleOwner;
+            _ownerStats = moduleOwner.GetModule<AgentStats>();
         }
         
         public void SetWeaponData(WeaponDataSO weaponData)
@@ -32,8 +38,13 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon
 
         public abstract void Attack(AttackData data);
 
-        protected virtual void AttackSuccess() 
-            => OnAttackSuccess?.Invoke(DamageData);
+        protected void PlayAttackFeedback() => onAttackFeedback?.Invoke();
+
+        protected virtual void AttackSuccess()
+        {
+            OnAttackSuccess?.Invoke(DamageData);
+            onHitFeedback?.Invoke();
+        }
 
         protected void BeginAttack() 
             => OnBeginAttack?.Invoke();

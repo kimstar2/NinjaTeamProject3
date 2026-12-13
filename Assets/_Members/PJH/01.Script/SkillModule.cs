@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading;
 using _Members.KJY._01.Scripts.Player;
+using _Members.NKY.Scripts;
 using _Members.NKY.Scripts.Enemy;
 using _Members.PJH._01.Script.Skill;
 using _TevLib.ModuleSystem;
@@ -22,6 +23,8 @@ namespace _Members.PJH._01.Script
         public bool IsUsingSkill {get; private set;}
         private float lastSkillTime;
         private float currentTime;
+
+        [SerializeField] private KnockbackFeedBack knockBack;
 
         public event Action OnStartSkill;
         public event Action OnEndSkill;
@@ -61,6 +64,13 @@ namespace _Members.PJH._01.Script
             
         }
 
+
+        private void PlayGun(Vector2 firstDir)
+        {
+            knockBack.SetKnockbackNoLimit(-firstDir, 3000f);
+            knockBack.PlayFeedback();
+        }
+        
         private void PrepareSkill(AbstractSkill skill)
         {
             skill.transform.position = transform.position;
@@ -137,7 +147,7 @@ namespace _Members.PJH._01.Script
 
                 if (first is ProjectileSkill projectile && target != null)
                 {
-                    projectile.SetDirection(target.transform.position - first.transform.position);
+                    projectile.AimAt(target.transform, 0f, skillData.trackTargetDuringCast);
                 }
                 else if (first is HomingBurstSkill burst && !burst.TrySetTarget(target))
                 {
@@ -198,7 +208,11 @@ namespace _Members.PJH._01.Script
                 }
 
                 float offset = count == 1 ? 0f : Mathf.Lerp(-halfAngle, halfAngle, (float)i / (count - 1));
-                projectile.SetDirection(Quaternion.AngleAxis(offset, Vector3.forward) * (Vector3)aim);
+                projectile.AimAt(target.transform, offset, skillData.trackTargetDuringCast);
+                
+                if(i == (count - 1) / 2 && knockBack != null)
+                    projectile.SetLaunchCallBack(PlayGun);
+                
                 if (i != (count - 1) / 2)
                     projectile.SuppressLaunchFeedback();
 

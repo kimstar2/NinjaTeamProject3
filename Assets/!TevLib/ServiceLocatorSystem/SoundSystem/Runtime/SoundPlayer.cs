@@ -1,5 +1,5 @@
 using System;
-using Cysharp.Threading.Tasks;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using Random = UnityEngine.Random;
@@ -13,6 +13,8 @@ namespace _TevLib.SoundSystem.Runtime
         [SerializeField] private AudioMixerGroup bgmMixerGroup;
 
         private AudioSource _audioSource;
+        private Coroutine _finishTimer;
+        private bool _playbackActive;
 
         public event Action<SoundPlayer> OnSoundFinished;
 
@@ -23,6 +25,7 @@ namespace _TevLib.SoundSystem.Runtime
 
         public void PlaySound(SoundClipSO clipData)
         {
+            CancelFinishTimer();
             if (clipData.audioType == AudioType.Sfx)
                 _audioSource.outputAudioMixerGroup = sfxMixerGroup;
             else if (clipData.audioType == AudioType.Bgm)
@@ -42,23 +45,38 @@ namespace _TevLib.SoundSystem.Runtime
 
             _audioSource.timeSamples = Mathf.RoundToInt(startTime * clipData.clip.frequency); // frequency = 주파수
             _audioSource.Play();
+            _playbackActive = true;
 
             if (!clipData.isLoop)
             {
                 float duration = (endTime - startTime) / Mathf.Abs(_audioSource.pitch);
-                DisableSoundTimer(duration + 0.2f).Forget();
+                _finishTimer = StartCoroutine(FinishAfter(duration + 0.2f));
             }
         }
 
-        private async UniTaskVoid DisableSoundTimer(float duration)
+        private IEnumerator FinishAfter(float duration)
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(duration));
-            _audioSource.Stop();
-            OnSoundFinished?.Invoke(this);
+            yield return new WaitForSeconds(duration);
+            _finishTimer = null;
+            ForceSoundStop();
+        }
+
+        private void CancelFinishTimer()
+        {
+            if (_finishTimer == null)
+                return;
+
+            StopCoroutine(_finishTimer);
+            _finishTimer = null;
         }
 
         public void ForceSoundStop()
         {
+            if (!_playbackActive)
+                return;
+
+            _playbackActive = false;
+            CancelFinishTimer();
             _audioSource.Stop();
             OnSoundFinished?.Invoke(this);
         }
