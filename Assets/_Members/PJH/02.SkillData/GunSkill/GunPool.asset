@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: ServiceLocatorSystem_assembly::_TevLib.ServiceLocatorSystem.PoolService.PoolItemSO
   itemName: GunBullet
   prefab: {fileID: 8955012734128814149, guid: 58787fa794ef294a97a64a323c2d96b9, type: 3}
-  count: 5
+  count: 1

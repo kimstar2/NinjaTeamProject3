@@ -23,6 +23,7 @@ MonoBehaviour:
   castTime: 0.55
   skillAnimHash: {fileID: 11400000, guid: 5a9f7331fc866c445c866b4d824eb42b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
-  projectileCount: 5
+  projectileCount: 1
   projectileSpreadAngle: 60
+  trackTargetDuringCast: 1
   onHitEffects: []

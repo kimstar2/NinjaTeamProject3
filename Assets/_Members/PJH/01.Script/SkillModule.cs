@@ -137,7 +137,7 @@ namespace _Members.PJH._01.Script
 
                 if (first is ProjectileSkill projectile && target != null)
                 {
-                    projectile.SetDirection(target.transform.position - first.transform.position);
+                    projectile.AimAt(target.transform, 0f, skillData.trackTargetDuringCast);
                 }
                 else if (first is HomingBurstSkill burst && !burst.TrySetTarget(target))
                 {
@@ -198,7 +198,7 @@ namespace _Members.PJH._01.Script
                 }
 
                 float offset = count == 1 ? 0f : Mathf.Lerp(-halfAngle, halfAngle, (float)i / (count - 1));
-                projectile.SetDirection(Quaternion.AngleAxis(offset, Vector3.forward) * (Vector3)aim);
+                projectile.AimAt(target.transform, offset, skillData.trackTargetDuringCast);
                 if (i != (count - 1) / 2)
                     projectile.SuppressLaunchFeedback();
 
