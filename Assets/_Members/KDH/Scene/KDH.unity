@@ -310,11 +310,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2450038200367298636, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Intensity
-      value: 0.2
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3035548082378151711, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Intensity
-      value: 0.19
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3162949256866850788, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Name
