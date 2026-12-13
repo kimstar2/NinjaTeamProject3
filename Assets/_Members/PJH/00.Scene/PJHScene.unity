@@ -289,6 +289,17 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &205864541 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+  m_PrefabInstance: {fileID: 1488919084}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19114cefa12b41ca97fdd3b16f77dec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.KnockbackFeedBack
 --- !u!1001 &232874319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -214358,6 +214369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillEnemy
   skillData: {fileID: 11400000, guid: 06cbc06a98a8f9c40b11156c54fdfa5d, type: 2}
+  knockBack: {fileID: 0}
 --- !u!1001 &1177703594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -215105,15 +215117,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1308430913691757781, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515467869142031658, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: duration
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7673875624412949565, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: knockBack
+      value: 
+      objectReference: {fileID: 205864541}
+    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
+      propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.14534
-      objectReference: {fileID: 0}
-    - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.77014
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8407074427676631617, guid: 9bff088cab22ea2af3cc2033b868d62a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -215951,6 +215971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
+  <WallMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   isDrawGizmo: 1
@@ -215970,6 +215991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
   <GroundMap>k__BackingField: {fileID: 0}
+  <WallMap>k__BackingField: {fileID: 0}
   <ObstaclesMap>k__BackingField: {fileID: 0}
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   isDrawGizmo: 1
@@ -216219,6 +216241,10 @@ PrefabInstance:
     - target: {fileID: 2460125238995071330, guid: 27b6dba00941ada42b34718777d929be, type: 3}
       propertyPath: m_Name
       value: Boom Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460125238995071330, guid: 27b6dba00941ada42b34718777d929be, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5682883742739238228, guid: 27b6dba00941ada42b34718777d929be, type: 3}
       propertyPath: hitFlash
@@ -216510,7 +216536,6 @@ MonoBehaviour:
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   agentRadius: 0.4
   body: {fileID: 0}
-  showDebug: 1
 --- !u!114 &6054479952067066887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216526,7 +216551,6 @@ MonoBehaviour:
   bakedData: {fileID: 11400000, guid: 84baee0e60fd33845a6bce287260b635, type: 2}
   agentRadius: 0.4
   body: {fileID: 0}
-  showDebug: 1
 --- !u!4 &6110264125585760964
 Transform:
   m_ObjectHideFlags: 0
@@ -216830,6 +216854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
   skillData: {fileID: 11400000, guid: 7b6a9506f945e9946b152a44ef4433dc, type: 2}
+  knockBack: {fileID: 0}
 --- !u!114 &7673875623183247591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216843,6 +216868,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillModule
   skillData: {fileID: 11400000, guid: 5817c5e83188c204f8cead69bdf0b22a, type: 2}
+  knockBack: {fileID: 0}
 --- !u!114 &7800789417437536707
 MonoBehaviour:
   m_ObjectHideFlags: 0
