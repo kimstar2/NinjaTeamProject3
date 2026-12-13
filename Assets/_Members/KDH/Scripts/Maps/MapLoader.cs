@@ -1,3 +1,4 @@
+using _Members.KDH.Scripts.UI;
 using System.Diagnostics;
 using UnityEngine;
 
@@ -21,6 +22,7 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private EnemyGenerator _enemyGenerator;
         [SerializeField] private ElevatorGenerator _elevatorGenerator;
         [SerializeField] private EnemyList _enemyList;
+        [SerializeField] private UpdateMinimapUI minimapUIUpdater;
 
         private void Start()
         {
@@ -49,7 +51,7 @@ namespace _Members.KDH.Scripts.Map
                 _colliderGenerator.SetCollider();
                 _enemyGenerator.ApplyMap(_tilemapGenerator);
             }
-            else
+            else if (mapData.mapType == MapType.bossStage)
             {
                 _bossMapGenerator.GenerateMap(_defaultMapData);
                 _spawnPointer.PlayerSpawn();
@@ -64,12 +66,18 @@ namespace _Members.KDH.Scripts.Map
             _enemyList.EnemyAllSubscribe(_elevatorGenerator, _mapGenerator);
         }
 
+        private void UpdateUI()
+        {
+            minimapUIUpdater.UpdateMinimap(_defaultMapData.mapType);
+        }
+
         public void MapLoad(MapSettingSO mapData)
         {
             _defaultMapData = mapData;
             Initalize();
             MapGenerate(mapData);
             ConnectEnemy();
+            UpdateUI();
         }
     }
 }

@@ -25,7 +25,9 @@ namespace _Members.KDH.Scripts.Map
                 }
             }
             while (list[index].mapType != mapType);
-            
+
+            Debug.Log(list[index].name);
+
             return list[index];
         }
     }

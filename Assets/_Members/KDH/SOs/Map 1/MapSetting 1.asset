@@ -17,10 +17,11 @@ MonoBehaviour:
   mapWidth: 90
   mapHeight: 90
   mapDepth: 10
-  roadDepth: 2
+  roadDepth: 4
   splitMinRatio: 0.3
   minRandomSize: 0.5
   maxRandomSize: 0.8
+  bossMap: {fileID: 0}
   seed: 0
   useRandomSeed: 1
   boss: {fileID: 0}

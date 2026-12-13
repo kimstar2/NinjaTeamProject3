@@ -193,6 +193,35 @@ Transform:
   - {fileID: 1953222022}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &373156353 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2221915711056358112, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+  m_PrefabInstance: {fileID: 1462732271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &373156356 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7333722041385473434, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+  m_PrefabInstance: {fileID: 1462732271}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373156353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+--- !u!114 &373156358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373156353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f205819c3bdb9494a9e83e9dfa35501b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.UI.UpdateMinimapUI
+  image: {fileID: 373156356}
 --- !u!1 &401978179
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,6 +285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Utils.Cam.ComboChromaticAberration
   comboApplier: {fileID: 1583849144}
   peakIntensity: 0.12
+  killPeakIntensity: 0.4
   fade:
     dur: 0.35
     ease: 6
@@ -421,57 +451,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
---- !u!1 &503226395
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 503226396}
-  - component: {fileID: 503226397}
-  m_Layer: 0
-  m_Name: Level
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &503226396
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 503226395}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1414455544}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &503226397
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 503226395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e50a1022c8b4480898720fc7e4b7fe36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TileAstar_assembly::_TevLib.TileAstar.PathBaker
-  <GroundMap>k__BackingField: {fileID: 0}
-  <ObstaclesMap>k__BackingField: {fileID: 0}
-  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
-  isDrawGizmo: 1
-  isCornerCheck: 1
-  nodeColor: {r: 0.5471698, g: 0, b: 0, a: 1}
-  edgeColor: {r: 1, g: 0.6367924, b: 0.6367924, a: 1}
 --- !u!1 &543205307
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,34 +706,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 301849270}
     m_Modifications:
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[4].item
-      value: 
-      objectReference: {fileID: 11400000, guid: f69493268befc17498f2e358fc68de50, type: 2}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[5].item
-      value: 
-      objectReference: {fileID: 11400000, guid: 78cc108c3e5bdf447adff313b40be783, type: 2}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[6].item
-      value: 
-      objectReference: {fileID: 11400000, guid: 59e55ea9edfc5d846a1a23a39cfc0650, type: 2}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[4].parentTrm
-      value: 
-      objectReference: {fileID: 1603202775}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[5].parentTrm
-      value: 
-      objectReference: {fileID: 1603202775}
-    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-      propertyPath: poolItemSetterList.Array.data[6].parentTrm
-      value: 
-      objectReference: {fileID: 1603202775}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: m_Name
       value: PoolService
@@ -1149,7 +1100,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2056465879}
-  - {fileID: 503226396}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1432457662 stripped
@@ -1638,7 +1588,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2221915711056358112, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 373156358}
   m_SourcePrefab: {fileID: 100100000, guid: 84e7da62193af7240a7cbd74ef3a807f, type: 3}
 --- !u!20 &1462732272 stripped
 Camera:
@@ -1723,14 +1676,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1276349892}
     m_Modifications:
-    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-      propertyPath: lensFlare.volume
-      value:
-      objectReference: {fileID: 401978184}
-    - target: {fileID: 7465340131060312856, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-      propertyPath: chromaticAberration
-      value:
-      objectReference: {fileID: 401978182}
     - target: {fileID: 1332868942694670327, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
       propertyPath: subHealthBar
       value: 
@@ -1851,10 +1796,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PC
       objectReference: {fileID: 0}
-    - target: {fileID: 8975872220887570994, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1901,11 +1842,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d348f8708b746f09027f022e11a1a0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerStats
---- !u!4 &1603202775 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5570238668626059552, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
-  m_PrefabInstance: {fileID: 1026593137}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1781992788
 GameObject:
   m_ObjectHideFlags: 0
@@ -2196,9 +2132,14 @@ PrefabInstance:
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: _defaultMapData
       value: 
-      objectReference: {fileID: 11400000, guid: a828834b112b72841a7828e81bc8aee8, type: 2}
+      objectReference: {fileID: 11400000, guid: 1ad15a262bfb18b4db45a2481edf74ff, type: 2}
+    - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+      propertyPath: minimapUIUpdater
+      value: 
+      objectReference: {fileID: 373156358}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9081402551636765571, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6657171793178459237, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       insertIndex: -1
