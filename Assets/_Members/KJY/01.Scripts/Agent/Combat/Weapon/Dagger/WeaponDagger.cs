@@ -32,19 +32,21 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Dagger
             if (!data.IsAttacking) return;
             
             BeginAttack();
+            PlayAttackFeedback();
             
             IsAttacking = true;
             CanChange = false;
             
             AttackTween();
+            float damage = AttackPower;
             attackOverlap.Detect();
             for (int i = 0; i < attackOverlap.Count; i++)
             {
                 if (attackOverlap.Result[i].TryGetComponent(out IDamageable damageable))
                 {
-                    AttackSuccess();
-                    DamageData = new DamageData(2f, data.WorldMousePos,damageable);
+                    DamageData = new DamageData(damage, data.WorldMousePos, damageable);
                     damageable.ApplyDamage(DamageData);
+                    AttackSuccess();
                 }
             }
         }
