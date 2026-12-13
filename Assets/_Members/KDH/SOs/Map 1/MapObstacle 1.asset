@@ -12,12 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e3bd6b1d2cacf140aaa2bd2c1e96cd4, type: 3}
   m_Name: MapObstacle 1
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Maps.MapObstacleSO
-  countEachRoom: 7
+  countEachRoom: 4
   obstacles:
   - {fileID: 11400000, guid: b1cc6651bdaf77b449c4ce9b4c251eaf, type: 2}
   - {fileID: 11400000, guid: 32872b0a833c9bb4ab6ffa8292a87cf2, type: 2}
   - {fileID: 11400000, guid: 744e8803fe928844e94519b79ae7318d, type: 2}
   - {fileID: 11400000, guid: d7f462abe6db3b748b4bbad03f240bcd, type: 2}
+  - {fileID: 11400000, guid: d7f462abe6db3b748b4bbad03f240bcd, type: 2}
+  - {fileID: 11400000, guid: d7f462abe6db3b748b4bbad03f240bcd, type: 2}
+  - {fileID: 11400000, guid: d7f462abe6db3b748b4bbad03f240bcd, type: 2}
   - {fileID: 11400000, guid: b1de8f43ce0f754458d7e8f5a7061d21, type: 2}
   - {fileID: 11400000, guid: 2835cce6214f05b4fac9faa7ae41202a, type: 2}
   - {fileID: 11400000, guid: 049fa9742d9b7ce4ab96d5152e18b915, type: 2}
+  - {fileID: 11400000, guid: 868b10513a652424db4dbe4dfe039f73, type: 2}
+  - {fileID: 11400000, guid: 679eec65e5dbb8b4cb74aa221e0a3cf9, type: 2}
+  - {fileID: 11400000, guid: fe5eaf40844323f45843002d1b345a0b, type: 2}

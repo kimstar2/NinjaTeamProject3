@@ -7,6 +7,7 @@ using _Members.KJY._01.Scripts.Stat;
 using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.PJH._01.Script;
 using _TevLib.FeedbackSystem;
+using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using MoreMountains.Feedbacks;
 using Unity.Behavior;
@@ -114,6 +115,8 @@ namespace _Members.NKY.Scripts.Enemy
             HitBox.HitboxCollider.enabled = false;
             GhostCompo.ChangeData(EnemyData);
             GhostCompo.SpawnGhost();
+            IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
+            pool?.Push(this);
         }
 
         protected virtual void Update()

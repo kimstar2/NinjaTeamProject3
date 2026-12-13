@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8620162993010427635}
   - component: {fileID: 8727910582508760127}
   - component: {fileID: 6762917335091223914}
+  - component: {fileID: 5339303132206596917}
   m_Layer: 5
   m_Name: UI Minimap
   m_TagString: Untagged
@@ -72,6 +73,19 @@ MonoBehaviour:
     y: 0.5
     width: 0.5
     height: 0.5
+--- !u!114 &5339303132206596917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2795042921619251728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f205819c3bdb9494a9e83e9dfa35501b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.UI.UpdateMinimapUI
+  image: {fileID: 6762917335091223914}
 --- !u!1 &6085239009649948402
 GameObject:
   m_ObjectHideFlags: 0

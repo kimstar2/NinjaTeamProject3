@@ -1,4 +1,5 @@
 ﻿using System;
+using _Members.KDH.Scripts.Map;
 using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using TMPro;
@@ -9,7 +10,7 @@ namespace _Members.CJY.Scripts
 {
     public class BossHealth : MonoBehaviour, IDamageable, AgentDamageable
     {
-        [SerializeField] private TextMeshProUGUI bossHpText;
+        [field: SerializeField] public TextMeshProUGUI BossHpText { get; set; }
         [SerializeField] private float hitInvincibleTime = 0.05f; 
 
         public int MaxHp { get; private set; }
@@ -25,6 +26,17 @@ namespace _Members.CJY.Scripts
 
         private float _lastHitTime;
 
+        private void Start()
+        {
+            var elevatorGenerator = FindFirstObjectByType<ElevatorGenerator>();
+            var mapLoader = FindFirstObjectByType<MapLoader>();
+            var bossMapEnemyGenerator = FindFirstObjectByType<BossEnemySpawner>();
+            OnDead += () => elevatorGenerator.SpawnElevator(mapLoader.CurrentMapData.mapType);
+            OnDead += () => mapLoader.EnemyList.AllKillEnemy();
+            OnDead += () => bossMapEnemyGenerator.CanSpawn = false;
+            OnDead += () => Destroy(gameObject, 1);
+        }
+
         public void Init(int maxHp)
         {
             MaxHp = maxHp;
@@ -37,8 +49,8 @@ namespace _Members.CJY.Scripts
 
         private void NotifyHealth()
         {
-            if (bossHpText != null)
-                bossHpText.text = $"{CurHp}/{MaxHp}";
+            if (BossHpText != null)
+                BossHpText.text = $"{CurHp}/{MaxHp}";
 
             OnHealthChanged?.Invoke(CurHp);
         }

@@ -1,6 +1,3 @@
-using _Members.KJY._01.Scripts.Agent.Combat;
-using _Members.KJY._01.Scripts.Player;
-using _TevLib.FeedbackSystem;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,8 +5,6 @@ namespace _Members.KDH.Scripts.Object
 {
     public class LaserObstacle : MonoBehaviour
     {
-        private FeedbackPlayer _feedback;
-        [SerializeField] private float laserDamage;
         [SerializeField] private float detectRange;
         [SerializeField] private LayerMask obstacleLayer;
         [SerializeField] private EdgeCollider2D laserCollider;
@@ -17,8 +12,6 @@ namespace _Members.KDH.Scripts.Object
 
         private void Start()
         {
-            _feedback = GetComponentInChildren<FeedbackPlayer>();
-
             if (TryFindTarget(out Vector3 endPos))
             {
                 CreateLine(transform.position, endPos);
@@ -69,16 +62,6 @@ namespace _Members.KDH.Scripts.Object
             lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, start);
             lineRenderer.SetPosition(1, end);
-        }
-
-        private void OnTriggerEnter2D(Collider2D collision)
-        {
-            if (!collision.TryGetComponent<PlayerController>(out var _)) return;
-
-            var healthCompo = collision.GetComponentInChildren<HealthCompo>();
-
-            healthCompo.TakeDamage(laserDamage);
-            _feedback.PlayAllFeedback();
         }
     }
 }

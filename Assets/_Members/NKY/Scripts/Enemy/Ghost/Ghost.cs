@@ -1,4 +1,5 @@
 ﻿using _Members.KJY._01.Scripts.Agent;
+using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _TevLib.Extension.Particle;
 using _TevLib.ServiceLocatorSystem;
@@ -47,6 +48,12 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             effect.SetPositionAndPlay(transform.position);
 
             ServiceLocator.GetService<IPoolingService>().Push(this);
+        }
+
+        protected override void HandleDamageApplied(DamageData dmgData)
+        {
+            if(dmgData.IsGetGhost)
+                base.HandleDamageApplied(dmgData);
         }
 
         public void ResetItem()

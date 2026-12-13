@@ -12,7 +12,6 @@
   <Project Path="TileAstar_assembly.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="SoundSystem_assembly.csproj" />
-  <Project Path="FeedbackSystem_assembly.csproj" />
   <Project Path="ServiceLocatorSystem_assembly.csproj" />
   <Project Path="Lofelt.NiceVibrations.Demo.csproj" />
   <Project Path="Lofelt.NiceVibrations.Editor.csproj" />

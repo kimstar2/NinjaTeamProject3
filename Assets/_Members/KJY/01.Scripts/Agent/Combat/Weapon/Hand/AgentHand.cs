@@ -64,7 +64,7 @@ namespace _Members.KJY._01.Scripts.Agent.Combat.Weapon.Hand
 
             if (target != null)
             {
-                var damageData = new DamageData(_attackDamage, transform.right, target);
+                var damageData = new DamageData(_attackDamage, transform.right, target, true);
                 target.ApplyDamage(damageData);
                 onHit?.Invoke();
                 OnAttackSuccess?.Invoke(damageData);

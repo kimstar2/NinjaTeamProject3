@@ -2,6 +2,7 @@
 using _Members.CJY.Scripts.Feedback;
 using _Members.CJY.Scripts.Patterns;
 using _Members.KJY._01.Scripts.Object.Detector;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -25,7 +26,13 @@ namespace _Members.CJY.Scripts
         [SerializeField] private CircleOverlap circleHit;
         public BoxOverlap BoxHit => boxHit;
         public CircleOverlap CircleHit => circleHit;
-        
+
+        [Header("Pattern Visual")]
+        [SerializeField] private PoolItemSO boxVisual;
+        [SerializeField] private PoolItemSO circleVisual;
+        public PoolItemSO BoxVisual => boxVisual;
+        public PoolItemSO CircleVisual => circleVisual;
+
         [SerializeField] private BossPattern attack;
         [SerializeField] private BossPattern[] patterns = new BossPattern[4];
 
