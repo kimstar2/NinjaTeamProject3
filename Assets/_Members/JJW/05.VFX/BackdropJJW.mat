@@ -55,8 +55,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _EffectAmount: 0
+    - _InverseBrightness: 0.20
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _EffectTint: {r: 0.2509804, g: 0.9372549, b: 0.5607843, a: 0.4}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

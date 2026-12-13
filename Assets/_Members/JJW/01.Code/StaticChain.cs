@@ -113,6 +113,7 @@ namespace _Members.JJW._01.Code
         {
             _visited.Clear();
             _visited.Add(_player.transform);
+            var sandevistan = _player.GetComponent<SandevistanAbility>();
             var target = new MissileTarget(first);
             Vector2 from = _player.transform.position;
 
@@ -122,7 +123,7 @@ namespace _Members.JJW._01.Code
                 // 평타로 처치된 적도 마지막 위치에서 다음 적에게 번개를 전달한다.
                 Vector2 to = target.IsAlive ? target.Center : (Vector2)target.Root.position;
                 if (target.IsAlive)
-                    target.TryHit(bonusDamage, (to - from).normalized, null);
+                    target.TryHit(bonusDamage, (to - from).normalized, null, sandevistan);
 
                 var arc = (StaticArcFX)_pool.Pop();
                 arc.Play(from, to, hop);

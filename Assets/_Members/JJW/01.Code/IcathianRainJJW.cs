@@ -23,6 +23,7 @@ namespace _Members.JJW._01.Code
         private float _flashStart;
         private readonly List<IcathianMissileJJW> _flying = new(30);
         private PlayerController _caster;
+        private SandevistanAbility _sandevistan;
         private ComboStatApplier _combo;
         private IPoolingService _pool;
         private Pool _localPool;
@@ -48,6 +49,7 @@ namespace _Members.JJW._01.Code
         private void BindPlayer()
         {
             _caster = GetComponentInParent<PlayerController>();
+            _sandevistan = _caster != null ? _caster.GetComponent<SandevistanAbility>() : null;
             if (_caster == null)
                 return;
 
@@ -118,10 +120,11 @@ namespace _Members.JJW._01.Code
             }
 
             UpdateFlash();
+            bool frozen = _sandevistan != null && _sandevistan.IsActive;
             for (int i = _flying.Count - 1; i >= 0; i--)
             {
                 var missile = _flying[i];
-                if (missile.Advance(damagePerMissile, _combo))
+                if (missile.Advance(damagePerMissile, _combo, frozen))
                     continue;
 
                 _flying.RemoveAt(i);
