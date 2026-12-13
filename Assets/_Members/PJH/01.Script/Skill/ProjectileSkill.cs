@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using _Members.KJY._01.Scripts.Agent.Combat;
@@ -29,7 +30,9 @@ namespace _Members.PJH._01.Script.Skill
         [SerializeField] private bool useScenePoolFallback;
         private Pool _localPool;
 
-        internal bool UseScenePoolFallback => useScenePoolFallback;
+        private Action<Vector2> _onLaunched; 
+
+        public bool UseScenePoolFallback => useScenePoolFallback;
 
         protected override void Awake()
         {
@@ -52,6 +55,12 @@ namespace _Members.PJH._01.Script.Skill
                 _localPool.Push(this);
             else
                 base.EndDestroy();
+        }
+
+
+        public void SetLaunchCallBack(Action<Vector2> callBack)
+        {
+            _onLaunched = callBack;
         }
 
         public void SetDirection(Vector2 direction)
@@ -108,6 +117,7 @@ namespace _Members.PJH._01.Script.Skill
                 projectileRenderer.enabled = true;
 
             _remainingDistance = maxTravelDistance;
+            _onLaunched?.Invoke(_direction);
 
             if (_playLaunchFeedback && impactFeedback != null)
                 impactFeedback.PlayFeedbacks();
@@ -141,6 +151,10 @@ namespace _Members.PJH._01.Script.Skill
                 length / spriteSize.x,
                 hitArea.Radius * 2f / spriteSize.y,
                 1f);
+        }
+
+        private void NuckBack(Vector2 dir)
+        {
         }
 
         private bool IsWall(Collider2D collider)

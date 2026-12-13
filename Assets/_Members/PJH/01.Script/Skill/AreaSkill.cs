@@ -14,6 +14,9 @@ namespace _Members.PJH._01.Script.Skill
 {
     public class AreaSkill : AbstractSkill
     {
+            
+        [SerializeField, Min(0f)] private float effectRadius;
+        private Vector3 _prefabScale;
 
         [SerializeField] private float radiusProgress;
         
@@ -24,6 +27,13 @@ namespace _Members.PJH._01.Script.Skill
         private CancellationTokenSource _cts;
         private bool _isAttacking;
         private bool hasApplidHit;
+
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _prefabScale = transform.localScale;
+        }
 
         protected override void SetWarningShape(Transform warning, Vector2 spriteSize)
         {
@@ -42,9 +52,20 @@ namespace _Members.PJH._01.Script.Skill
             UseSkillAsync(destroyCancellationToken).Forget();
         }
 
+
+        private void FitEffectToRadius()
+        {
+            if (effectRadius <= 0f) return;
+            
+            float ratio = Mathf.Max(0.0001f, SkillData.maxRadius / effectRadius);
+            
+            transform.localScale = new Vector3(_prefabScale.x * ratio, _prefabScale.y * ratio, _prefabScale.z);
+        }
+
         public override async UniTask UseSkillAsync(CancellationToken token)
         {
             hasApplidHit = false;
+            FitEffectToRadius();
 
             if (!await CastAfterWarning(token))
                 return;
