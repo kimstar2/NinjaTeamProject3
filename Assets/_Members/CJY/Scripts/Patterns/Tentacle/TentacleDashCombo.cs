@@ -19,10 +19,11 @@ namespace _Members.CJY.Scripts.Patterns.Tentacle
             Transform target = Target;
             if (target == null) yield break;
 
+            ClearHitSignal();
             Boss.RenderCompo.PlayAnim(BossAnim.PATTERN4);
 
             yield return DashRoutine(target, false);
-            yield return new WaitForSeconds(stepDelay);
+            yield return WaitHit(stepDelay, false);
 
             HitCircle(BossPos, spinRadius, Damage());
 

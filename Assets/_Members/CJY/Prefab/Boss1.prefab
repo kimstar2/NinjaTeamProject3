@@ -47,7 +47,7 @@ MonoBehaviour:
   <TargetTransform>k__BackingField: {fileID: 4356202577038231654}
   <ContactFilter>k__BackingField:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
@@ -326,7 +326,7 @@ MonoBehaviour:
   <TargetTransform>k__BackingField: {fileID: 4766425059982457479}
   <ContactFilter>k__BackingField:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
