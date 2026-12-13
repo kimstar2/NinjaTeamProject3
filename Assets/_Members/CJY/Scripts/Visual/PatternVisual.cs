@@ -47,6 +47,12 @@ namespace _Members.CJY.Scripts.Visual
             transform.position = center;
         }
 
+        public void SetSize(Vector2 size)
+        {
+            _size = size;
+            ApplySize();
+        }
+
         public void Hit()
         {
             if (!_isActive) return;

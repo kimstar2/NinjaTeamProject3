@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ENEMY01 Blackboard
   m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
   AssetID:
-    m_Value0: 10732579911951888513
-    m_Value1: 11834368157376525306
+    m_Value0: 15289004916729121493
+    m_Value1: 12606215664113124120
   m_Variables:
   - rid: 8800616689258725376
   - rid: 8800616689258725760
@@ -109,13 +109,13 @@ MonoBehaviour:
   - rid: 8800616689258725860
   - rid: 8800616689258725876
   - rid: 8800616689258725942
-  m_VersionTimestamp: 639327743793080885
+  m_VersionTimestamp: 639327768247688182
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 6699336020553106961}
   m_RuntimeGraph: {fileID: 7121067890945272839}
   AssetID:
-    m_Value0: 10732579911951888513
-    m_Value1: 11834368157376525306
+    m_Value0: 15289004916729121493
+    m_Value1: 12606215664113124120
   Story:
     Story: 
     StoryVariableNames: []
@@ -1567,15 +1567,15 @@ MonoBehaviour:
       type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         AuthoringAssetID:
-          m_Value0: 10732579911951888513
-          m_Value1: 11834368157376525306
+          m_Value0: 15289004916729121493
+          m_Value1: 12606215664113124120
         m_DebugInfo: {fileID: 6699336020553106961}
         BlackboardReference:
           rid: 8800616689258725381
         BlackboardGroupReferences: []
         Root:
           rid: 1867548288514523223
-        m_VersionTimestamp: 639327743793080885
+        m_VersionTimestamp: 639327768247688182
     - rid: 8800616689258725381
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
