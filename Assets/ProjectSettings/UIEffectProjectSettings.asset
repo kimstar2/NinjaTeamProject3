@@ -128,6 +128,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: GLOW_ON TRANSITION_DISSOLVE
         passType: 0
+      - keywords: TRANSITION_DISSOLVE
+        passType: 0
   - first: {fileID: 4800000, guid: 954723453fc764349bff25b0ee558a7a, type: 3}
     second:
       variants:

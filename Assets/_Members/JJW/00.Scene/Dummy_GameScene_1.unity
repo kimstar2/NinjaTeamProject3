@@ -1107,7 +1107,7 @@ PrefabInstance:
     - target: {fileID: 6255105189860667753, guid: 4cb6abfc6f1e94646a6b60774c10fb00, type: 3}
       propertyPath: trail
       value: 
-      objectReference: {fileID: 7641661260853568351}
+      objectReference: {fileID: 7641661260853568353}
     - target: {fileID: 6255105189860667753, guid: 4cb6abfc6f1e94646a6b60774c10fb00, type: 3}
       propertyPath: ability
       value: 
@@ -3973,6 +3973,17 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 5374188288400897803, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
   m_PrefabInstance: {fileID: 7641661260853568348}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7641661260853568353 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4967270202269765095, guid: 543bcbec6ff0f454fa0dea6c580331a2, type: 3}
+  m_PrefabInstance: {fileID: 7641661260853568348}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7641661260853568349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8907cfe6a7f9f044fb8fd7928e4b74b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.AfterimageTrailJJW
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
