@@ -34,13 +34,18 @@ namespace _Members.KDH.Scripts.UI
         {
             Time.timeScale = 1;
 
+            masterVolume.OnValueChanged += HandleChangeMasterVolume;
+            bGMVolume.OnValueChanged += HandleChangeBGMVolume;
+            sFXVolume.OnValueChanged += HandleChangeSFXVolume;
+            
+            masterVolume.Value = PlayerPrefs.GetFloat("MasterVolume", masterVolume.Value);
+            bGMVolume.Value = PlayerPrefs.GetFloat("BGMVolume", bGMVolume.Value);
+            sFXVolume.Value = PlayerPrefs.GetFloat("SFXVolume", sFXVolume.Value);
+            
             masterSlider.value = masterVolume.Value;
             bgmSlider.value = bGMVolume.Value;
             sfxSlider.value = sFXVolume.Value;
 
-            masterVolume.OnValueChanged += HandleChangeMasterVolume;
-            bGMVolume.OnValueChanged += HandleChangeBGMVolume;
-            sFXVolume.OnValueChanged += HandleChangeSFXVolume;
 
             masterSlider.onValueChanged.AddListener(SetMasterVolume);
             bgmSlider.onValueChanged.AddListener(SetBGMVolume);
@@ -152,18 +157,21 @@ namespace _Members.KDH.Scripts.UI
         {
             float dB = Mathf.Log10(Mathf.Max(sFXVolume.Value, 0.0001f)) * 20f;
             sFX.audioMixer.SetFloat("SFXVolume", dB);
+            PlayerPrefs.SetFloat("SFXVolume", sFXVolume.Value);
         }
 
         private void HandleChangeBGMVolume(float prev, float next)
         {
             float dB = Mathf.Log10(Mathf.Max(bGMVolume.Value, 0.0001f)) * 20f;
             bGM.audioMixer.SetFloat("BGMVolume", dB);
+            PlayerPrefs.SetFloat("BGMVolume",  bGMVolume.Value);
         }
 
         private void HandleChangeMasterVolume(float prev, float next)
         {
             float dB = Mathf.Log10(Mathf.Max(masterVolume.Value, 0.0001f)) * 20f;
             master.audioMixer.SetFloat("MasterVolume", dB);
+            PlayerPrefs.SetFloat("MasterVolume", masterVolume.Value);
         }
     }
 }
