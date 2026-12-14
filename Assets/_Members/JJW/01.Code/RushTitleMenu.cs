@@ -3,6 +3,7 @@ using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace _Members.JJW._01.Code
@@ -10,42 +11,52 @@ namespace _Members.JJW._01.Code
     public sealed class RushTitleMenu : MonoBehaviour
     {
         [SerializeField] private SoundClipSO tileBGM;
-        [SerializeField] private RawImage logo;
+        [SerializeField] private CanvasGroup titleGroup;
+        [SerializeField] private GameObject settingsPanel;
+        [SerializeField] private Slider masterSlider;
 
-        // 원본 GIF는 40ms 간격으로 0 → 70 → 1 순서로 반복된다.
-        private const int Columns = 8;
-        private const int Rows = 9;
-        private const int LastFrame = 70;
-        private const int FramesPerSecond = 25;
-        private double _started;
-        private int _frame = -1;
         private bool _leaving;
+        private bool _settingsOpen;
+        private GameObject _previousSelection;
 
         private void OnEnable()
         {
-            _started = Time.unscaledTimeAsDouble;
-            _frame = -1;
-
             ServiceLocator.GetService<IAudioService>().PlayBgm(tileBGM);
         }
 
-        private void Update()
+        // SettingUI가 클릭과 ESC를 모두 처리한 뒤 타이틀의 입력과 선택만 전환한다.
+        private void LateUpdate()
         {
-            int step = (int)((Time.unscaledTimeAsDouble - _started) * FramesPerSecond) % (LastFrame * 2);
-            int frame = LastFrame - Mathf.Abs(step - LastFrame);
-            if (frame == _frame) return;
+            bool open = settingsPanel.activeInHierarchy;
+            if (_settingsOpen == open) return;
 
-            _frame = frame;
-            logo.uvRect = new Rect((frame % Columns) / (float)Columns,
-                (Rows - 1 - frame / Columns) / (float)Rows, 1f / Columns, 1f / Rows);
+            _settingsOpen = open;
+            EventSystem events = EventSystem.current;
+            if (open)
+                _previousSelection = events.currentSelectedGameObject;
+
+            titleGroup.interactable = !open;
+            titleGroup.blocksRaycasts = !open;
+
+            if (open)
+                masterSlider.Select();
+            else
+                events.SetSelectedGameObject(_previousSelection != null ? _previousSelection : events.firstSelectedGameObject);
         }
 
-        public void StartGame() => SceneFader.LoadScene("KDH");
-        public void StartTutorial() => SceneFader.LoadScene("KDH_Tutorial");
+        public void StartGame()
+        {
+            if (!settingsPanel.activeInHierarchy) SceneFader.LoadScene("KDH");
+        }
+
+        public void StartTutorial()
+        {
+            if (!settingsPanel.activeInHierarchy) SceneFader.LoadScene("KDH_Tutorial");
+        }
 
         public void QuitGame()
         {
-            if (_leaving) return;
+            if (_leaving || settingsPanel.activeInHierarchy) return;
             _leaving = true;
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
