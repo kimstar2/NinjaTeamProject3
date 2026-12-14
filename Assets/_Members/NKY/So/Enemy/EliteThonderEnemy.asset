@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
   m_Name: EliteThonderEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
-  enemySprite: {fileID: 8004589008541804820, guid: 6f80f7cf419b0b140804ad41cd5e5949, type: 3}
+  enemySprite: {fileID: 8056058462239873862, guid: 6f80f7cf419b0b140804ad41cd5e5949, type: 3}
   enemyType: 0
   isElite: 1
-  eliteElemental: 4
+  eliteElemental: 0
   maxHealth: 25
   defense: 50
   moveSpeed: 9

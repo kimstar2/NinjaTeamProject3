@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8851972900738152498}
-  - component: {fileID: 3455139603039328013}
   - component: {fileID: 1035489602244629919}
   - component: {fileID: 2439713144587735652}
   m_Layer: 6
@@ -35,19 +34,6 @@ Transform:
   - {fileID: 3896291918606095209}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3455139603039328013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3801562733685926448}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4474026fd06a48748b3ac7eef71e802d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_PlayerDebugInput
-  PlayKey: 36
 --- !u!114 &1035489602244629919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,8 +172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ceb6e182eb7470645b2cf06c389fced7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.StaticChain
-  duration: 7
-  bonusDamage: 15
+  duration: 10
+  bonusDamage: 8
   maxTargets: 5
   jumpRadius: 5
   jumpArea: {fileID: 6460879373118040976}

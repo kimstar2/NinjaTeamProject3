@@ -71,6 +71,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: ROUND_CORNER_ON
         passType: 0
+      - keywords: ROUND_CORNER_ON TRANSITION_DISSOLVE
+        passType: 0
       - keywords: SAMPLING_BLUR_DETAIL
         passType: 0
       - keywords: SAMPLING_BLUR_FAST

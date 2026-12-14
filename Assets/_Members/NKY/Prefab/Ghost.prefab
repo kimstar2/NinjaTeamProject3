@@ -198,6 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Ghost.Ghost
   <Item>k__BackingField: {fileID: 11400000, guid: f69493268befc17498f2e358fc68de50, type: 2}
   effectItem: {fileID: 11400000, guid: 78cc108c3e5bdf447adff313b40be783, type: 2}
+  lifeTime: 1.5
 --- !u!1001 &516019297120092040
 PrefabInstance:
   m_ObjectHideFlags: 0

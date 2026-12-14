@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
   m_Name: NormalSniperEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
-  enemySprite: {fileID: 6300171630086646524, guid: dc1332f5f75abae49945246ed461d14c, type: 3}
+  enemySprite: {fileID: 8727381586965620417, guid: bb9156afc8d8a5e4a9c0b1b6a44f2f46, type: 3}
   enemyType: 2
   isElite: 0
   eliteElemental: 4

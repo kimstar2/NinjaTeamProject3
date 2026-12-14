@@ -61,7 +61,7 @@ namespace Systems.Tutorial
                 tutorialText.ShowText("키보드 1, 2, 3으로 무기를 교체할 수 있습니다.");
                 await WaitForClick(2750, token);
 
-                tutorialText.ShowText("총은 마우스를 <rainb>꾹</rainb> 눌루고 손에서 마우스를 때면 공격할 수 있습니다.");
+                tutorialText.ShowText("총은 마우스를 <rainb>꾹</rainb> 누르고 손에서 마우스를 때면 공격할 수 있습니다.");
                 await WaitForClick(2750, token);
 
                 tutorialText.ShowText("공격하면 스텟이 증가하고 멈추면 체력이 깎입니다.");
@@ -75,7 +75,7 @@ namespace Systems.Tutorial
                 tutorialText.ShowText("적은 죽으면 시체를 남깁니다.");
                 await WaitForClick(1500, token);
 
-                tutorialText.ShowText("<rainb>주먹</rainb>으로 시체를 공격하면 적의 스킷을 사용할 수 있습니다.");
+                tutorialText.ShowText("<rainb>주먹</rainb>으로 시체를 공격하면 적의 스킬을 사용할 수 있습니다.");
                 blocks[2].gameObject.SetActive(false);
                 await WaitForClick(2000, token);
 
