@@ -29,43 +29,41 @@ namespace _Members.KDH.Scripts.Map
         {
             while (CanSpawn)
             {
-                await SpawnEnemyAsync();
-                await UniTask.WaitForSeconds(waveDelay);
-# if UNITY_EDITOR
+#if UNITY_EDITOR
                 Debug.Log("적 등장");
-# endif
+#endif
+                await SpawnEnemyAsync();
+                await UniTask.WaitForSeconds(waveDelay, cancellationToken: destroyCancellationToken);
             }
 
-# if UNITY_EDITOR
+#if UNITY_EDITOR
             Debug.Log("웨이브 끝");
-# endif
+#endif
         }
 
         private async UniTask SpawnEnemyAsync()
         {
-            while (CanSpawn)
+            for (int i = 0; i < enemyCount; i++)
             {
-                for (int i = 0; i < enemyCount; i++)
+                await UniTask.WaitForSeconds(spawnDelay, cancellationToken: destroyCancellationToken);
+
+                for (int j = 0; j < spawner.Length; j++)
                 {
-                    await UniTask.WaitForSeconds(spawnDelay);
+                    if (!CanSpawn) return;
 
-                    for (int j = 0; j < spawner.Length; j++)
-                    {
-                        if (!CanSpawn) return;
-
-                        var entity = Instantiate(_mapLoader.CurrentMapData.mapEnemyData.GetRandomEnemy(), spawner[i].position, Quaternion.identity);
-                        _mapLoader.EnemyList.EnemyHealthCompos.Add(entity.GetComponentInChildren<HealthCompo>());
-                        var testEnemy = entity.GetComponent<AbstractEnemy>();
-                        testEnemy.SetEnemy(GetRandomEnemyData());
-                        entity.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
-                        targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
-                    }
+                    var entity = Instantiate(_mapLoader.CurrentMapData.mapEnemyData.GetRandomEnemy(), spawner[j].position, Quaternion.identity);
+                    _mapLoader.EnemyList.EnemyHealthCompos.Add(entity.GetComponentInChildren<HealthCompo>());
+                    var testEnemy = entity.GetComponent<AbstractEnemy>();
+                    testEnemy.SetEnemy(GetRandomEnemyData());
+                    entity.GetComponent<BehaviorGraphAgent>().BlackboardReference.GetVariable("TargetGo", out BlackboardVariable<GameObject> targetGO);
+                    targetGO.Value = FindFirstObjectByType<PlayerController>().gameObject;
                 }
             }
         }
+
         private EnemyDataSo GetRandomEnemyData()
         {
-            int index = UnityEngine.Random.Range(0, so.dataList.Count);
+            int index = Random.Range(0, so.dataList.Count);
             return so.dataList[index];
         }
     }
