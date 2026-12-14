@@ -16,7 +16,7 @@ MonoBehaviour:
   enemyType: 1
   isElite: 0
   eliteElemental: 1
-  maxHealth: 150
+  maxHealth: 25
   defense: 50
   moveSpeed: 2.5
   attack: 40
