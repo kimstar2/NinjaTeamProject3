@@ -83,6 +83,8 @@ namespace Systems.Tutorial
                 blocks[3].gameObject.SetActive(false);
                 await WaitForClick(2250, token);
 
+                if (token.IsCancellationRequested || tutorialText == null) return;
+
                 tutorialText.ShowText("엘리베이터를 탑승해 다음 스테이지로 이동하세요.");
 
                 tutorialText.ShowText("이상으로 튜토리얼을 종료합니다, <rainb>행운을 빕니다~</rainb>");

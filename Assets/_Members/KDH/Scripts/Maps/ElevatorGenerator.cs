@@ -1,4 +1,6 @@
 ﻿using _Members.KDH.Scripts.Object;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,7 +14,8 @@ namespace _Members.KDH.Scripts.Map
         [SerializeField] private GameObject elevatorPrefab;
         [SerializeField] private UnityEvent onCreated;
 
-        public ElevatorAll Elevators { get; private set; }
+        public ElevatorAll ElevatorAll { get; private set; }
+        public List<Elevator> Elevators { get; private set; } = new List<Elevator>();
 
         public void GetNode(BSPNode node)
         {
@@ -26,12 +29,16 @@ namespace _Members.KDH.Scripts.Map
 
         public void SpawnElevator(MapType type)
         {
+            Elevators.Clear();
+
             if (type == MapType.enemyStage)
             {
                 if (_enemyList.IsCleared())
                 {
                     var obj = Instantiate(elevatorPrefab, _node.Room.center, Quaternion.identity);
-                    Elevators = obj.GetComponent<ElevatorAll>();
+                    ElevatorAll = obj.GetComponent<ElevatorAll>();
+                    var elevators = obj.GetComponentsInChildren<Elevator>();
+                    Elevators = elevators.ToList();
 
                     onCreated?.Invoke();
                 }
@@ -39,7 +46,9 @@ namespace _Members.KDH.Scripts.Map
             else if (type == MapType.bossStage)
             {
                 var obj = Instantiate(elevatorPrefab, new Vector3(0, 10, 0), Quaternion.identity);
-                Elevators = obj.GetComponent<ElevatorAll>();
+                ElevatorAll = obj.GetComponent<ElevatorAll>();
+                var elevators = obj.GetComponentsInChildren<Elevator>();
+                Elevators = elevators.ToList();
 
                 onCreated?.Invoke();
             }
