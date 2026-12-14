@@ -20,7 +20,7 @@ MonoBehaviour:
   defense: 50
   moveSpeed: 9
   attack: 10
-  attackRange: 5
+  attackRange: 10
   attackCooldown: 5
   weaponData: {fileID: 11400000, guid: f2dbaa0a262d4954c8a4c060c9a1ad0c, type: 2}
   skillData: {fileID: 11400000, guid: 7a18f8380d233be35b8d84411e8db894, type: 2}
