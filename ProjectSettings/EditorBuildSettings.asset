@@ -6,13 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-<<<<<<< HEAD
     path: Assets/_Members/JJW/00.Scene/RushTitle.unity
     guid: 41a96ddc383c45dcbc0bd79359cf2827
-=======
-    path: Assets/_Members/NKY/Scene/Title.unity
-    guid: 25e146e853c2f154297d22c3dade7f3e
->>>>>>> NKY3
   - enabled: 1
     path: Assets/_Members/KDH/Scene/KDH_Tutorial.unity
     guid: 28a783dc3611429429cf63ee0df2038a

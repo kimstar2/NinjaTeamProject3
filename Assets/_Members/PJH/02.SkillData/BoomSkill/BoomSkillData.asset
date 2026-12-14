@@ -12,23 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e8873efd521dc488e20c268ed724e4, type: 3}
   m_Name: BoomSkillData
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.SkillDataSO
-  maxRadius: 4
+  maxRadius: 3
   skillID: 1004
-  skillName: Boom
+  skillName: BoomSkill
   skillType: 0
   spawnPattern: 0
   targetOffset: 1
-  skillDamage: 10
-  coolTime: 2
+  skillDamage: 20
+  coolTime: 5
   castTime: 0.8
   skillAnimHash: {fileID: 11400000, guid: 157b53cb96bf55b47a011755d85d4168, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
-<<<<<<< HEAD
   activationSound: {fileID: 11400000, guid: 8d3132255dea4d4e94e31041a56e2443, type: 2}
-=======
   projectileMaterial: {fileID: 0}
->>>>>>> NKY3
   projectileCount: 1
   projectileSpreadAngle: 0
-  trackTargetDuringCast: 1
+  trackTargetDuringCast: 0
+  pierceTargets: 0
   onHitEffects: []
