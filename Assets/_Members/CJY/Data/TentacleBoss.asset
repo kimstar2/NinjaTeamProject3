@@ -17,7 +17,7 @@ MonoBehaviour:
   AttackTarget:
     serializedVersion: 2
     m_Bits: 64
-  HP: 500
+  HP: 5000
   Speed: 4
   DetectRange: 13
   AttackRange: 5
