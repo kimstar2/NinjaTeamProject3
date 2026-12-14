@@ -5,6 +5,7 @@ using _Members.KJY._01.Scripts.Agent;
 using _Members.KJY._01.Scripts.Player;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
+using _TevLib.ServiceLocatorSystem.AudioService;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -144,9 +145,10 @@ namespace _Members.PJH._01.Script.Skill
                 direction = Vector2.right;
 
             Vector2 spread = direction + Vector2.Perpendicular(direction) * (shot - 1);
-            missile.Launch(target, transform, spread, finisher: shot == ShotCount - 1);
+            missile.Launch(target, transform, spread, finisher: shot == ShotCount - 1,
+                impactGroup: SfxGroup.EnemyImpact);
             _flying.Add(missile);
-            PlayActivationSound();
+            PlayActivationSound(shot);
             return true;
         }
 

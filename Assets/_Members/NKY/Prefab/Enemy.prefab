@@ -367,6 +367,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6783707140617028081}
   - component: {fileID: 9104342087545245913}
+  - component: {fileID: 8122241767578246003}
+  - component: {fileID: 6126895590742756986}
+  - component: {fileID: 3541930798737255967}
   m_Layer: 0
   m_Name: HealthCompo (1)
   m_TagString: Untagged
@@ -408,6 +411,54 @@ MonoBehaviour:
   onDead:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8122241767578246003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3240163197411363484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70eb68650d3c2e8428cb8765081c9289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.HitReaction
+  health: {fileID: 9104342087545245913}
+  body: {fileID: 9183026912597832969}
+  blinkMaterial: {fileID: 2100000, guid: 4107677e5f1f6da48ad0a8ad84f4a582, type: 2}
+  blood: {fileID: 6126895590742756986}
+  impact: {fileID: 3541930798737255967}
+  whiteDuration: 0.08
+--- !u!114 &6126895590742756986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3240163197411363484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349a3761fae94739b2bded45bf4e61b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.Extension.Feedbacks.ParticleFeedback
+  particleItemSo: {fileID: 11400000, guid: 33cb194393339df4c9b402015e2116c7, type: 2}
+  defaultTrm: {fileID: 949684264042270821}
+--- !u!114 &3541930798737255967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3240163197411363484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 0e92870249ec90a4987eb477e6a8dfc7, type: 2}
+  channel: 0
+  group: 1
 --- !u!1 &3681263180545358593
 GameObject:
   m_ObjectHideFlags: 0

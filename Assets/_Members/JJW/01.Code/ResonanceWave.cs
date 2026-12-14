@@ -36,6 +36,13 @@ namespace _Members.JJW._01.Code
         private float _readyAt;
         private bool _spreading;
 
+        public override bool CanReturnToPool => !_spreading && _effects.Count == 0;
+
+        public override void ResetItem()
+        {
+            _readyAt = 0f;
+        }
+
         protected override void OnUseSkill()
         {
             if (_spreading || Time.time < _readyAt) return;

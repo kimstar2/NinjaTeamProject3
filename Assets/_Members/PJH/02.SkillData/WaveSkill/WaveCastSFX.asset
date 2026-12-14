@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: WaveCastSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 28aff337bc6848640a845ede8e5e04d1, type: 3}
+  clip: {fileID: 8300000, guid: 1677e9c7f3856c845bdcb5e9d4f936bb, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.8
+  randomizePitch: 1
+  randomPitchModifier: 0.03
+  volume: 0.26
   pitch: 1
   startTime: 0
-  endTime: 3.04665
+  endTime: 0.78

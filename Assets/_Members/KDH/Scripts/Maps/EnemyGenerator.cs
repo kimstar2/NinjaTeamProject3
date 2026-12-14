@@ -12,25 +12,43 @@ namespace _Members.KDH.Scripts.Map
     {
         private int _spawnLength;
         private MapEnemySO _data;
+        private BSPMapGenerator _mapGenerator;
         private readonly List<BehaviorGraphAgent> _enemyBTs = new List<BehaviorGraphAgent>();
         private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
 
         //[SerializeField] private PoolItemSO enemyPrefab;
         [SerializeField] private EnemyDataListSo so;
+        [SerializeField, Range(0f, 1f)] private float eliteChance = 0.25f;
+        private readonly List<EnemyDataSo> _regularEnemies = new();
+        private readonly List<EnemyDataSo> _eliteEnemies = new();
 
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
 
-        public void Init(MapEnemySO data)
+        public void Init(MapEnemySO data, BSPMapGenerator mapGenerator)
         {
             _data = data;
             _spawnLength = data.spawnLength;
+            _mapGenerator = mapGenerator;
         }
 
         public void SpawnEnemies(BSPMapGenerator mapGenerator)
         {
             _enemyPoints.Clear();
             _enemyBTs.Clear();
+            _regularEnemies.Clear();
+            _eliteEnemies.Clear();
+            foreach (var enemy in so.dataList)
+            {
+                if (enemy == null) continue;
+                (enemy.isElite ? _eliteEnemies : _regularEnemies).Add(enemy);
+            }
+
+            if (_regularEnemies.Count + _eliteEnemies.Count == 0)
+            {
+                Debug.LogError("Map has no enemy data.", this);
+                return;
+            }
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
         }
 
@@ -48,7 +66,7 @@ namespace _Members.KDH.Scripts.Map
         {
             if (node == null) return;
 
-            if (node.LeftNode == null && node.RightNode == null)
+            if (node.LeftNode == null && node.RightNode == null && _mapGenerator.Rooms[_mapGenerator.Rooms.Count - 1] != node)
             {
                 int count = Mathf.Max(1, (int)Mathf.Sqrt(length));
                 int stepX = Mathf.Max(1, node.Room.width / 2 / count);
@@ -99,8 +117,10 @@ namespace _Members.KDH.Scripts.Map
 
         private EnemyDataSo GetRandomEnemyData()
         {
-            int index = UnityEngine.Random.Range(0, so.dataList.Count);
-            return so.dataList[index];
+            bool elite = _regularEnemies.Count == 0 ||
+                         (_eliteEnemies.Count > 0 && UnityEngine.Random.value < eliteChance);
+            var group = elite ? _eliteEnemies : _regularEnemies;
+            return group[UnityEngine.Random.Range(0, group.Count)];
         }
 
         public void ApplyMap(TilemapGenerator tileMapGenerator)

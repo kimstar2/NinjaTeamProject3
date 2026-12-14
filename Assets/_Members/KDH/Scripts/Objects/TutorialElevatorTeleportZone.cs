@@ -24,11 +24,11 @@ namespace _Members.KDH.Scripts.Object
                 _hasTeleported = true;
                 SceneFader.LoadScene("KDH");
 
-                await UniTask.WaitForSeconds(interval, cancellationToken: token);
-                await FadeInOutUI.FadeOut(destroyCancellationToken);
+                //await UniTask.WaitForSeconds(interval, cancellationToken: token);
+                //await FadeInOutUI.FadeOut(destroyCancellationToken);
 
-                elevator.Extinction();
-                _isRunning = false;
+                //elevator.Extinction();
+                //_isRunning = false;
             }
             catch (OperationCanceledException)
             {

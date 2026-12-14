@@ -23,6 +23,8 @@ namespace _Members.JJW._01.Code
         private float _damageDuration;
         private ComboStatApplier _comboStatApplier;
 
+        public override bool CanReturnToPool => !bulletStormEffect.activeSelf;
+
         public void Init(ModuleOwner owner)
         {
             Owner = owner;

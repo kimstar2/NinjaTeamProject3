@@ -8,6 +8,7 @@ using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using _TevLib.FeedbackSystem.Feedbacks;
 using BossHealth = _Members.CJY.Scripts.BossHealth;
 
 namespace _Members.JJW._01.Code
@@ -27,6 +28,7 @@ namespace _Members.JJW._01.Code
         [SerializeField, Min(0.1f)] private float jumpRadius = 5f;
         [SerializeField] private CircleOverlap jumpArea;
         [SerializeField] private PoolItemSO arcItem;
+        [SerializeField] private SoundFeedback arcSound;
 
         private readonly HashSet<Transform> _visited = new();
         private readonly List<Collider2D> _overflow = new();
@@ -41,6 +43,8 @@ namespace _Members.JJW._01.Code
 
         public bool IsActive => _handler != null && _player != null && !_player.IsDead
             && Time.timeAsDouble < _expires;
+
+        public override bool CanReturnToPool => _handler == null && _effects.Count == 0;
 
         private void Awake()
         {
@@ -128,6 +132,7 @@ namespace _Members.JJW._01.Code
                 if (target.IsAlive)
                     target.TryHit(bonusDamage, (to - from).normalized, null, sandevistan);
 
+                if (hop == 0 && arcSound != null) arcSound.PlayFeedback();
                 var arc = (StaticArcFX)_pool.Pop();
                 arc.Play(from, to, hop);
                 _effects.Add(arc);

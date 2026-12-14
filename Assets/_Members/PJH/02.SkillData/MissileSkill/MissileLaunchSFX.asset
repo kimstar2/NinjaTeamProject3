@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: MissileLaunchSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: a2d5c6cfafb505c4d9cef4a37e245e8d, type: 3}
+  clip: {fileID: 8300000, guid: 4e40e7683e8bd524da391d6e354c12f0, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.5
+  randomizePitch: 1
+  randomPitchModifier: 0.04
+  volume: 0.21
   pitch: 1
   startTime: 0
-  endTime: 0.74204
+  endTime: 0.24501134

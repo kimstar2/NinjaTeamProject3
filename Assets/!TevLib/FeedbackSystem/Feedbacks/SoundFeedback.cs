@@ -14,6 +14,7 @@ namespace _TevLib.FeedbackSystem.Feedbacks
     {
         [SerializeField] private SoundClipSO[] soundClips;
         [SerializeField] private int channel = 0;
+        [SerializeField] private SfxGroup group;
         private float _endTime;
         private SoundClipSO _curSoundClip;
 
@@ -24,7 +25,7 @@ namespace _TevLib.FeedbackSystem.Feedbacks
             _curSoundClip = sound;
             if (_curSoundClip.audioType == AudioType.Sfx)
             {
-                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip , channel);
+                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip, channel, group);
                 _endTime =  Time.time + _curSoundClip.clip.length;
             }
             else if (_curSoundClip.audioType == AudioType.Bgm)
@@ -46,7 +47,7 @@ namespace _TevLib.FeedbackSystem.Feedbacks
 
             if (_curSoundClip.audioType == AudioType.Sfx)
             {
-                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip , channel);
+                ServiceLocator.GetService<IAudioService>().PlaySfx(_curSoundClip, channel, group);
                 _endTime =  Time.time + _curSoundClip.clip.length;
             }
             else if (_curSoundClip.audioType == AudioType.Bgm)

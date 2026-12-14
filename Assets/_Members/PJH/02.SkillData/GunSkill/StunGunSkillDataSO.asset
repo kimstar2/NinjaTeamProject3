@@ -23,13 +23,16 @@ MonoBehaviour:
   castTime: 0.65
   skillAnimHash: {fileID: 11400000, guid: 5a9f7331fc866c445c866b4d824eb42b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
-  activationSound: {fileID: 11400000, guid: 3db346fe64dc4cd9a5d07ec8e420b5d5, type: 2}
-  projectileMaterial: {fileID: 2100000, guid: 958dade37a0d09f4595705e433cfbd0c, type: 2}
+  activationSound: {fileID: 11400000, guid: 3ffc1df83b3524243b4f5906a6f2e18e, type: 2}
+  warningSound: {fileID: 11400000, guid: a101aa215dc044047936c082b054c35b, type: 2}
+  impactSound: {fileID: 11400000, guid: 1651a81a58c871640b19ea062542472e, type: 2}
+  additionalLaunchSounds: []
+  projectileMaterial: {fileID: 2100000, guid: 6df806e8d56e6a343a24a9f02d023f92, type: 2}
   projectileCount: 1
   projectileSpreadAngle: 60
   trackTargetDuringCast: 1
   pierceTargets: 0
   onHitEffects:
-  - type: 1
-    duration: 0.7
-    slowAmount: 0.08
+  - type: 2
+    duration: 0.5
+    slowAmount: 0.3

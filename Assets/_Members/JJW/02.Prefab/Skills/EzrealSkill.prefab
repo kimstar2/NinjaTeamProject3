@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 6660552137102746033}
   - component: {fileID: 8903945823921054716}
   - component: {fileID: 8740732521921715787}
+  - component: {fileID: 8084364359325118278}
+  - component: {fileID: 4093813081177795381}
+  - component: {fileID: 2832513535215939687}
   m_Layer: 6
   m_Name: EzrealSkill
   m_TagString: Untagged
@@ -174,9 +177,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976afea7eb5eb434580c845c14dd14f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.EzrealSkill
+  castSound: {fileID: 8084364359325118278}
+  <Item>k__BackingField: {fileID: 11400000, guid: 9c7bcdf00fe919c40a3ebd9f5097ff54, type: 2}
   guides:
     item: {fileID: 11400000, guid: 84aab3ecd3844c4f9babd14b83bbe0e9, type: 2}
   bulletPrefab: {fileID: -4851592274469303681, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
+  releaseSound:
+  - {fileID: 4093813081177795381}
+  - {fileID: 2832513535215939687}
   speed: 25
   lifetime: 4
   spreadAngle: 25
@@ -267,6 +275,54 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &8084364359325118278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4688766593358247043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: a101aa215dc044047936c082b054c35b, type: 2}
+  channel: 0
+  group: 0
+--- !u!114 &4093813081177795381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4688766593358247043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 57060905a29348b5bea886245542d31b, type: 2}
+  channel: 0
+  group: 0
+--- !u!114 &2832513535215939687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4688766593358247043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: e4b2f8c391cee524f9cedfb1c9ee5bad, type: 2}
+  channel: 0
+  group: 0
 --- !u!1 &5758479618125779379
 GameObject:
   m_ObjectHideFlags: 0

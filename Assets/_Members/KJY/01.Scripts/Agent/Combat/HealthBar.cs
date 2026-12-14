@@ -34,15 +34,22 @@ namespace _Members.KJY._01.Scripts.Agent.Combat
             _healthCompo.OnHealthChanged += HandleHealthChanged;
         }
 
+        private void OnDisable()
+        {
+            _healthBarSeq?.Kill();
+            _healthBarSeq = null;
+        }
+
         private void OnDestroy()
         {
+            _healthBarSeq?.Kill();
             _healthCompo.OnHealthChanged -= HandleHealthChanged;
         }
 
         private void HandleHealthChanged(float crtHealth)
         {
             _healthBarSeq?.Kill();
-            _healthBarSeq = DOTween.Sequence();
+            _healthBarSeq = DOTween.Sequence().SetLink(gameObject);
             
             _healthBarSeq.Append(mainHealthBarPivot.DOScaleX(crtHealth/_healthCompo.MaxHealth,mainTweenMotion.dur).SetEase(mainTweenMotion.ease));
             _healthBarSeq.Join(subHealthBarPivot.DOScaleX(crtHealth/_healthCompo.MaxHealth,subTweenMotion.dur).SetEase(subTweenMotion.ease));

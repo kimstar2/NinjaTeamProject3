@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.CJY.Scripts;
 using _Members.JJW._01.Code;
 using _Members.KJY._01.Scripts.Agent;
@@ -20,6 +21,13 @@ public class DetectEnemy : MonoBehaviour
     {
         Vector2 center = hitArea.TargetTransform.position;
         hitArea.Detect();
+        if (hitArea.Count == 0)
+        {
+            Hits = Array.Empty<Collider2D>();
+            Selected = Array.Empty<MissileTarget>();
+            Targets = Array.Empty<Transform>();
+            return;
+        }
 
         if (hitArea.Count == hitArea.Result.Length)
         {
@@ -40,7 +48,7 @@ public class DetectEnemy : MonoBehaviour
             var agent = hit.GetComponentInParent<AbstractAgent>();
             if (agent != null)
             {
-                if (agent != caster && !enemies.ContainsKey(agent.transform))
+                if (agent != caster && agent is not Ghost && !enemies.ContainsKey(agent.transform))
                     enemies.Add(agent.transform, new MissileTarget(agent));
 
                 continue;

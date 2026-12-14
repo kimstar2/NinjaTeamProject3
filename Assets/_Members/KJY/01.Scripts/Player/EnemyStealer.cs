@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using _TevLib.ServiceLocatorSystem.PoolService;
 using _Members.JJW._01.Code;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
@@ -24,6 +25,36 @@ namespace _Members.KJY._01.Scripts.Player
         private ModuleOwner _moduleOwner;
         private AgentWeaponHandler _agentWeaponHandler;
         private Tween _moveTween;
+
+        // 스킬은 Awake에서 부모 플레이어와 무기를 연결하므로 플레이어별 풀을 사용한다.
+        private readonly Dictionary<PlayerSkills, Pool> _pools = new();
+        private readonly List<(PlayerSkills skill, Pool pool)> _casts = new();
+
+        private void CastStolenSkill(PlayerSkills prefab)
+        {
+            if (!_pools.TryGetValue(prefab, out Pool pool))
+            {
+                pool = new Pool(prefab, transform, prefab.Item.count);
+                _pools.Add(prefab, pool);
+            }
+
+            var skill = (PlayerSkills)pool.Pop();
+            skill.ResetItem();
+            _casts.Add((skill, pool));
+            skill.UseSkill();
+        }
+
+        private void LateUpdate()
+        {
+            for (int i = _casts.Count - 1; i >= 0; i--)
+            {
+                var (skill, pool) = _casts[i];
+                if (!skill.CanReturnToPool) continue;
+
+                _casts.RemoveAt(i);
+                pool.Push(skill);
+            }
+        }
 
         public override void Init(ModuleOwner owner)
         {
@@ -59,13 +90,12 @@ namespace _Members.KJY._01.Scripts.Player
             if (_agentWeaponHandler.CurrentWeapon.WeaponData.WeaponType == WeaponType.Punch && target is Ghost enemy)
             {
                 EnemyDataSo data = enemy.Data;
-                if (data != null && data.isElite && eliteColors != null &&
-                    eliteColors.TryGetColor(data.eliteElemental, out Color color))
+                if (data != null && data.CanStealSkill)
                 {
-                    PlayerSkills skill = Instantiate(enemy.Data.playerSkillPrefab,transform);
-                    skill.UseSkill();
+                    CastStolenSkill(data.playerSkillPrefab);
                     onKillSoulFeedback?.PlayAllFeedback();
-                    lensFlare.Play(color);
+                    if (eliteColors != null && eliteColors.TryGetColor(data.eliteElemental, out Color color))
+                        lensFlare.Play(color);
                 }
             }
 
