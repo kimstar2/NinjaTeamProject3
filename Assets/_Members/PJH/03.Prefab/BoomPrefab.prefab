@@ -473,6 +473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.AreaSkill
   <SkillData>k__BackingField: {fileID: 11400000, guid: da16af0a60201a74d98b44c25fdfdfe8, type: 2}
+  skillLight: {fileID: 0}
   <Item>k__BackingField: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
   <BaseColor>k__BackingField: {r: 1, g: 0.76, b: 0.16, a: 0.24}
   <MaxColor>k__BackingField: {r: 1, g: 0.08, b: 0.14, a: 0.6}

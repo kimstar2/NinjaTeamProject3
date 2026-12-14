@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ArcImpact
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 86908bf27319c4f41a023cd8b32508e1, type: 3}
+  clip: {fileID: 8300000, guid: 99d866d8e786266409b23e732155f50b, type: 3}
   isLoop: 0
   randomizePitch: 1
-  randomPitchModifier: 0.06
-  volume: 0.078
+  randomPitchModifier: 0.1
+  volume: 1
   pitch: 1
   startTime: 0
-  endTime: 0.19
+  endTime: 0.4525181

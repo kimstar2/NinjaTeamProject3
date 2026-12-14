@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: AimCue
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: f809140a4686dc54aafa75d210a405ae, type: 3}
+  clip: {fileID: 8300000, guid: 13c2831111504ef48beb6b81f481e6a4, type: 3}
   isLoop: 0
   randomizePitch: 1
   randomPitchModifier: 0.02
-  volume: 0.115
-  pitch: 1
+  volume: 1
+  pitch: 1.25
   startTime: 0
-  endTime: 0.31501135
+  endTime: 0.38115084

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: MissileContact
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 77b66579b68eebe47bb1f7f50a64663e, type: 3}
+  clip: {fileID: 8300000, guid: b9d3fea6a9ab46848bc806f06a7d9680, type: 3}
   isLoop: 0
   randomizePitch: 1
   randomPitchModifier: 0.045
-  volume: 0.078
-  pitch: 1
+  volume: 0.993
+  pitch: 2
   startTime: 0
-  endTime: 0.28498867
+  endTime: 0.97358376

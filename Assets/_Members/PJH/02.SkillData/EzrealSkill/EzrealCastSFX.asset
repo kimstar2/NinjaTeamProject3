@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: EzrealCastSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: ac36e84c0d673ae42b57e266b04a63a6, type: 3}
+  clip: {fileID: 8300000, guid: d3c59fb192599fe4d9b39e2946a14f2b, type: 3}
   isLoop: 0
   randomizePitch: 1
-  randomPitchModifier: 0.04
-  volume: 0.26
+  randomPitchModifier: 0.15
+  volume: 0.75
   pitch: 1
   startTime: 0
-  endTime: 0.45
+  endTime: 1.0688608

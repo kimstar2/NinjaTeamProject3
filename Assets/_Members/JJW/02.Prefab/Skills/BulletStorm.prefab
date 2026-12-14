@@ -151,8 +151,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.495
@@ -363,6 +363,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 619fc36e4fbf4a248b78047bbf818e20, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &8008962237512696698
 GameObject:
   m_ObjectHideFlags: 0

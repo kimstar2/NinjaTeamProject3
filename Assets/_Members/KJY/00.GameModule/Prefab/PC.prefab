@@ -249,6 +249,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 7b781b9c179f3234da3e17fd98e8b1ed, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &539060026773709429
 GameObject:
   m_ObjectHideFlags: 0
@@ -1796,6 +1797,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: a43669fd07310f445a17839e2e61280f, type: 2}
   channel: 0
+  group: 0
 --- !u!114 &3513104785837558719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1811,6 +1813,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 79d1398e6b368c14a8a22c8709547745, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &4499837307427007840
 GameObject:
   m_ObjectHideFlags: 0
@@ -1887,6 +1890,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0321fbea11b91294abec4efdcb3906d8, type: 2}
   - {fileID: 11400000, guid: 8fc292ab111495144ae6db622220addd, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &4553363535948283180
 GameObject:
   m_ObjectHideFlags: 0
@@ -2594,7 +2598,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerController
   <PlayerInput>k__BackingField: {fileID: 11400000, guid: f7bfc732eaa0f8e4b8d91b8d155577f7, type: 2}
   baseSpeed: 6
-  rotAcc: 1
+  rotAcc: 5
 --- !u!114 &4308589825973366470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7829,6 +7833,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 625e1a94bf7f606418a70274c916f772, type: 2}
   channel: 0
+  group: 0
 --- !u!114 &3792963206112798120
 MonoBehaviour:
   m_ObjectHideFlags: 0

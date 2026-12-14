@@ -15,7 +15,7 @@ namespace _Members.JJW._01.Code
         private bool Frozen => _sandevistan != null && _sandevistan.IsActive;
         [SerializeField] private SkillGuides guides = new();
         [SerializeField] private Rigidbody2D bulletPrefab;
-        [SerializeField] private SoundFeedback releaseSound;
+        [SerializeField] private SoundFeedback[] releaseSound;
         [SerializeField] private float speed = 25f;
         [SerializeField] private float lifetime = 4f;
         [SerializeField, Range(0f, 90f)] private float spreadAngle = 25f;
@@ -116,7 +116,10 @@ namespace _Members.JJW._01.Code
             float centerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             var comboStatApplier = _playerController != null ? _playerController.GetModule<ComboStatApplier>() : null;
 
-            if (releaseSound != null) releaseSound.PlayFeedback();
+            foreach (SoundFeedback rs in releaseSound)
+            {
+                rs.PlayFeedback();
+            }
             Fire(centerAngle, comboStatApplier);
             Fire(centerAngle + spreadAngle, comboStatApplier);
             Fire(centerAngle - spreadAngle, comboStatApplier);

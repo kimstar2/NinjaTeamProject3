@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Flyby
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 0cd10e2d3c5d5954a8c58b43ceae74cc, type: 3}
+  clip: {fileID: 8300000, guid: ae8b22b60d1b7ef49bfb17571c9172b3, type: 3}
   isLoop: 0
   randomizePitch: 1
-  randomPitchModifier: 0.045
-  volume: 0.14
-  pitch: 1
-  startTime: 0
-  endTime: 0.21501134
+  randomPitchModifier: 1
+  volume: 1
+  pitch: 2
+  startTime: 0.018130237
+  endTime: 0.32381448

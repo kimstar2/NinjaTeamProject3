@@ -1,8 +1,12 @@
 ﻿using _Members.KJY._01.Scripts.Agent.Combat;
+using _TevLib.Extension.Feedbacks;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
 using _TevLib.FeedbackSystem.Feedbacks;
+using Unity.Cinemachine;
+using Unity.VisualScripting;
+using IPoolable = _TevLib.ServiceLocatorSystem.PoolService.IPoolable;
 
 namespace _Members.NKY.Scripts.Enemy.Attack
 {
@@ -10,6 +14,8 @@ namespace _Members.NKY.Scripts.Enemy.Attack
     public class SniperBullet : MonoBehaviour, IPoolable
     {
         [SerializeField] private float lifetime = 3f;
+        [SerializeField] private CinemachineImpulseSource impulse;
+        [SerializeField] private float impulseForce;
         [field:SerializeField] public PoolItemSO Item { get; private set; }
         public GameObject GameObject => gameObject;
         public Rigidbody2D RbCompo {get; private set;}
@@ -32,6 +38,10 @@ namespace _Members.NKY.Scripts.Enemy.Attack
                 InPool();
         }
 
+        public void EnterImpulse(Vector2 dir)
+        {
+            impulse.GenerateImpulseWithVelocity(dir * impulseForce);
+        }
         public void SetBullet(LayerMask targetLayerMask, int damage)
         {
             _targetLayerMask = targetLayerMask;

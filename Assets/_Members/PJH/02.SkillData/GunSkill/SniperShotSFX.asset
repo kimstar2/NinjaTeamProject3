@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: SniperShotSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 4b4b5e521805d044987b6f1cda9b6eb2, type: 3}
+  clip: {fileID: 8300000, guid: 01d916aabdf94a440b77252b1e78374e, type: 3}
   isLoop: 0
   randomizePitch: 1
-  randomPitchModifier: 0.045
-  volume: 0.23
+  randomPitchModifier: 0.1
+  volume: 0.4
   pitch: 0.96
   startTime: 0
-  endTime: 0.38
+  endTime: 0.98419267

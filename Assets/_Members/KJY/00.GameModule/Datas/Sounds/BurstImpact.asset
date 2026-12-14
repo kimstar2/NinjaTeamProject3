@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: BurstImpact
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 15b5944a6e456df40ba0d12e200fef66, type: 3}
+  clip: {fileID: 8300000, guid: 705d79f72225e0c4882c1e17eec77034, type: 3}
   isLoop: 0
   randomizePitch: 1
   randomPitchModifier: 0.06
-  volume: 0.11
-  pitch: 1
+  volume: 0.6
+  pitch: 0.86
   startTime: 0
-  endTime: 0.36
+  endTime: 1.5983144

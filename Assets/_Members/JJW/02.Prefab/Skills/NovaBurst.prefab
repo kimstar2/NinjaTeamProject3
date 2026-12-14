@@ -411,21 +411,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
---- !u!114 &6737495145959103871
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3787834470677443010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
-  soundClips:
-  - {fileID: 11400000, guid: 44b8f38c9106bfb46a7b7ac5a2cdbe4a, type: 2}
-  channel: 0
 --- !u!114 &8577221419314722475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,6 +519,22 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &6737495145959103871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3787834470677443010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 44b8f38c9106bfb46a7b7ac5a2cdbe4a, type: 2}
+  channel: 0
+  group: 0
 --- !u!1001 &470565474726391205
 PrefabInstance:
   m_ObjectHideFlags: 0
