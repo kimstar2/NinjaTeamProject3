@@ -17,6 +17,9 @@ namespace _Members.KDH.Scripts.Map
 
         //[SerializeField] private PoolItemSO enemyPrefab;
         [SerializeField] private EnemyDataListSo so;
+        [SerializeField, Range(0f, 1f)] private float eliteChance = 0.25f;
+        private readonly List<EnemyDataSo> _regularEnemies = new();
+        private readonly List<EnemyDataSo> _eliteEnemies = new();
 
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
@@ -31,6 +34,19 @@ namespace _Members.KDH.Scripts.Map
         {
             _enemyPoints.Clear();
             _enemyBTs.Clear();
+            _regularEnemies.Clear();
+            _eliteEnemies.Clear();
+            foreach (var enemy in so.dataList)
+            {
+                if (enemy == null) continue;
+                (enemy.isElite ? _eliteEnemies : _regularEnemies).Add(enemy);
+            }
+
+            if (_regularEnemies.Count + _eliteEnemies.Count == 0)
+            {
+                Debug.LogError("Map has no enemy data.", this);
+                return;
+            }
             SpawnPointGenerator(mapGenerator.RootNode, _spawnLength);
         }
 
@@ -99,8 +115,10 @@ namespace _Members.KDH.Scripts.Map
 
         private EnemyDataSo GetRandomEnemyData()
         {
-            int index = UnityEngine.Random.Range(0, so.dataList.Count);
-            return so.dataList[index];
+            bool elite = _regularEnemies.Count == 0 ||
+                         (_eliteEnemies.Count > 0 && UnityEngine.Random.value < eliteChance);
+            var group = elite ? _eliteEnemies : _regularEnemies;
+            return group[UnityEngine.Random.Range(0, group.Count)];
         }
 
         public void ApplyMap(TilemapGenerator tileMapGenerator)

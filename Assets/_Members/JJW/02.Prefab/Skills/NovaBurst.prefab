@@ -173,6 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f11f5a7de67714998319025b9cd9f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.NovaBurst
+  castSound: {fileID: 0}
+  <Item>k__BackingField: {fileID: 11400000, guid: ff48127ab95a3b142a0b4d0a7cea7eed, type: 2}
   radius: 8
   damage: 20
   chargeTime: 0.5
@@ -225,6 +227,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4589840800059056346}
   - component: {fileID: 8319280116374872868}
+  - component: {fileID: 52067136936827448}
   m_Layer: 0
   m_Name: Pixels
   m_TagString: Untagged
@@ -307,6 +310,58 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &52067136936827448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3539731855833201152}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.32
+  m_Color: {r: 1, g: 0.25, b: 0.045, a: 1}
+  m_Intensity: 0.95
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 576b176b0000000035badbba
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.72
+  m_PointLightOuterRadius: 8
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1 &3787834470677443010
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,6 +375,7 @@ GameObject:
   - component: {fileID: 8577221419314722475}
   - component: {fileID: 8821816057141765201}
   - component: {fileID: 8300959673074588532}
+  - component: {fileID: 6737495145959103871}
   m_Layer: 0
   m_Name: Impact
   m_TagString: Untagged
@@ -355,6 +411,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.FeedbackPlayer
+--- !u!114 &6737495145959103871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3787834470677443010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 44b8f38c9106bfb46a7b7ac5a2cdbe4a, type: 2}
+  channel: 0
 --- !u!114 &8577221419314722475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,6 +440,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.NovaBurstFeedback
   area: {fileID: 246415301164375481}
   visual: {fileID: 8319280116374872868}
+  spill: {fileID: 52067136936827448}
   burstParticles: {fileID: 2365638865228999845}
   chargeFrames:
   - {fileID: 21300000, guid: b3f381217a264ced9b937955fc85e198, type: 3}

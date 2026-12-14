@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9036659733153545859}
   - component: {fileID: 2014064139581455498}
   - component: {fileID: 4799500632299109331}
+  - component: {fileID: 7949096009083709314}
   m_Layer: 6
   m_Name: ' BulletStormVisual'
   m_TagString: Untagged
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: a2057a17c05aa164eb6b6c4d4125d357, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114,6 +115,58 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7949096009083709314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2392407136388932430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.32
+  m_Color: {r: 0.03, g: 0.8, b: 1, a: 1}
+  m_Intensity: 0.67
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 576b176b0000000035badbba
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.495
+  m_PointLightOuterRadius: 5.5
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
 --- !u!1 &7556114548323032939
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,6 +178,7 @@ GameObject:
   - component: {fileID: 1481019578347219341}
   - component: {fileID: 3324312595637290105}
   - component: {fileID: 2622627737185603921}
+  - component: {fileID: 3238171332678199984}
   m_Layer: 6
   m_Name: BulletStorm
   m_TagString: Untagged
@@ -287,11 +341,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 136062162be277e4596e19844667c5d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletStorm
+  castSound: {fileID: 3238171332678199984}
+  <Item>k__BackingField: {fileID: 11400000, guid: e2a95a0a0ea12ef43899d6a4dbaf6346, type: 2}
   <AttackInterval>k__BackingField: 0.4
   <StormDuration>k__BackingField: 7
   attackOverlap: {fileID: 7866934737924854842}
   bulletStormEffect: {fileID: 2392407136388932430}
   damage: 1.5
+--- !u!114 &3238171332678199984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7556114548323032939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 619fc36e4fbf4a248b78047bbf818e20, type: 2}
+  channel: 0
 --- !u!1 &8008962237512696698
 GameObject:
   m_ObjectHideFlags: 0

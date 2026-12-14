@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: LightningCastSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: d766a769a6c6b17439b6c942b5ded46e, type: 3}
+  clip: {fileID: 8300000, guid: 626e1aca6d62a26489f5245a32918bec, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.8
+  randomizePitch: 1
+  randomPitchModifier: 0.045
+  volume: 0.25
   pitch: 1
   startTime: 0
-  endTime: 0.75
+  endTime: 0.87

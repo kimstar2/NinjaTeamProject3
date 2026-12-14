@@ -21898,7 +21898,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.size
-      value: 8
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[4].item
@@ -21916,6 +21916,38 @@ PrefabInstance:
       propertyPath: poolItemSetterList.Array.data[7].item
       value: 
       objectReference: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[8].item
+      value:
+      objectReference: {fileID: 11400000, guid: 33cb194393339df4c9b402015e2116c7, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[9].item
+      value:
+      objectReference: {fileID: 11400000, guid: 7c8a528dc3f2d79418a238dea3601e3e, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[10].item
+      value:
+      objectReference: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[11].item
+      value:
+      objectReference: {fileID: 11400000, guid: 315513ecbd2d5314ebffb693e014fd69, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[12].item
+      value:
+      objectReference: {fileID: 11400000, guid: df408042ce9839c72f3681c78c751c6f, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[13].item
+      value:
+      objectReference: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[14].item
+      value:
+      objectReference: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[15].item
+      value:
+      objectReference: {fileID: 11400000, guid: ab0ea167157f3ff49966c05cd3f9735b, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[0].parentTrm
       value: 
@@ -21947,6 +21979,38 @@ PrefabInstance:
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[7].parentTrm
       value: 
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[8].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[9].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[10].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[11].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[12].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[13].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[14].parentTrm
+      value:
+      objectReference: {fileID: 82735853}
+    - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: poolItemSetterList.Array.data[15].parentTrm
+      value:
       objectReference: {fileID: 82735853}
     - target: {fileID: 6043661952369826522, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_text
@@ -22165,8 +22229,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 50}
-  m_SizeDelta: {x: 1000, y: 200}
+  m_AnchoredPosition: {x: 0, y: 222}
+  m_SizeDelta: {x: 1080, y: 164}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1123132117
 MonoBehaviour:
@@ -22181,8 +22245,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.025, g: 0.039, b: 0.068, a: 0.92}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -22233,8 +22297,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 1, g: 1, b: 1, a: 0.5}
-  m_EffectDistance: {x: 5, y: -5}
+  m_EffectColor: {r: 0.39, g: 0.87, b: 0.84, a: 0.54}
+  m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
 --- !u!1 &1175767071
 GameObject:
@@ -22547,7 +22611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -22580,15 +22644,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 48
-  m_fontSizeBase: 48
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 32
+  m_fontSizeMax: 40
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -22619,7 +22683,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 5, y: 5, z: 55, w: 5}
+  m_margin: {x: 32, y: 12, z: 32, w: 12}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -25978,7 +26042,6 @@ GameObject:
   - component: {fileID: 6346093687409412934}
   - component: {fileID: 185091172374333560}
   - component: {fileID: 2486302355529280864}
-  - component: {fileID: 1561867885091359426}
   - component: {fileID: 6346093687409412935}
   m_Layer: 0
   m_Name: Elevator
@@ -26094,24 +26157,6 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 0
   m_MaskSource: 0
---- !u!114 &1561867885091359426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1371627913021482289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc5e6dd7035b0954f91d13f52dfa628d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.ElevatorTeleportZone
-  mapType: 0
-  elevator: {fileID: 2486302355529280864}
-  elevators: {fileID: 1558946887181345321, guid: 00ae60ca953b8684daa03a74fa09ba0b, type: 3}
-  consoleElevator: {fileID: 7707957639682639048}
-  firstDelay: 1
-  interval: 0.5
 --- !u!4 &1643247999178865013
 Transform:
   m_ObjectHideFlags: 0
@@ -27211,7 +27256,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Object.TutorialElevatorTeleportZone
   mapType: 0
   elevator: {fileID: 2486302355529280864}
-  elevators: {fileID: 1558946887181345321, guid: 00ae60ca953b8684daa03a74fa09ba0b, type: 3}
+  elevators: {fileID: 0}
   consoleElevator: {fileID: 7707957639682639048}
   firstDelay: 1
   interval: 0.5

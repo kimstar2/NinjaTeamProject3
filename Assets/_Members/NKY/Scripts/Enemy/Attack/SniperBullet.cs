@@ -2,6 +2,7 @@
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using _TevLib.FeedbackSystem.Feedbacks;
 
 namespace _Members.NKY.Scripts.Enemy.Attack
 {
@@ -15,6 +16,8 @@ namespace _Members.NKY.Scripts.Enemy.Attack
         private LayerMask _targetLayerMask;
         private int _damage;
         private float _spawnTime;
+        [SerializeField] private LayerMask wallLayers;
+        [SerializeField] private SoundFeedback impactSound;
 
         private void Awake()
         {
@@ -37,20 +40,23 @@ namespace _Members.NKY.Scripts.Enemy.Attack
         
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log("1");
-            if (other.TryGetComponent(out IDamageable damageable))
+            if (!isActiveAndEnabled) return;
+            int layer = 1 << other.gameObject.layer;
+            if ((wallLayers.value & layer) == 0)
             {
-                if ((_targetLayerMask.value & 1 << other.gameObject.layer) != 0)
-                {
-                    Vector2 direction = (other.transform.position - transform.position).normalized;
-                    damageable.ApplyDamage(new DamageData(_damage, direction, damageable));
-                    InPool();
-                }
+                if ((_targetLayerMask.value & layer) == 0 || !other.TryGetComponent<IDamageable>(out var target))
+                    return;
+                Vector2 direction = (other.transform.position - transform.position).normalized;
+                target.ApplyDamage(new DamageData(_damage, direction, target));
             }
+
+            if (impactSound != null) impactSound.PlayFeedback();
+            InPool();
         }
 
         private void InPool()
         {
+            RbCompo.linearVelocity = Vector2.zero;
             ServiceLocator.GetService<IPoolingService>().Push(this);
         }
         

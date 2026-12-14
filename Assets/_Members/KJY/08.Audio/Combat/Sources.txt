@@ -1,0 +1,45 @@
+RUSH 전투 효과음
+
+아래 세 팩에서 사용한 원음의 라이선스는 CC0 1.0입니다.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Kenney — Impact Sounds 1.0
+https://kenney.nl/assets/impact-sounds
+타격, 나무, 금속 등의 녹음에서 짧은 부분을 골라 피격과 충돌, 기계음의 첫 타격에 사용했습니다.
+
+CluckFox — Rain and Thunder
+https://cluckfox.itch.io/rain-and-thunder
+강우와 천둥 녹음을 잘라 역재생, 필터, 속도 변화를 적용했습니다. 예고, 바람, 전기, 잔향에 섞었습니다.
+
+hamsunqiu — Modern Military SFX Mini (Free, CC0)
+https://hamsunqiu.itch.io/modern-military-weapons-sound-pack-38-wav-cc0
+무료 팩에서 일부를 잘라 FluxClack, FrostClack, ShockClack, Turbine 계열과 Missile 계열에 혼합했습니다.
+개별 원음 링크는 아래와 같습니다.
+
+공통 편집 과정은 모노 변환, 레이어 혼합, 고역과 저역 정리, 피치 및 잔향 조절, 페이드와 피크 제한입니다.
+결과물은 44.1 kHz, 16비트 PCM WAV입니다.
+
+pistols/pi_hand/pi_hand_single_near_01.wav
+  https://freesound.org/people/LeMudCrab/sounds/163456/
+pistols/pi_rev/pi_rev_single_near_01.wav
+  https://freesound.org/people/reishugo/sounds/346904/
+assault_rifles/ar/ar_single_near_01.wav
+  https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855841/
+assault_rifles/ar/ar_single_near_02.wav
+  https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855842/
+sniper_rifles/sr/sr_single_near_03.wav
+  https://freesound.org/people/qubodup/sounds/855606/
+sniper_rifles/sr/sr_single_near_04.wav
+  https://freesound.org/people/qubodup/sounds/855607/
+shotguns/sg/sg_single_near_01.wav
+  https://freesound.org/people/LeMudCrab/sounds/163455/
+shotguns/sg/sg_single_near_02.wav
+  https://freesound.org/people/Zott820/sounds/370344/
+explosions/fx_exp/fx_exp_single_far_01.wav
+  https://freesound.org/people/qubodup/sounds/162363/
+explosions/fx_exp/fx_exp_single_near_01.wav
+  https://freesound.org/people/florianreichelt/sounds/563010/
+machine_guns/mg/mg_single_near_01.wav
+  https://freesound.org/people/sidohzen/sounds/165809/
+battle_rifles/br/br_single_near_01.wav
+  https://opengameart.org/content/gunshot-sounds

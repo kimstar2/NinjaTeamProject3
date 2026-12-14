@@ -33,6 +33,13 @@ namespace _Members.JJW._01.Code
         private float _started;
         private float _readyAt;
 
+        public override bool CanReturnToPool => _caster == null && !visual.HasActiveEffects;
+
+        public override void ResetItem()
+        {
+            _readyAt = 0f;
+        }
+
         protected override void OnUseSkill()
         {
             if (_caster != null || Time.time < _readyAt || transform.parent == null) return;

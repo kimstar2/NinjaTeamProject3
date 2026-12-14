@@ -1,5 +1,6 @@
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace _Members.JJW._01.Code
 {
@@ -9,6 +10,7 @@ namespace _Members.JJW._01.Code
         public GameObject GameObject => gameObject;
 
         [SerializeField] private SpriteRenderer burst;
+        [SerializeField] private Light2D spill;
         [SerializeField] private Sprite[] frames;
         [SerializeField] private LineRenderer core;
 
@@ -27,6 +29,7 @@ namespace _Members.JJW._01.Code
 
         public void ResetItem()
         {
+            if (spill != null) spill.enabled = false;
             _frame = -1;
             burst.enabled = core.enabled = false;
         }
@@ -53,6 +56,7 @@ namespace _Members.JJW._01.Code
             transform.SetPositionAndRotation(_end, Quaternion.identity);
             if (frame == _frame) return true;
             _frame = frame;
+            if (spill != null) spill.enabled = frame < 3;
             burst.enabled = true;
             burst.sprite = frames[frame];
 

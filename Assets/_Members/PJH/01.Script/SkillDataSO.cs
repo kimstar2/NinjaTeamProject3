@@ -53,6 +53,9 @@ namespace _Members.PJH._01.Script
         public AnimHashSO skillAnimHash;
         public PoolItemSO skillPoolItem;
         public SoundClipSO activationSound;
+        public SoundClipSO warningSound;
+        public SoundClipSO impactSound;
+        public SoundClipSO[] additionalLaunchSounds;
         
         public Material projectileMaterial;
 

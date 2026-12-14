@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: EzrealEnemy 1
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
   enemySprite: {fileID: 21300000, guid: b06668a90df5498aa6ca5d7c462fff37, type: 3}
-  enemyAnim: {fileID: 0}
   enemyType: 0
   isElite: 1
   eliteElemental: 3
@@ -25,5 +24,6 @@ MonoBehaviour:
   attackCooldown: 3
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
   skillData: {fileID: 11400000, guid: 4906595611219ed4d8e64d8bd607a3e5, type: 2}
+  playerSkillPrefab: {fileID: 2622627737185603921, guid: 913f27301a9af1d4fbebac5893af3c53, type: 3}
   detectRange: 12
   outDetectRange: 25

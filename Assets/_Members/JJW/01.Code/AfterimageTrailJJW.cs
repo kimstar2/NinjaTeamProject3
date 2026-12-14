@@ -37,6 +37,7 @@ namespace _Members.JJW._01.Code
         private float _fadeDuration;
         private Vector3 _lastPosition;
         private bool _hasLastPosition;
+        public bool IsPlaying => _isPlaying;
         private bool _isPlaying;
 
         private void Awake()

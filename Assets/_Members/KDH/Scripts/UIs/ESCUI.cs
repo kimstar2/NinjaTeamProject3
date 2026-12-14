@@ -1,6 +1,9 @@
+using _Members.KJY._01.Scripts.MainSystem;
+using _Members.KJY._01.Scripts.Player;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Members.KDH.Scripts.UI
@@ -13,74 +16,83 @@ namespace _Members.KDH.Scripts.UI
         [SerializeField] private Button background;
         [SerializeField] private MMTimeManager timeManager;
 
-        private void Start()
-        {
-            Time.timeScale = 1;
-        }
-
-        private void Update()
-        {
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            {
-                Active();
-            }
-        }
-
-        private void OnDestroy()
-        {
-            Time.timeScale = 1;
-        }
+        private PlayerInputSO _input;
+        private float _previousSpeed;
+        private bool _resumeManager;
+        private bool _paused;
+        private bool _leaving;
 
         private void OnEnable()
         {
             restartButton.onClick.AddListener(Restart);
             mainMenuButton.onClick.AddListener(ReturnMainMenu);
-            background.onClick.AddListener(Active);
-            restartButton.Select();
-            mainMenuButton.Select();
+            background.onClick.AddListener(TogglePause);
         }
+
         private void OnDisable()
         {
             restartButton.onClick.RemoveListener(Restart);
             mainMenuButton.onClick.RemoveListener(ReturnMainMenu);
-            background.onClick.RemoveListener(Active);
+            background.onClick.RemoveListener(TogglePause);
 
-            if (timeManager != null)
-                timeManager.ResetTimeScale();
+            if (_paused) Resume();
+            if (_leaving)
+            {
+                if (timeManager != null) timeManager.ResetTimeScale();
+                Time.timeScale = 1f;
+                _leaving = false;
+            }
         }
 
-        private void Active()
+        private void Update()
         {
-            target.SetActive(!target.activeSelf);
-            ESC(!target.activeSelf);
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                TogglePause();
         }
 
-        private void ESC(bool value)
+        private void TogglePause()
         {
-            if (value)
-                Time.timeScale = 1;
-            else
-                Time.timeScale = 0.05f;
+            if (_leaving) return;
+            if (_paused)
+            {
+                Resume();
+                return;
+            }
+
+            var player = FindFirstObjectByType<PlayerController>();
+            if (player == null || !player.isActiveAndEnabled || player.IsDead) return;
+
+            _input = player.PlayerInput;
+            _input.SetPaused(true);
+            _paused = true;
+            _previousSpeed = Time.timeScale;
+            // MMTimeManager는 일시정지 중에도 실제 시간으로 감속 시간을 차감한다.
+            _resumeManager = timeManager != null && timeManager.enabled;
+            if (_resumeManager) timeManager.enabled = false;
+            Time.timeScale = 0f;
+            target.SetActive(true);
+            restartButton.Select();
         }
 
-        private void Restart()
+        private void Resume()
         {
-            if (!restartButton.interactable) return;
-
-            restartButton.interactable = false;
-            if (timeManager != null)
-                timeManager.ResetTimeScale();
-            SceneFader.LoadScene("KDH");
+            _paused = false;
+            if (target != null) target.SetActive(false);
+            Time.timeScale = _previousSpeed;
+            if (_resumeManager && timeManager != null) timeManager.enabled = true;
+            if (_input != null) _input.SetPaused(false);
         }
 
-        private void ReturnMainMenu()
-        {
-            if (!restartButton.interactable) return;
+        private void Restart() => Leave(SceneManager.GetActiveScene().name);
 
-            restartButton.interactable = false; 
-            if (timeManager != null)
-                timeManager.ResetTimeScale();
-            SceneFader.LoadScene("RushTitle");
+        private void ReturnMainMenu() => Leave("RushTitle");
+
+        private void Leave(string sceneName)
+        {
+            if (!_paused || _leaving || !Application.CanStreamedLevelBeLoaded(sceneName)) return;
+
+            _leaving = true;
+            SceneFader.LoadScene(sceneName);
         }
     }
 }

@@ -219,6 +219,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c061a41a7a4c84a1703468ae21926b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.IcathianRainJJW
+  castSound: {fileID: 0}
+  <Item>k__BackingField: {fileID: 11400000, guid: 33b7c73921aabd140962e8f4796cd52f, type: 2}
   guides:
     item: {fileID: 11400000, guid: 84aab3ecd3844c4f9babd14b83bbe0e9, type: 2}
   detector: {fileID: 5454937087617909980}
@@ -228,6 +230,10 @@ MonoBehaviour:
   damagePerMissile: 5
   chargeTime: 0.06
   waveInterval: 0.08
+  waveSounds:
+  - {fileID: 11400000, guid: 4438d0a0de5b78046b26fd5accb42ffe, type: 2}
+  - {fileID: 11400000, guid: 71ce1f1ffe09bbd4bba2927d2a97442b, type: 2}
+  - {fileID: 11400000, guid: d3a8a62299dbb124fb2f8af97cbfd55b, type: 2}
 --- !u!1 &5218437173446580754
 GameObject:
   m_ObjectHideFlags: 0
