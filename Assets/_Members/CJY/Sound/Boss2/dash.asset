@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: dash
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: b79a25bf2284074489a6d2181f211840, type: 3}
+  clip: {fileID: 8300000, guid: 2ac3861cd95075044801f1e0a8280d1c, type: 3}
   isLoop: 0
   randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
   startTime: 0
-  endTime: 0.23429488
+  endTime: 0.1

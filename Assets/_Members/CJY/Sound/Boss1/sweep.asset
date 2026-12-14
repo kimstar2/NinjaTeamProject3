@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: sweep
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: a8ae186e6c75c6a40a5ab71be5f48500, type: 3}
+  clip: {fileID: 8300000, guid: 3622abea119c2614ead3fe9a1fcec1bc, type: 3}
   isLoop: 0
   randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
   startTime: 0
-  endTime: 0.19162391
+  endTime: 0.1
