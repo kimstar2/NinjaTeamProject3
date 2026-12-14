@@ -902,7 +902,7 @@ MonoBehaviour:
   m_ToneIntensity: 1
   m_ColorFilter: 1
   m_ColorIntensity: 1
-  m_Color: {r: 0.4339623, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_ColorGlow: 0
   m_SamplingFilter: 0
   m_SamplingIntensity: 0.5
@@ -918,12 +918,12 @@ MonoBehaviour:
   m_TransitionRotation: 115
   m_TransitionKeepAspectRatio: 1
   m_TransitionWidth: 0.736
-  m_TransitionSoftness: 0.5
+  m_TransitionSoftness: 0.581
   m_TransitionRange:
     m_Min: 0
     m_Max: 1
   m_TransitionColorFilter: 6
-  m_TransitionColor: {r: 1, g: 0, b: 0, a: 1}
+  m_TransitionColor: {r: 0.5, g: 0, b: 0, a: 1}
   m_TransitionColorGlow: 0
   m_TransitionPatternReverse: 0
   m_TransitionAutoPlaySpeed: 0
