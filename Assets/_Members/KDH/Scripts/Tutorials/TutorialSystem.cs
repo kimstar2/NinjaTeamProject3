@@ -56,7 +56,6 @@ namespace Systems.Tutorial
                 await WaitForClick(2250, token);
 
                 tutorialText.ShowText("쉬프트, 마우스 우클릭으로 대쉬할 수 있습니다.");
-                blocks[0].gameObject.SetActive(false);
                 await WaitForClick(2250, token);
 
                 tutorialText.ShowText("키보드 1, 2, 3으로 무기를 교체할 수 있습니다.");
@@ -66,18 +65,19 @@ namespace Systems.Tutorial
                 await WaitForClick(2750, token);
 
                 tutorialText.ShowText("공격하면 스텟이 증가하고 멈추면 체력이 깎입니다.");
-                blocks[1].gameObject.SetActive(false);
-                await WaitForClick(2750, token);
+                blocks[0].gameObject.SetActive(false);
+                await WaitForClick(1650, token);
 
                 tutorialText.ShowText("앞에 있는 적을 처치하세요.");
+                blocks[1].gameObject.SetActive(false);
                 await WaitForDeadEnemy(token);
 
                 tutorialText.ShowText("적은 죽으면 시체를 남깁니다.");
                 await WaitForClick(1500, token);
 
-                tutorialText.ShowText("클릭해 능력을 뺏으세요.");
+                tutorialText.ShowText("<rainb>주먹</rainb>으로 시체를 공격하면 적의 스킷을 사용할 수 있습니다.");
                 blocks[2].gameObject.SetActive(false);
-                await WaitForClick(1500, token);
+                await WaitForClick(2000, token);
 
                 tutorialText.ShowText("적 마다 시체의 능력이 달라집니다.");
                 blocks[3].gameObject.SetActive(false);

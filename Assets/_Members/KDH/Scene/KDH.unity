@@ -1247,6 +1247,14 @@ PrefabInstance:
       propertyPath: m_RenderMode
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 299240977214476305, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 299240977214476305, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 518423169
+      objectReference: {fileID: 0}
     - target: {fileID: 3284690061539230948, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
       propertyPath: m_Name
       value: FadeInOut Canvas
@@ -1289,15 +1297,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338673262082532014, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.027777778
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6338673262082532014, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.027777778
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6338673262082532014, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.027777778
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6338673262082532014, guid: bec45eab5f2909b4cbf49fd63ccbf1ce, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1660,6 +1668,10 @@ PrefabInstance:
     - target: {fileID: 2450038200367298636, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Intensity
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001077811165154846, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3035548082378151711, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_Intensity

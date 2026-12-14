@@ -60,7 +60,8 @@ namespace _Members.KDH.Scripts.UI
             if (!restartButton.interactable) return;
 
             restartButton.interactable = false;
-            timeManager.ResetTimeScale();
+            if (timeManager != null)
+                timeManager.ResetTimeScale();
             SceneFader.LoadScene("KDH");
         }
 
@@ -68,8 +69,9 @@ namespace _Members.KDH.Scripts.UI
         {
             if (!restartButton.interactable) return;
 
-            restartButton.interactable = false;
-            timeManager.ResetTimeScale();
+            restartButton.interactable = false; 
+            if (timeManager != null)
+                timeManager.ResetTimeScale();
             SceneFader.LoadScene("RushTitle");
         }
     }
