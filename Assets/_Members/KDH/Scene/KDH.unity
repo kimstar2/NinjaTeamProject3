@@ -2289,7 +2289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.AfterimageTrailJJW
   source: {fileID: 702063984}
   afterimageMaterial: {fileID: 2100000, guid: 160ad681de17c7946a2b6a1c0bda0e0b, type: 2}
-  emissionDuration: 7
+  emissionDuration: 3
   spawnInterval: 0.07
   weaponSpawnInterval: 0.02
   lifetime: 1
