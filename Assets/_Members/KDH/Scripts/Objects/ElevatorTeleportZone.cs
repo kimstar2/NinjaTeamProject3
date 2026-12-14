@@ -25,6 +25,17 @@ namespace _Members.KDH.Scripts.Object
         [SerializeField] protected float firstDelay;
         [SerializeField] protected float interval;
 
+        protected virtual void Awake()
+        {
+            var parentElevator = GetComponentInParent<Elevator>();
+            if (parentElevator != null)
+                elevator = parentElevator;
+
+            var parentElevators = GetComponentInParent<ElevatorAll>();
+            if (parentElevators != null)
+                elevators = parentElevators;
+        }
+
         private void Start()
         {
             _mapLoader = FindFirstObjectByType<MapLoader>();
@@ -65,7 +76,8 @@ namespace _Members.KDH.Scripts.Object
                 await FadeInOutUI.FadeIn(token);
 
                 PlayerController player = FindFirstObjectByType<PlayerController>();
-                elevators?.ExtinctionAll(elevator);
+                if (elevators != null)
+                    elevators.ExtinctionAll(elevator);
                 _mapLoader.MapLoad(MapLoader.MapList.GetRandomMap(mapType));
                 gameObject.transform.position = player.gameObject.transform.position;
                 _hasTeleported = true;

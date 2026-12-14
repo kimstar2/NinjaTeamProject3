@@ -17,59 +17,96 @@ namespace Systems.Tutorial
 
         [SerializeField] private TextAnimator_TMP textAnimator;
         [SerializeField] private TypewriterByCharacter tutorialText;
-        private CancellationTokenSource _session;
+        private CancellationTokenSource tokenSource;
+        private bool isTutorialStopped;
+
+        private void Awake()
+        {
+            tokenSource = new CancellationTokenSource();
+        }
 
         private void Start()
         {
-            _session = new CancellationTokenSource();
-            RunTutorial(_session.Token).Forget();
+            InfinityHealth().Forget();
+            RunTutorial(tokenSource.Token).Forget();
         }
 
-        private void OnDisable()
+        private async UniTaskVoid InfinityHealth()
         {
-            _session?.Cancel();
-            _session?.Dispose();
-            _session = null;
-        }
-
-        private async UniTask RecoverHealth(CancellationToken token)
-        {
-            while (!await UniTask.WaitForSeconds(1f, cancellationToken: token).SuppressCancellationThrow())
+            while (true)
+            {
+                await UniTask.WaitForSeconds(1f);
                 playerHealth.TakeHeal(1000);
+            }
         }
 
-        private async UniTask RunTutorial(CancellationToken token)
+        private async UniTaskVoid RunTutorial(CancellationToken token)
         {
             try
             {
                 textAnimator.DefaultAppearancesTags = Array.Empty<string>();
-                RecoverHealth(token).Forget();
-                await Explain("<color=#81F5E7>WASD</color>로 이동하고 마우스로 조준하세요.", token);
-                await Explain("<color=#81F5E7>왼쪽 클릭</color>으로 공격하세요.\n공격을 이어 가면 강해지고, 멈추면 체력이 줄어듭니다.", token);
-                await Explain("<color=#81F5E7>Shift</color>는 이동 방향으로, <color=#81F5E7>오른쪽 클릭</color>은 커서 방향으로 대시합니다.", token);
-                await Explain("<color=#81F5E7>1</color> 주먹     <color=#81F5E7>2</color> 단검     <color=#81F5E7>3</color> 레이저\n레이저는 왼쪽 버튼을 누르고 있다가 놓으면 발사됩니다.", token);
 
-                blocks[0].SetActive(false);
-                await Explain("엘리트를 쓰러뜨리면 <color=#81F5E7>영혼</color>이 잠시 남습니다.\n<color=#81F5E7>1</color>로 주먹을 고르고 영혼을 쳐서 스킬을 강탈하세요.", token);
-                blocks[1].SetActive(false);
-                tutorialText.ShowText("앞의 두 적을 처치하세요.\n<color=#81F5E7>첫 영혼</color>을 주먹으로 쳐서 남은 적에게 스킬을 써 보세요.");
-                await UniTask.WaitUntil(() => enemyHealthCompos[0].IsDead && enemyHealthCompos[1].IsDead,
-                    cancellationToken: token);
+                tutorialText.ShowText("반갑습니다, 플레이어님");
+                await WaitForClick(1000, token);
 
-                blocks[2].SetActive(false);
-                blocks[3].SetActive(false);
-                tutorialText.ShowText("훈련 완료!\n<color=#81F5E7>엘리베이터</color>에 올라타면 실전이 시작됩니다.");
+                tutorialText.ShowText("지금부터 튜토리얼을 시작합니다.");
+                await WaitForClick(2500, token);
+
+                tutorialText.ShowText("마우스 좌클릭으로 공격할 수 있습니다.");
+                await WaitForClick(2250, token);
+
+                tutorialText.ShowText("쉬프트, 마우스 우클릭으로 대쉬할 수 있습니다.");
+                await WaitForClick(2250, token);
+
+                tutorialText.ShowText("키보드 1, 2, 3으로 무기를 교체할 수 있습니다.");
+                await WaitForClick(2750, token);
+
+                tutorialText.ShowText("총은 마우스를 <rainb>꾹</rainb> 누르고 손에서 마우스를 때면 공격할 수 있습니다.");
+                await WaitForClick(2750, token);
+
+                tutorialText.ShowText("공격하면 스텟이 증가하고 멈추면 체력이 깎입니다.");
+                blocks[0].gameObject.SetActive(false);
+                await WaitForClick(1650, token);
+
+                tutorialText.ShowText("앞에 있는 적을 처치하세요.");
+                blocks[1].gameObject.SetActive(false);
+                await WaitForDeadEnemy(token);
+
+                tutorialText.ShowText("적은 죽으면 시체를 남깁니다.");
+                await WaitForClick(1500, token);
+
+                tutorialText.ShowText("<rainb>주먹</rainb>으로 시체를 공격하면 적의 스킬을 사용할 수 있습니다.");
+                blocks[2].gameObject.SetActive(false);
+                await WaitForClick(2000, token);
+
+                tutorialText.ShowText("적 마다 시체의 능력이 달라집니다.");
+                blocks[3].gameObject.SetActive(false);
+                await WaitForClick(2250, token);
+
+                if (token.IsCancellationRequested || tutorialText == null) return;
+
+                tutorialText.ShowText("엘리베이터를 탑승해 다음 스테이지로 이동하세요.");
+
+                tutorialText.ShowText("이상으로 튜토리얼을 종료합니다, <rainb>행운을 빕니다~</rainb>");
+                await WaitForClick(2250, token);
             }
-            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (OperationCanceledException)
+            {
+
+            }
         }
 
-        private async UniTask Explain(string message, CancellationToken token)
+        private async UniTask WaitForClick(int waitTime, CancellationToken token)
         {
-            tutorialText.ShowText(message + "\n<size=70%><color=#AEC4D1>왼쪽 클릭으로 계속</color></size>");
-            await UniTask.WaitForSeconds(0.5f, cancellationToken: token);
-            await UniTask.WaitUntil(() => Time.timeScale > 0f && Time.deltaTime > 0f &&
-                Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame,
+            await UniTask.Delay(waitTime, cancellationToken: token); // 이거 조심
+            await UniTask.WaitUntil(
+                () => Pointer.current != null && Pointer.current.press.wasPressedThisFrame,
                 cancellationToken: token);
+        }
+
+        private async UniTask WaitForDeadEnemy(CancellationToken token)
+        {
+            await UniTask.WaitUntil(() => enemyHealthCompos[0].IsDead && enemyHealthCompos[1].IsDead, cancellationToken: token);
         }
     }
 }

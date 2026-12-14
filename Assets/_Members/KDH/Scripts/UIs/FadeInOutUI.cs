@@ -54,6 +54,8 @@ namespace _Members.KDH.Scripts.UI
             }
             catch (OperationCanceledException)
             {
+                if (s_image == null) return;
+
                 s_image.gameObject.SetActive(false);
             }
         }
