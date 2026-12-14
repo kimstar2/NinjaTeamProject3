@@ -39,6 +39,7 @@ namespace _Members.KDH.Scripts.UI
             {
                 _bossHealth.BossHpText = bossHPText;
                 bossHpBar.ApplySetting(_bossHealth);
+                _bossHealth.BossHpText.SetText($"{_bossHealth.CurHp / _bossHealth.MaxHp}");
             }
         }
     }

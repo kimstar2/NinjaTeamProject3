@@ -10,6 +10,7 @@ namespace _Members.KDH.Scripts.UI
         [SerializeField] private GameObject target;
         [SerializeField] private Button restartButton;
         [SerializeField] private Button mainMenuButton;
+        [SerializeField] private Button background;
         [SerializeField] private MMTimeManager timeManager;
 
         private void Start()
@@ -21,8 +22,7 @@ namespace _Members.KDH.Scripts.UI
         {
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                target.SetActive(!target.activeSelf);
-                ESC(!target.activeSelf);
+                Active();
             }
         }
 
@@ -35,6 +35,7 @@ namespace _Members.KDH.Scripts.UI
         {
             restartButton.onClick.AddListener(Restart);
             mainMenuButton.onClick.AddListener(ReturnMainMenu);
+            background.onClick.AddListener(Active);
             restartButton.Select();
             mainMenuButton.Select();
         }
@@ -42,9 +43,16 @@ namespace _Members.KDH.Scripts.UI
         {
             restartButton.onClick.RemoveListener(Restart);
             mainMenuButton.onClick.RemoveListener(ReturnMainMenu);
+            background.onClick.RemoveListener(Active);
 
             if (timeManager != null)
                 timeManager.ResetTimeScale();
+        }
+
+        private void Active()
+        {
+            target.SetActive(!target.activeSelf);
+            ESC(!target.activeSelf);
         }
 
         private void ESC(bool value)
@@ -52,7 +60,7 @@ namespace _Members.KDH.Scripts.UI
             if (value)
                 Time.timeScale = 1;
             else
-                Time.timeScale = 0;
+                Time.timeScale = 0.05f;
         }
 
         private void Restart()
