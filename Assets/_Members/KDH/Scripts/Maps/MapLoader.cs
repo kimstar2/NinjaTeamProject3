@@ -44,6 +44,7 @@ namespace _Members.KDH.Scripts.Map
         {
             if (mapData.mapType == MapType.enemyStage)
             {
+                bossUI.ActiveBossUI(false);
                 _bossMapGenerator.DestroyAnother();
                 _mapGenerator.GenerateMap();
                 _tilemapGenerator.ClearAllTiles();
