@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: EnemyList
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataListSo
   dataList:
+  - {fileID: 11400000, guid: 408223e64f267aa4885985748e94249e, type: 2}
+  - {fileID: 11400000, guid: eca8c707738ce204b82ac52d168af9a7, type: 2}
+  - {fileID: 11400000, guid: fdf6f0cef6044fe418f225028cf595cc, type: 2}
+  - {fileID: 11400000, guid: 499adbd526f58364780055a467ce4968, type: 2}
   - {fileID: 11400000, guid: 9676412202a00aa449c639fb65dbd362, type: 2}
   - {fileID: 11400000, guid: 16bfb5c26b8cbb44c9aea3eb40a6f6a6, type: 2}
   - {fileID: 11400000, guid: 9c4199c6c71d3a74ebc654b6ef6c7258, type: 2}
-  - {fileID: 11400000, guid: 499adbd526f58364780055a467ce4968, type: 2}
-  - {fileID: 11400000, guid: fdf6f0cef6044fe418f225028cf595cc, type: 2}
-  - {fileID: 11400000, guid: 408223e64f267aa4885985748e94249e, type: 2}
