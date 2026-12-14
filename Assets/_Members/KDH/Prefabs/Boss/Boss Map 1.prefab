@@ -126,7 +126,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.Map.BossEnemySpawner
   waveDelay: 15
   spawnDelay: 2
-  enemyCount: 3
+  enemyCount: 6
   spawner:
   - {fileID: 4617374117665006900}
   - {fileID: 3851323401952831694}
