@@ -23,7 +23,7 @@ namespace _Members.KDH.Scripts.Object
 
                 PlayerController player = FindFirstObjectByType<PlayerController>();
                 elevators?.ExtinctionAll(elevator);
-                SceneManager.LoadScene("KDH");
+                SceneFader.LoadScene("KDH");
                 gameObject.transform.position = player.gameObject.transform.position;
                 _hasTeleported = true;
 

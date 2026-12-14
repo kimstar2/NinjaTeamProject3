@@ -1,3 +1,4 @@
+using _Members.KDH.Scripts.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -34,21 +35,8 @@ namespace _Members.JJW._01.Code
                 (Rows - 1 - frame / Columns) / (float)Rows, 1f / Columns, 1f / Rows);
         }
 
-        public void StartGame() => OpenScene("KDH");
-        public void StartTutorial() => OpenScene("KDH_Tutorial");
-
-        private void OpenScene(string sceneName)
-        {
-            if (_leaving) return;
-            if (!Application.CanStreamedLevelBeLoaded(sceneName))
-            {
-                Debug.LogError($"빌드 씬 목록에서 {sceneName} 씬을 찾을 수 없습니다.", this);
-                return;
-            }
-
-            _leaving = true;
-            SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
-        }
+        public void StartGame() => SceneFader.LoadScene("KDH");
+        public void StartTutorial() => SceneFader.LoadScene("KDH_Tutorial");
 
         public void QuitGame()
         {

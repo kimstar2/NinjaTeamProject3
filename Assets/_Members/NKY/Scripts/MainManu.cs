@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using _Members.KDH.Scripts.UI;
+using UnityEngine;
 
 namespace _Members.NKY.Scripts
 {
@@ -12,7 +12,7 @@ namespace _Members.NKY.Scripts
 
         public void BtnStart()
         {
-            SceneManager.LoadScene(1);
+            SceneFader.LoadScene("KDH");
         }
     }
 }
