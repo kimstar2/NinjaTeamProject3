@@ -44,7 +44,6 @@ namespace _Members.JJW._01.Code
             _collider = collider;
         }
 
-        // 같은 오브젝트가 풀에서 부활해도 이전 시전의 표적으로 다시 잡지 않는다.
         public void TrackDeath()
         {
             if (_agent != null)
@@ -69,7 +68,6 @@ namespace _Members.JJW._01.Code
         public bool TryHit(float damage, Vector2 direction, ComboStatApplier combo,
             SandevistanAbility sandevistan = null)
         {
-            // 콤보는 적중 시점에만 쌓고, 적의 HP와 피격 이벤트만 종료 시점으로 미룬다.
             if (sandevistan != null && sandevistan.IsActive)
             {
                 if (!IsAlive) return false;

@@ -104,7 +104,6 @@ namespace _Members.JJW._01.Code
             for (int i = 0; i < count; i++)
             {
                 Collider2D hit = hits[i];
-                // 레이어 설정이 바뀌어도 시전자와 플레이어는 피해 대상에서 제외한다.
                 if (hit == null || hit.transform.IsChildOf(player.transform)) continue;
 
                 var agent = hit.GetComponentInParent<AbstractAgent>();

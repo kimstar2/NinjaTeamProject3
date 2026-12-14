@@ -11,14 +11,12 @@ namespace _Members.JJW._01.Code
         [SerializeField] private SpriteRenderer source;
         [SerializeField] private Material afterimageMaterial;
 
-        [Header("잔상 설정")]
         [SerializeField, Min(0.1f)] private float emissionDuration = 2f;
         [SerializeField, Min(0.01f)] private float spawnInterval = 0.05f;
         [SerializeField, Min(0.01f)] private float weaponSpawnInterval = 0.02f;
         [SerializeField, Min(0.01f), InspectorName("Fade Duration")] private float lifetime = 0.3f;
         [SerializeField, Min(1)] private int poolSize = 30;
         [SerializeField, Min(0f)] private float minDistance = 0.08f;
-        [Tooltip("각 잔상의 불투명도. 여러 장이 겹칠수록 진하게 보입니다.")]
         [SerializeField, Range(0f, 1f)] private float afterimageOpacity = 0.055f;
 
         public float EmissionDuration => Mathf.Max(0.1f, emissionDuration);
@@ -87,7 +85,6 @@ namespace _Members.JJW._01.Code
             float deltaTime = Time.deltaTime;
             if (deltaTime <= 0f) return;
 
-            // 몸과 무기가 각각 찍힌 시점부터 흐려진다. 살아 있는 잔상만 리스트 앞쪽에 둔다.
             for (int i = _activeCount - 1; i >= 0; i--)
             {
                 var (part, created) = _images[i];
@@ -145,7 +142,6 @@ namespace _Members.JJW._01.Code
             }
             if (current == null || current.WeaponRenderer == null) return;
 
-            // 조준 회전을 제외하고, 제자리에서도 실제로 움직인 손이나 칼날만 기록한다.
             Transform pivot = handler.transform;
             foreach (SpriteRenderer part in current.WeaponRenderer)
             {

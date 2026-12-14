@@ -52,7 +52,6 @@ Shader "JJW/Static Discharge"
             Varyings Vert(float3 positionOS : POSITION, float2 uv : TEXCOORD0)
             {
                 Varyings output;
-                // 적중 스프라이트만 넓혀 도트 바깥에 빛이 퍼질 여백을 만든다.
                 if (_LineRatio <= 0.0)
                 {
                     positionOS.xy *= 1.45;
@@ -70,7 +69,6 @@ Shader "JJW/Static Discharge"
                 half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, saturate(uv));
                 sprite.a *= step(max(abs(p.x), abs(p.y)), 1.0);
 
-                // 64픽셀 그리드에서 끊어진 전기 파동이 바깥으로 번진다.
                 float2 q = abs((floor(p * 32.0) + 0.5) / 32.0);
                 float major = max(q.x, q.y);
                 float minor = min(q.x, q.y);
@@ -88,9 +86,7 @@ Shader "JJW/Static Discharge"
                             + _CoreColor.rgb * (0.8h * sparks + 0.15h * flash);
                 light *= _LightStrength * (1.0 - smoothstep(1.12, 1.44, r));
                 half3 art = sprite.rgb + _CoreColor.rgb * (flash * 0.42h * _PulseStrength);
-                // 적의 색과 가산광이 겹쳐 번개의 심까지 하얗게 뜨지 않게 한다.
                 half opacity = saturate(_LightStrength * (halo * fade + 0.35h * flash));
-                // 적 가운데의 실루엣과 체력바를 남기고 바깥쪽 전기 파동을 강조한다.
                 half visibility = lerp(0.48h, 0.93h, smoothstep(0.24, 0.76, r));
                 return half4(lerp(light, art, sprite.a), lerp(opacity, 1.0h, sprite.a)) * visibility;
             }
@@ -108,7 +104,6 @@ Shader "JJW/Static Discharge"
                 bolt *= 1.0 + 0.48 * pulse * _PulseStrength;
                 half alpha = 1.0 - smoothstep(1.0 - feather, 1.0 + feather, edge);
 
-                // 같은 LineRenderer 안에서 서로 반대쪽으로 갈라지는 가는 두 잔가지.
                 float branch = frac(uv.x * 2.0);
                 float direction = uv.x < 0.5 ? 1.0 : -1.0;
                 float kink = abs(frac(branch * 3.0) - 0.5) * 0.44;

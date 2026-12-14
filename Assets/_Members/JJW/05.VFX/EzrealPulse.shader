@@ -86,7 +86,6 @@ Shader "JJW/Ezreal Pulse"
                 Varyings output = CommonUnlitVertex(input);
                 output.spritePosition = spritePosition * _PixelsPerUnit;
 
-                // 96픽셀 시트의 현재 칸을 읽어 애니메이터 속도가 변해도 빛이 동작을 따라간다.
                 output.chargePhase = 0.0;
                 if (_Pattern > 0.5)
                 {
@@ -102,7 +101,6 @@ Shader "JJW/Ezreal Pulse"
 
             half ChargeLight(float2 p, float2 uv, float phase)
             {
-                // 중심으로 모이는 파편 가장자리에만 부드러운 빛을 더한다.
                 float2 d = _MainTex_TexelSize.xy * 1.65;
                 half edges = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, uv + float2(d.x, 0), 0).a
                            + SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_LinearClamp, uv - float2(d.x, 0), 0).a
@@ -124,7 +122,6 @@ Shader "JJW/Ezreal Pulse"
 
             half BladeLight(float2 p)
             {
-                // 현재 초승달의 앞날과 양 끝을 따라가는 빛. 이동 경로에는 남기지 않는다.
                 float2 q = p + float2(10.0, 0.0);
                 float outer = (length(q) - 27.0) / _LightRadius;
                 float inner = (length(q * float2(1.9, 1.0)) - 25.0) / _LightRadius;
@@ -142,7 +139,6 @@ Shader "JJW/Ezreal Pulse"
                 half3 color = lerp(_ShadowColor.rgb, _BodyColor.rgb, smoothstep(0.035h, 0.52h, luma));
                 color = lerp(color, _CoreColor.rgb, core);
 
-                // Anchor each highlight to the art's pixel grid, independently of its atlas rectangle.
                 float2 pixel = floor(input.spritePosition) + 0.5;
                 float blade = pixel.x + abs(pixel.y) * 0.45;
                 float inward = -(abs(pixel.x) + abs(pixel.y) * 1.25);
@@ -153,7 +149,6 @@ Shader "JJW/Ezreal Pulse"
                 color *= 1.0h - 0.28h * shadowLine;
                 color = lerp(color, _PulseColor.rgb, highlight * 0.82h);
                 color += _Emission * (0.35h * core * _CoreColor.rgb + 0.65h * highlight * _PulseColor.rgb);
-                // 발광은 원본 도트 바깥에만 합성한다. 대기용 투명 스프라이트와 시트 경계는 제외한다.
                 half light = 0.0h;
                 float2 p = input.spritePosition;
                 float edge = max(abs(p.x), abs(p.y));
@@ -167,7 +162,6 @@ Shader "JJW/Ezreal Pulse"
                 }
 
                 half3 rgb = lerp(_LightColor.rgb * light, color, sprite.a);
-                // 겹쳐 날아가는 세 장의 칼날은 외곽광을 살리고 몸체의 가림만 줄인다.
                 half opacity = _Pattern > 0.5 ? 0.84h : 0.77h;
                 return half4(rgb * input.color.rgb, sprite.a) * (input.color.a * opacity);
             }

@@ -23,7 +23,6 @@ namespace _Members.JJW._01.Code
         [SerializeField] private Transform player;
         [SerializeField] private SpriteRenderer playerSprite;
 
-        [field: Header("Ezreal Camera")]
         [field: SerializeField, Range(0f, 0.5f)] public float ChargeZoomAmount { get; private set; } = 0.1f;
         [field: SerializeField, Min(0f)] public float ChargeShakeAmplitude { get; private set; } = 0.08f;
         [field: SerializeField, Min(0f)] public float FireShakeAmplitude { get; private set; } = 0.48f;

@@ -155,7 +155,6 @@ namespace _Members.JJW._01.Code
                 _nextWaveTime = Time.time + waveInterval;
             }
 
-            // 발사 초반에만 실제로 선택된 적을 표시한다. 정지 중에도 표시는 사라진다.
             float lockProgress = (Time.time - _lockStart) / (chargeTime + 0.38f);
             if (lockProgress < 1f)
                 guides.Lock(transform, _targets, lockProgress);

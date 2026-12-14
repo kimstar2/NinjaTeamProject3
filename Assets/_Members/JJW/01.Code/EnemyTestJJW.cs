@@ -12,7 +12,6 @@ namespace _Members.JJW._01.Code
     [SerializeField] private HomingCard cardPrefab;
     public LayerMask playerMask;
 
-    [Header("Range Display")]
     [SerializeField, Min(0.01f)] private float rangeLineWidth = 0.06f;
     [SerializeField] private Color idleRangeColor = new Color(0.65f, 0.85f, 1f, 0.8f);
     [SerializeField] private Color detectedRangeColor = new Color(1f, 0.45f, 0.12f, 1f);

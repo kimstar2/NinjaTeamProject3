@@ -52,7 +52,6 @@ namespace _Members.JJW._01.Code
                 return;
             }
 
-            // 짧게 당겼다가 파동이 퍼질 때 살짝 더 멀어지고 원래 렌즈로 돌아온다.
             float pulse = t < 0.15f ? Mathf.SmoothStep(0f, 1f, t / 0.15f)
                 : t < 0.5f ? Mathf.SmoothStep(1f, -0.46f, (t - 0.15f) / 0.35f)
                 : Mathf.SmoothStep(-0.46f, 0f, (t - 0.5f) * 2f);

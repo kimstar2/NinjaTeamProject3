@@ -34,7 +34,6 @@ namespace _Members.JJW._01.Code
 
         private void UpdateFrame()
         {
-            // 일시정지 중에도 원본 GIF의 40ms 간격과 왕복 순서를 유지한다.
             int step = (int)((Time.unscaledTimeAsDouble - _started) * FramesPerSecond) % (LastFrame * 2);
             int frame = LastFrame - Mathf.Abs(step - LastFrame);
             if (frame == _frame) return;

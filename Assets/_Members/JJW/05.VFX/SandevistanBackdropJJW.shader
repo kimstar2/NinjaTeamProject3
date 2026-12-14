@@ -10,7 +10,6 @@ Shader "JJW/Sandevistan Backdrop"
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent" }
-        // 원본과 반전된 배경을 섞고, 이후에 그려지는 캐릭터와 UI는 그대로 둔다.
         Blend OneMinusDstColor OneMinusSrcAlpha
         ColorMask RGB
         Cull Off

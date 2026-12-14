@@ -60,7 +60,6 @@ namespace _Members.JJW._01.Code
                 return;
             }
 
-            // 시작은 빠르게 당겼다 풀고, 종료는 누적 피해가 들어가는 순간 가장 가깝게 잡는다.
             float entry = Pulse(elapsed - 0.08f, 0.08f, 0.26f) * _source.StartZoom;
             float exit = Pulse(release, 0.12f, 0.36f) * _source.EndZoom;
             state.Lens.OrthographicSize *= 1f - Mathf.Max(entry, exit);

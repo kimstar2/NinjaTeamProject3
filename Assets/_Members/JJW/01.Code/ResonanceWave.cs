@@ -9,7 +9,6 @@ using UnityEngine;
 
 namespace _Members.JJW._01.Code
 {
-    // BossMover가 이번 물리 프레임에 지정한 이동 속도에 감속을 한 번만 적용한다.
     [DefaultExecutionOrder(100)]
     public sealed class ResonanceWave : PlayerSkills
     {
@@ -70,7 +69,6 @@ namespace _Members.JJW._01.Code
 
             if (_spreading)
             {
-                // 표시와 판정은 같은 원점과 반경을 쓴다. 시전 후 플레이어가 이동해도 원점은 고정한다.
                 float elapsed = Time.time - _start;
                 float progress = Mathf.Clamp01(elapsed / travelTime);
                 float front = radius * progress * (1.45f - 0.45f * progress);
@@ -114,7 +112,6 @@ namespace _Members.JJW._01.Code
             {
                 var hit = hits[i];
                 if (hit == null || hit.transform.IsChildOf(_caster.transform)) continue;
-                // Boss1의 본체는 Enemy 레이어이므로 레이어 대신 BossHealth로 구별한다.
                 var boss = hit.GetComponentInParent<BossHealth>();
                 var agent = boss == null ? hit.GetComponentInParent<AbstractAgent>() : null;
                 if (boss == null && (agent == null || agent is PlayerController)) continue;
@@ -124,7 +121,6 @@ namespace _Members.JJW._01.Code
                 var target = boss != null ? new MissileTarget(boss, hit) : new MissileTarget(agent);
                 if (!target.IsAlive) continue;
 
-                // 쿨타임을 짧게 설정해도 동일한 스킬의 감속은 중첩하지 않고 갱신한다.
                 for (int j = _effects.Count - 1; j >= 0; j--)
                     if (_effects[j].Target.Root == root) RemoveEffect(j);
 

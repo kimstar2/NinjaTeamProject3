@@ -1,7 +1,6 @@
 #ifndef JJW_RESONANCE_WAVE_INCLUDED
 #define JJW_RESONANCE_WAVE_INCLUDED
 
-// _Guide.y = 진행률, .z = 불투명도, .w = 이번 프레임의 실제 판정 반경
 half4 SoundWave(float2 uv)
 {
     float radius = _Guide.w;
@@ -21,7 +20,6 @@ half4 SoundWave(float2 uv)
     float crest = 1.0 - smoothstep(-aa, aa, primary);
     float ripple = 1.0 - smoothstep(-aa, aa, inner);
 
-    // 원 둘레의 음량 막대는 정수 단위로 높이가 변한다.
     float cell = angle * 96.0;
     float n = floor(cell);
     float beat = 0.5 + 0.28 * sin(n * 0.785398 + 19.0 * t) + 0.22 * cos(n * 2.552544 - 9.0 * t);

@@ -44,7 +44,6 @@ Shader "JJW/Skill Guide"
                 return output;
             }
 
-            // 가는 어두운 외곽선을 덧대 반전 배경 위에서도 경계가 남는다.
             half4 Neon(half3 color, float stroke, float shadow, float glow)
             {
                 float alpha = saturate(max(stroke, shadow * 0.74) + glow * 0.32);
@@ -72,7 +71,6 @@ Shader "JJW/Skill Guide"
                 float weight = nova ? 0.38 + bright * 0.53 : 0.38 + 0.46 * bright + 0.12 * (1.0 - t);
                 float gap = 1.0 - smoothstep(0.38, 0.415, dash);
                 float boundary = abs(d) - 0.028;
-                // 네 방향의 쐐기는 실제 반경 안쪽을 가리킨다.
                 float tick = max(abs(d - 0.12) - 0.19, compass * radius * 1.57 + d * 0.38 - 0.16);
                 float ring = 1.0 - smoothstep(-aa, aa, boundary);
                 float mark = 1.0 - smoothstep(-aa, aa, tick);

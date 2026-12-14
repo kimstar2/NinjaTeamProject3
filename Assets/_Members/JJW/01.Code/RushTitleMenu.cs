@@ -24,7 +24,6 @@ namespace _Members.JJW._01.Code
             ServiceLocator.GetService<IAudioService>().PlayBgm(tileBGM);
         }
 
-        // SettingUI가 클릭과 ESC를 모두 처리한 뒤 타이틀의 입력과 선택만 전환한다.
         private void LateUpdate()
         {
             bool open = settingsPanel.activeInHierarchy;

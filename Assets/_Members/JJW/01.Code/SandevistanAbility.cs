@@ -38,7 +38,6 @@ namespace _Members.JJW._01.Code
         {
             if (double.IsNegativeInfinity(_endTime)) return;
 
-            // FEEL 배경 페이드와 무관하게 실제 정지 종료 프레임에 복원하고 피해를 정산한다.
             if (IsActive)
                 _freeze.Tick();
             else
@@ -58,7 +57,6 @@ namespace _Members.JJW._01.Code
                 hit.Target.StopTracking();
             }
 
-            // 평타로 먼저 죽은 적이 풀에서 재사용되어도 이전 피해가 넘어가지 않는다.
             target.TrackDeath();
             _hits[target.Root] = (target, damage, direction);
         }

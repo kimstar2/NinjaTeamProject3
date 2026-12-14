@@ -53,7 +53,6 @@ namespace _Members.JJW._01.Code
 
         private void Update()
         {
-            // 첫 타격은 발동 즉시 처리하므로 다음 프레임부터 간격을 잰다.
             if (!bulletStormEffect.activeSelf || Time.frameCount == _activationFrame)
                 return;
 

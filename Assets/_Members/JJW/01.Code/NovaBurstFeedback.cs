@@ -17,7 +17,6 @@ namespace _Members.JJW._01.Code
         [SerializeField] private Sprite[] chargeFrames;
         [SerializeField] private Sprite[] burstFrames;
         [SerializeField, Min(0.01f)] private float frameDuration = 0.05f;
-        [Tooltip("자체 넉백 피드백이 없는 적에게 적용할 밀림 거리")]
         [SerializeField, Min(0f)] private float knockbackDistance = 2.5f;
         [SerializeField, Min(0.01f)] private float knockbackDuration = 0.22f;
 
@@ -60,7 +59,6 @@ namespace _Members.JJW._01.Code
             visual.enabled = true;
         }
 
-        // 충전은 -1~0, 폭발은 0~1. 재생 속도를 바꿔도 빛과 스프라이트가 함께 움직인다.
         private void SetLightPhase(float phase)
         {
             if (spill != null)
@@ -75,7 +73,6 @@ namespace _Members.JJW._01.Code
 
         internal void ApplyKnockback(MissileTarget target, Vector2 direction)
         {
-            // 일반 적은 DamageData.Direction을 받아 자신의 피격 피드백에서 이미 밀려난다.
             if (knockbackDistance <= 0f || target.Root.GetComponentInChildren<KnockbackFeedBack>() != null)
                 return;
 
@@ -88,7 +85,6 @@ namespace _Members.JJW._01.Code
         {
             if (_pushes.Count == 0) return;
 
-            // 처음에 강하게 밀고 감속한다. 매 물리 프레임의 이동량만 더한다.
             float remaining = 1f - _pushProgress;
             _pushProgress = Mathf.Min(1f, _pushProgress + Time.fixedDeltaTime / knockbackDuration);
             float next = 1f - _pushProgress;
@@ -119,7 +115,6 @@ namespace _Members.JJW._01.Code
                 return;
             }
 
-            // 충전은 플레이어를 따라가고 폭발은 판정 지점에 고정한다.
             visual.transform.position = _center;
             visual.sprite = burstFrames[frame];
             SetLightPhase(frameTime / burstFrames.Length);

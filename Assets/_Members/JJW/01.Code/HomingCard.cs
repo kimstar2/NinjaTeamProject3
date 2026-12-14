@@ -12,7 +12,6 @@ namespace _Members.JJW._01.Code
         }
 
         [SerializeField] private FlightMode flightMode = FlightMode.Homing;
-        [Tooltip("직선탄이 사라지기 전까지 이동하는 최대 거리입니다.")]
         [SerializeField, Min(0.1f)] private float straightTravelDistance = 30f;
         [SerializeField, Min(0.1f)] private float speed = 14f;
         [SerializeField, Min(0f)] private float stunDuration = 2f;

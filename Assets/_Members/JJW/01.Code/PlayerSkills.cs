@@ -11,7 +11,6 @@ namespace _Members.JJW._01.Code
         [field: SerializeField] public PoolItemSO Item { get; private set; }
         public GameObject GameObject => gameObject;
 
-        // 각 스킬이 잔상, 투사체, 추가 피해까지 모두 끝났을 때만 반환한다.
         public abstract bool CanReturnToPool { get; }
         public virtual void ResetItem() { }
 

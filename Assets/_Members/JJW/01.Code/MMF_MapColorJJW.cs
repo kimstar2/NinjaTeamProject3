@@ -38,14 +38,12 @@ namespace _Members.JJW._01.Code
                 yield break;
             }
 
-            // FEEL의 프레임 누적 오차 없이 실제 시간 정지와 같은 프레임에 배경을 끈다.
             double start = _startTime;
             IsPlaying = true;
             while (_ability != null && _ability.IsActive && _startTime == start)
             {
                 float elapsed = (float)(Time.timeAsDouble - start);
                 float fade = Mathf.Min(elapsed / 0.13f, (Duration - elapsed) / 0.12f);
-                // 마지막 활성 프레임까지 색을 남기고, 정지가 풀리면 바로 원래 배경으로 전환한다.
                 SetFloat(NewFloat * Mathf.SmoothStep(0.16f, 1f, fade));
                 yield return null;
             }

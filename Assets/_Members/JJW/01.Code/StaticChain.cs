@@ -17,13 +17,9 @@ namespace _Members.JJW._01.Code
     {
         [SerializeField, Min(0.1f)] private float duration = 6f;
 
-        [Header("스태틱 추가 피해 (대상당)")]
-        [Tooltip("평타 피해와 별개로 첫 대상과 번개가 튕긴 각 대상에게 한 번씩 주는 피해입니다.")]
         [SerializeField, Min(1)] private int bonusDamage = 10;
 
-        [Header("연쇄 번개 (첫 적 포함)")]
         [SerializeField, Min(1)]
-        [Tooltip("1이면 처음 맞은 적만, 5이면 처음 맞은 적과 주변 적 최대 4명에게 번개가 적중합니다.")]
         private int maxTargets = 5;
         [SerializeField, Min(0.1f)] private float jumpRadius = 5f;
         [SerializeField] private CircleOverlap jumpArea;
@@ -92,14 +88,11 @@ namespace _Members.JJW._01.Code
         {
             if (!IsActive) return;
 
-            // 단검은 피해 정보 갱신 전에, 레이저는 마지막 대상만 담아 이벤트를 보낸다.
-            // 범위 평타는 해당 공격이 실제로 처리한 첫 번째 적부터 시작한다.
             if (_daggerHit != null) return;
             var first = FirstHit();
             if (first == null && _weapon is not WeaponDagger) first = data.Target?.OwnerAgent;
             if (first == null || first == _player) return;
 
-            // 단검은 대상마다 이벤트가 오므로 한 번만 예약하고 기본 피해가 끝난 뒤 발동한다.
             if (_weapon is WeaponDagger) _daggerHit = first;
             else Discharge(first);
         }
@@ -127,7 +120,6 @@ namespace _Members.JJW._01.Code
             for (int hop = 0; hop < maxTargets && target != null; hop++)
             {
                 _visited.Add(target.Root);
-                // 평타로 처치된 적도 마지막 위치에서 다음 적에게 번개를 전달한다.
                 Vector2 to = target.IsAlive ? target.Center : (Vector2)target.Root.position;
                 if (target.IsAlive)
                     target.TryHit(bonusDamage, (to - from).normalized, null, sandevistan);

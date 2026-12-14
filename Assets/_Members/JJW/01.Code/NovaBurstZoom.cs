@@ -52,7 +52,6 @@ namespace _Members.JJW._01.Code
         {
             if (stage != CinemachineCore.Stage.Finalize || _source == null) return;
 
-            // 폭발 직후에만 부드럽게 복귀한다. 장착 해제 시에는 즉시 원래 렌즈를 사용한다.
             float t = (Time.time - _startTime) / (_recovering ? RecoveryTime : _duration);
             if (_recovering && t >= 1f)
             {

@@ -46,7 +46,6 @@ namespace _Members.JJW._01.Code
             burst.SetPropertyBlock(_colors);
         }
 
-        // 발사한 플레이어가 움직여도 적중 지점은 월드 좌표에 고정한다.
         public bool Tick()
         {
             int frame = Mathf.FloorToInt((Time.time - _startTime) / FrameTime);
@@ -75,7 +74,6 @@ namespace _Members.JJW._01.Code
             _points[0] = _start;
             _points[_points.Length - 1] = _end;
 
-            // 각 구간을 번갈아 꺾는다. 게임 전체의 난수 상태는 바꾸지 않는다.
             for (int i = 1; i < _points.Length - 1; i++)
             {
                 float t = (i + (i % 2 == 0 ? -0.18f : 0.18f)) / (_points.Length - 1);
@@ -87,10 +85,8 @@ namespace _Members.JJW._01.Code
             core.positionCount = _points.Length;
             core.SetPositions(_points);
 
-            // 마지막 프레임은 가늘게 남겨 불빛과 함께 사라지게 한다.
             float centerWidth = frame == 1 ? 0.085f : frame == 3 ? 0.025f : 0.045f;
             float width = centerWidth + (frame < 3 ? 0.085f : 0.03f);
-            // 갈라지는 잔가지와 그 주변의 빛은 같은 선의 여백에 그린다.
             core.widthMultiplier = width + 2f * Mathf.Min(LightWidth, delta.magnitude * 0.06f);
             _colors.SetFloat(LineRatio, width / core.widthMultiplier);
             _colors.SetFloat(CoreRatio, centerWidth / width);

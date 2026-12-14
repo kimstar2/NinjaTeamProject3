@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace _Members.JJW._01.Code
 {
-    // 콜라이더 없이 공용 사각형 하나에 판정선이나 조준 표시를 그린다.
     public sealed class SkillGuideJJW : MonoBehaviour, IPoolable
     {
         [field: SerializeField] public PoolItemSO Item { get; private set; }
@@ -30,7 +29,6 @@ namespace _Members.JJW._01.Code
                 2f * halfSize.y / Mathf.Abs(scale.y), 1f);
             _block.SetVector(Guide, guide);
             _renderer.SetPropertyBlock(_block);
-            // 락온은 적 위에, 범위와 파동은 적 아래에 그린다.
             int order = guide.x == 3f ? 23 : -1;
             if (_renderer.sortingOrder != order) _renderer.sortingOrder = order;
         }
@@ -104,7 +102,6 @@ namespace _Members.JJW._01.Code
             foreach (var target in targets)
             {
                 if (!target.IsAlive) continue;
-                // 셰이더에서 모서리 선의 중심은 사각형 반폭의 80%에 있다.
                 Vector2 size = (Vector2.Max(target.Extents, Vector2.one * 0.35f) + Vector2.one * margin) / 0.8f;
                 Draw(owner, count++, target.Center, size, 0f, new Vector4(3, progress, alpha, 0));
             }

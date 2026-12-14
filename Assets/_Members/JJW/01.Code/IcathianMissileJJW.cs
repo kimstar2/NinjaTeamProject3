@@ -79,7 +79,6 @@ namespace _Members.JJW._01.Code
         internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher,
             Material lightMaterial = null, bool playFlyby = true, SfxGroup impactGroup = SfxGroup.None)
         {
-            // 적과 같은 미사일 풀을 쓴다. 발사체에만 플레이어의 광원 머티리얼을 적용한다.
             _renderer.sharedMaterial = lightMaterial != null ? lightMaterial : (enemyLight != null ? enemyLight : _baseMaterial);
             _playFlyby = playFlyby;
             _impactGroup = impactGroup;
@@ -99,7 +98,6 @@ namespace _Members.JJW._01.Code
             _aim = target.Center;
             _start = origin.position;
 
-            // 양쪽 어깨에서 부채꼴로 펼친 뒤, 표적 옆을 돌아 들어간다.
             Vector2 toTarget = _aim - _start;
             Vector2 normal = Vector2.Perpendicular(toTarget.normalized);
             if (Vector2.Dot(normal, spread) < 0f)
@@ -110,12 +108,10 @@ namespace _Members.JJW._01.Code
             transform.position = _start;
             transform.right = spread;
             transform.localScale = Vector3.one * 0.8f;
-            // 풀에서 꺼낸 미사일의 이전 위치가 발사대와 이어지지 않도록 이동 후 초기화한다.
             _trail.Clear();
             _trail.emitting = true;
         }
 
-        // 발사 직후 빠르게 펼치고 선회할 때 감속한 뒤 종점까지 다시 가속한다.
         private static float FlightProgress(float time)
         {
             float remaining = 1f - time;
@@ -148,7 +144,6 @@ namespace _Members.JJW._01.Code
                 return true;
             }
 
-            // 정지 중 표적이 움직여도 남은 비행 시간에 걸쳐 새 위치를 따라간다.
             _aim = _retarget
                 ? Vector2.Lerp(_aim, _target.Center, delta / Mathf.Max(0.0001f, flightTime - _elapsed))
                 : _target.Center;
