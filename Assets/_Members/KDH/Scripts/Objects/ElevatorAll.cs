@@ -15,7 +15,8 @@ namespace _Members.KDH.Scripts.Object
                     continue;
                 }
 
-                Destroy(entity.gameObject);
+                if (entity != null)
+                    Destroy(entity.gameObject);
             }
         }
     }
