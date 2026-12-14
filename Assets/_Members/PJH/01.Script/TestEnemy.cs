@@ -1,23 +1,9 @@
-﻿using System;
-using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
-using _Members.NKY.Scripts;
-using _Members.NKY.Scripts.Enemy;
-using Unity.Behavior;
-using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using _Members.NKY.Scripts.Enemy;
 
 namespace _Members.PJH._01.Script
 {
     public class TestEnemy : AbstractEnemy
     {
-
-        protected override void Update()
-        {
-            base.Update();
-            if (Keyboard.current.yKey.wasPressedThisFrame && SkillCompo.CanUseSkill)
-            {
-                SkillCompo.Skill();
-            }
-        }
+        
     }
 }
