@@ -1,12 +1,15 @@
 using _Members.KDH.Scripts.UI;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
+using _TevLib.SoundSystem.Runtime;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Members.JJW._01.Code
 {
     public sealed class RushTitleMenu : MonoBehaviour
     {
+        [SerializeField] private SoundClipSO tileBGM;
         [SerializeField] private RawImage logo;
 
         // 원본 GIF는 40ms 간격으로 0 → 70 → 1 순서로 반복된다.
@@ -22,6 +25,8 @@ namespace _Members.JJW._01.Code
         {
             _started = Time.unscaledTimeAsDouble;
             _frame = -1;
+
+            ServiceLocator.GetService<IAudioService>().PlayBgm(tileBGM);
         }
 
         private void Update()

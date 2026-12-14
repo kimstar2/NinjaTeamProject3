@@ -3880,7 +3880,7 @@ MonoBehaviour:
   target: {fileID: 4031325741914319455}
   masterSlider: {fileID: 7998145611933202868}
   sfxSlider: {fileID: 927739641325738681}
-  bgmSlider: {fileID: 7998145611933202868}
+  bgmSlider: {fileID: 3542697742805502980}
   restartButton: {fileID: 4209465218037128050}
   mainMenuButton: {fileID: 1784856789272225939}
   background: {fileID: 1979843768099748012}

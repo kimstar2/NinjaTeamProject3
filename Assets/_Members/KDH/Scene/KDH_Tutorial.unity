@@ -433,6 +433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8463048def31ff74ca973e8afbfe5978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KDH.Scripts.System.TutorialSystem
+  bgm: {fileID: 11400000, guid: 3202cf9df5ee4d74f83c65ccc3385742, type: 2}
   blocks:
   - {fileID: 540923756}
   - {fileID: 1233024154}

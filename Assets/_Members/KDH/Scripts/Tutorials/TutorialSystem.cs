@@ -1,4 +1,7 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
+using _TevLib.SoundSystem.Runtime;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
 using System;
@@ -11,6 +14,7 @@ namespace Systems.Tutorial
     public class TutorialSystem :MonoBehaviour
     {
         [Header("Objects For TutorialSystem")]
+        [SerializeField] private SoundClipSO bgm;
         [SerializeField] private GameObject[] blocks;
         [SerializeField] private HealthCompo playerHealth;
         [SerializeField] private HealthCompo[] enemyHealthCompos;
@@ -29,6 +33,8 @@ namespace Systems.Tutorial
         {
             InfinityHealth().Forget();
             RunTutorial(tokenSource.Token).Forget();
+
+            ServiceLocator.GetService<IAudioService>().PlayBgm(bgm);
         }
 
         private async UniTaskVoid InfinityHealth()
