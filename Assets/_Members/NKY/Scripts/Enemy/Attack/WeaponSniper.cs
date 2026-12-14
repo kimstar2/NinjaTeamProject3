@@ -130,6 +130,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
             bullet.transform.rotation = rotation;
             bullet.SetBullet(targetLayer, damage);
             bullet.RbCompo.linearVelocity = direction * bulletSpeed;
+            bullet.EnterImpulse(direction);
         }
 
         public void CancelToken()

@@ -4,6 +4,7 @@ using System.Threading;
 using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Utils;
+using _TevLib.ServiceLocatorSystem.AudioService;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.Triggers;
 using MoreMountains.Feedbacks;
@@ -79,7 +80,8 @@ namespace _Members.PJH._01.Script.Skill
             _isAttacking = true;
             hasApplidHit = true; // 빗나가도 이번 시전의 판정은 끝
 
-            PlayActivationSound();
+            ShowLight();
+            PlayActivationSound(group: SfxGroup.EnemyImpact);
 
             _cts?.KillToken();
             _cts = new CancellationTokenSource();

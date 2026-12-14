@@ -1,6 +1,10 @@
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
+using _TevLib.SoundSystem.Runtime;
 
 namespace _Members.JJW._01.Code
 {
@@ -13,6 +17,12 @@ namespace _Members.JJW._01.Code
         [SerializeField, Min(0.01f)] private float impactTime = 0.17f;
         public GameObject GameObject => gameObject;
 
+        [SerializeField] private Light2D flightLight;
+        [SerializeField] private Material enemyLight;
+        [SerializeField] private SoundClipSO impactSound;
+        [SerializeField] private SoundClipSO flightSound;
+        private bool _playFlyby;
+        private SfxGroup _impactGroup;
         private SpriteRenderer _renderer;
         private Sprite _missileSprite;
         private Material _baseMaterial;
@@ -67,10 +77,20 @@ namespace _Members.JJW._01.Code
         }
 
         internal void Launch(MissileTarget target, Transform origin, Vector2 spread, bool finisher,
-            Material lightMaterial = null)
+            Material lightMaterial = null, bool playFlyby = true, SfxGroup impactGroup = SfxGroup.None)
         {
             // 적과 같은 미사일 풀을 쓴다. 발사체에만 플레이어의 광원 머티리얼을 적용한다.
-            _renderer.sharedMaterial = lightMaterial != null ? lightMaterial : _baseMaterial;
+            _renderer.sharedMaterial = lightMaterial != null ? lightMaterial : (enemyLight != null ? enemyLight : _baseMaterial);
+            _playFlyby = playFlyby;
+            _impactGroup = impactGroup;
+            _trail.startColor = lightMaterial != null ? new Color(.81f, .6f, 1f) : new Color(1f, .12f, .26f);
+            _trail.endColor = new Color(_trail.startColor.r, 0f, _trail.startColor.b, 0f);
+            if (flightLight != null)
+            {
+                flightLight.color = _trail.startColor;
+                flightLight.pointLightOuterRadius = 1.65f;
+                flightLight.intensity = 0.5f;
+            }
             _target = target;
             _finisher = finisher;
             _lastTick = Time.time;
@@ -134,6 +154,11 @@ namespace _Members.JJW._01.Code
                 : _target.Center;
             _elapsed += delta;
             float progress = Mathf.Clamp01(_elapsed / flightTime);
+            if (_playFlyby && progress >= .42f && progress < 1f && flightSound != null)
+            {
+                _playFlyby = false;
+                ServiceLocator.GetService<IAudioService>()?.PlaySfx(flightSound);
+            }
             float t = FlightProgress(progress);
             float u = 1f - t;
             Vector2 position = u * u * u * _start
@@ -153,6 +178,12 @@ namespace _Members.JJW._01.Code
             if (!_target.TryHit(damage, direction.normalized, combo))
                 return false;
 
+            if (impactSound != null) ServiceLocator.GetService<IAudioService>()?.PlaySfx(impactSound, group: _impactGroup);
+            if (flightLight != null)
+            {
+                flightLight.pointLightOuterRadius = _finisher ? 4.2f : 3.1f;
+                flightLight.intensity = 1.1f;
+            }
             _impact = true;
             _elapsed = 0f;
             _trail.emitting = false;

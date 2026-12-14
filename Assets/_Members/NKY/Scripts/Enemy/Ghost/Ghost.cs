@@ -22,6 +22,7 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
         public EnemyDataSo Data {get; private set;}
         public AgentStats StatsCompo { get; private set; }
         private SpriteRenderer _sr;
+        [SerializeField] private ParticleSystem mist;
 
         public override void Awake()
         {
@@ -35,12 +36,24 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             StatsCompo = GetModule<AgentStats>();
         }
 
-        public void SetData(EnemyDataSo data)
+        public void SetData(EnemyDataSo data, SpriteRenderer source)
         {
             Data = data;
             StatsCompo.TryGetStat(StatType.Health, out var health);
             health.baseValue = 1;
-            _sr.sprite = data.enemySprite;
+            transform.position = source.transform.position;
+            _sr.sprite = source.sprite;
+            _sr.flipX = source.flipX;
+            _sr.flipY = source.flipY;
+            _sr.transform.rotation = source.transform.rotation;
+            _sr.transform.localScale = source.transform.lossyScale;
+            if (mist != null)
+            {
+                var shape = mist.shape;
+                shape.scale = new Vector3(_sr.bounds.extents.x, _sr.bounds.extents.y, 1f);
+                mist.Clear();
+                mist.Play();
+            }
             
             _timer = 0f;
             _isReturned = false;
@@ -59,10 +72,8 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
         {
             base.HandleDead();
             
-            if(!ServiceLocator.GetService<IPoolingService>().Pop(effectItem).GameObject.
-               TryGetComponent(out ParticlePlayer effect))
-                return;
-            effect.SetPositionAndPlay(transform.position);
+            if (effectItem != null && ServiceLocator.GetService<IPoolingService>().Pop(effectItem) is ParticlePlayer effect)
+                effect.SetPositionAndPlay(transform.position);
             
             ReturnToPool();
         }
@@ -82,7 +93,10 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
 
         public void ResetItem()
         {
-            
+            IsDead = false;
+            Data = null;
+            _isReturned = false;
+            _timer = 0f;
         }
     }
 }

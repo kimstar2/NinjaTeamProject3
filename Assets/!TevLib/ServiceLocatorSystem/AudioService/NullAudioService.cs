@@ -9,7 +9,7 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void SetDefaultService()
         => ServiceLocator.RegisterService<IAudioService>(new NullAudioService());
-        public void PlaySfx(SoundClipSO clipData, int channel = 0) { }
+        public void PlaySfx(SoundClipSO clipData, int channel = 0, SfxGroup group = SfxGroup.None) { }
 
         public void StopSfx(int channel = 0) { }
 

@@ -16,10 +16,20 @@ MonoBehaviour:
   skillID: 1004
   skillName: FireBall
   skillType: 1
+  spawnPattern: 0
+  targetOffset: 1
   skillDamage: 30
   coolTime: 2
   castTime: 0.6
   skillAnimHash: {fileID: 11400000, guid: 0aff73ab37a55484f8b59e4e64836873, type: 2}
   skillPoolItem: {fileID: 11400000, guid: ab0ea167157f3ff49966c05cd3f9735b, type: 2}
   activationSound: {fileID: 11400000, guid: af9430b84f6a49f892b3faa77d7166a5, type: 2}
+  warningSound: {fileID: 11400000, guid: a101aa215dc044047936c082b054c35b, type: 2}
+  impactSound: {fileID: 11400000, guid: 44b8f38c9106bfb46a7b7ac5a2cdbe4a, type: 2}
+  additionalLaunchSounds: []
+  projectileMaterial: {fileID: 0}
+  projectileCount: 1
+  projectileSpreadAngle: 0
+  trackTargetDuringCast: 0
+  pierceTargets: 0
   onHitEffects: []

@@ -7,6 +7,7 @@ using _Members.PJH._01.Script.Skill;
 using _TevLib.FeedbackSystem;
 using _TevLib.ModuleSystem;
 using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
 using MoreMountains.Feedbacks;
@@ -20,10 +21,9 @@ namespace _Members.PJH._01.Script
         
         [field:SerializeField] public SkillDataSO SkillData { get; private set; }
         private IPoolingService _poolService;
-        public bool CanUseSkill => currentTime >= lastSkillTime + SkillData.coolTime;
+        public bool CanUseSkill => SkillData != null && Time.timeAsDouble >= _lastSkillTime + SkillData.coolTime;
         public bool IsUsingSkill {get; private set;}
-        private float lastSkillTime;
-        private float currentTime;
+        private double _lastSkillTime;
 
         [SerializeField] private KnockbackFeedBack knockBack;
         [SerializeField] private FeedbackPlayer onProjectileLaunchFeedback;
@@ -41,17 +41,13 @@ namespace _Members.PJH._01.Script
         private void Start()
         {
             _poolService = ServiceLocator.GetService<IPoolingService>();
-            lastSkillTime = Time.time;
+            _lastSkillTime = Time.timeAsDouble;
         }
 
         public void Init(SkillDataSO data)
         {
             SkillData = data;
-        }
-
-        private void Update()
-        {
-            currentTime += Time.deltaTime;
+            _lastSkillTime = Time.timeAsDouble;
         }
 
         public void Skill()
@@ -60,13 +56,20 @@ namespace _Members.PJH._01.Script
                !TryPrepareCast(allowSceneTarget: true, out var skills))
                 return;
 
-            lastSkillTime = Time.time;
+            _lastSkillTime = Time.timeAsDouble;
 
+            PlayWarningSound();
             foreach (AbstractSkill skill in skills)
                 skill.UseSkill();
             
         }
 
+
+        private void PlayWarningSound()
+        {
+            if (SkillData.castTime > 0f && SkillData.warningSound != null)
+                ServiceLocator.GetService<IAudioService>()?.PlaySfx(SkillData.warningSound, group: SfxGroup.EnemyWarning);
+        }
 
         private void PlayGun(Vector2 firstDir)
         {
@@ -101,7 +104,7 @@ namespace _Members.PJH._01.Script
         {
             if (!CanUseSkill || IsUsingSkill || token.IsCancellationRequested) return;
 
-            lastSkillTime = Time.time; // 준비에 실패해도 바로 재시도하지 않음
+            _lastSkillTime = Time.timeAsDouble; // 준비에 실패해도 바로 재시도하지 않음
 
             if (!TryPrepareCast(allowSceneTarget: false, out var skills))
             {
@@ -109,6 +112,7 @@ namespace _Members.PJH._01.Script
                 return;
             }
 
+            PlayWarningSound();
             OnStartSkill?.Invoke();
             IsUsingSkill = true;
 
@@ -127,7 +131,7 @@ namespace _Members.PJH._01.Script
                     await UniTask.WhenAll(casts);
                 }
 
-                lastSkillTime = Time.time;
+                _lastSkillTime = Time.timeAsDouble;
             }
             finally
             {

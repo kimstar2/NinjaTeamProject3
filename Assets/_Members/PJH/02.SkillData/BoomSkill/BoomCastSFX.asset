@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: BoomCastSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 912c9fbfc0c24a74fab1825c19af77b5, type: 3}
+  clip: {fileID: 8300000, guid: f6a5ba3f0c4701944936c7372dba24ee, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.8
-  pitch: 1
+  randomizePitch: 1
+  randomPitchModifier: 0.06
+  volume: 0.25
+  pitch: 3
   startTime: 0
-  endTime: 1.43687
+  endTime: 2.457498

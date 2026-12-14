@@ -4,11 +4,13 @@ using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.KJY._01.Scripts.Player.Stats.Combo;
 using UnityEngine;
+using _TevLib.FeedbackSystem.Feedbacks;
 
 public class EzrealAttack : MonoBehaviour
 {
     [SerializeField]private BoxOverlap attackOverlap;
     [SerializeField] private float damage;
+    [SerializeField] private SoundFeedback impactSound;
     private ComboStatApplier _comboStatApplier;
     private SandevistanAbility _sandevistan;
 
@@ -44,6 +46,7 @@ public class EzrealAttack : MonoBehaviour
                 Vector2 dir  = (attackOverlap.Result[i].transform.position - transform.position).normalized;    
                 DamageData damageData = new DamageData(damage, dir, damageable);
                 damageable.ApplyDamage(damageData);
+                if (_hitColliders.Count == 1 && impactSound != null) impactSound.PlayFeedback();
                 if (_comboStatApplier != null)
                     _comboStatApplier.ApplyCombo(damageData);
             }

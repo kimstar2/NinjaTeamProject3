@@ -24,6 +24,7 @@ MonoBehaviour:
   skillAnimHash: {fileID: 11400000, guid: 157b53cb96bf55b47a011755d85d4168, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
   activationSound: {fileID: 11400000, guid: 8d3132255dea4d4e94e31041a56e2443, type: 2}
+  warningSound: {fileID: 11400000, guid: bbf3cbf4bd7f82346af0dced42541a11, type: 2}
   projectileMaterial: {fileID: 0}
   projectileCount: 1
   projectileSpreadAngle: 0

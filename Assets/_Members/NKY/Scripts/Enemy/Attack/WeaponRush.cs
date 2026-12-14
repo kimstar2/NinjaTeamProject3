@@ -19,6 +19,7 @@ namespace _Members.NKY.Scripts.Enemy.Attack
         [SerializeField] private float rushChargeRate;
         [SerializeField] private float rushForce;
         [SerializeField] private float rushDuration;
+        [SerializeField] private float rushAcceleration = 240f;
         [SerializeField] private float stunRate;
         
         private CircleOverlap overlap;
@@ -47,95 +48,57 @@ namespace _Members.NKY.Scripts.Enemy.Attack
 
         public async UniTask AsyncAttack(AttackData data, IVelocityAddable velocityAdder)
         {
-            BeginAttack();
-            Vector2 dir = data.WorldMousePos - WeaponOwner.transform.position;
-            dir.Normalize();
+            if (IsAttacking || velocityAdder is not AstarMovementModule mover) return;
 
-            Cts = new CancellationTokenSource();
+            Vector2 direction = (data.WorldMousePos - WeaponOwner.transform.position).normalized;
+            using var source = new CancellationTokenSource();
+            Cts = source;
             IsAttacking = true;
-            await UniTask.WaitForSeconds(rushChargeRate);
-            
-            HitCheckLoop(Cts.Token).Forget();
-            
-            await AsyncDash(Cts.Token, velocityAdder, dir);
-            
-            Cts.KillToken();
-            
-            await UniTask.WaitForSeconds(stunRate);
-            IsAttacking = false;
-
-            EndAttack();
-        }
-
-        public void CancelToken()
-        {
-            if(!IsAttacking) return;
-            
             try
             {
-                Cts?.Cancel();
-            }
-            catch (ObjectDisposedException)
-            {
-                
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                throw;
-            }
-
-        }
-
-        public async UniTask AsyncDash(CancellationToken token, IVelocityAddable velocityAdder,Vector2 targetDir)
-        {
-            float applyValue = rushForce;
-            bool catchError = false;
-            velocityAdder.SetAddVelocity(targetDir * applyValue);
-
-            try
-            {
-                Tween dashTween = DOTween.To(() => applyValue, x =>
+                BeginAttack();
+                await UniTask.WaitForSeconds(rushChargeRate, cancellationToken: source.Token);
+                mover.BeginRush(rushAcceleration);
+                PlayAttackFeedback();
+                _hits.Clear();
+                var motion = new TweenMotion { dur = rushDuration, ease = dashEase };
+                int steps = Mathf.Max(1, Mathf.RoundToInt(motion.dur / Time.fixedDeltaTime));
+                for (int step = 0; step < steps; step++)
                 {
-                    applyValue = x;
-                    velocityAdder.SetAddVelocity(targetDir * applyValue);
-                }, 0f, rushDuration).SetEase(dashEase);
-                await dashTween.ToUniTask(TweenCancelBehaviour.KillAndCancelAwait, cancellationToken: token);
-                velocityAdder.SetAddVelocity(Vector2.zero);
+                    float speed = DOVirtual.EasedValue(rushForce, 0f, (float)step / steps, motion.ease);
+                    mover.SetRushVelocity(direction * speed);
+                    await UniTask.Yield(PlayerLoopTiming.LastFixedUpdate, source.Token);
+                    CheckHits();
+                }
+                mover.EndRush();
+                await UniTask.WaitForSeconds(stunRate, cancellationToken: source.Token);
             }
-            catch (OperationCanceledException)
-            {
-                velocityAdder.SetAddVelocity(Vector2.zero);
-                throw;
-            }
+            catch (OperationCanceledException) when (source.IsCancellationRequested) { }
             finally
             {
+                if (mover != null) mover.EndRush();
+                Cts = null;
                 IsAttacking = false;
                 EndAttack();
             }
         }
 
-        private async UniTask HitCheckLoop(CancellationToken token)
+        public void CancelToken() => Cts?.Cancel();
+
+        private void OnDisable() => CancelToken();
+
+        private void CheckHits()
         {
-            _hits.Clear();
-            while (token.IsCancellationRequested == false)
+            overlap.Detect();
+            for (int i = 0; i < overlap.Count; i++)
             {
-                await UniTask.Delay(20, cancellationToken: token);
-                overlap.Detect();
-                if(overlap.Count <= 0)
+                var hit = overlap.Result[i];
+                if (!_hits.Add(hit) || !hit.TryGetComponent<IDamageable>(out var damageable))
                     continue;
 
-                for (int i = 0; i < overlap.Count; ++i)
-                {
-                    if(!_hits.Add(overlap.Result[i]))
-                        continue;
-                    if (overlap.Result[i].TryGetComponent(out IDamageable damageable))
-                    {
-                        DamageData = new DamageData(5f, overlap.Result[i].transform.position, damageable);
-                        damageable.ApplyDamage(DamageData);
-                        AttackSuccess();
-                    }
-                }
+                DamageData = new DamageData(5f, hit.transform.position, damageable);
+                damageable.ApplyDamage(DamageData);
+                AttackSuccess();
             }
         }
     }

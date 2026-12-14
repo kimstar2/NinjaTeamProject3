@@ -146,6 +146,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1622413813427878972}
   - component: {fileID: 4513813043534787304}
+  - component: {fileID: 699744105809517162}
+  - component: {fileID: 670815069459516359}
+  - component: {fileID: 4855675789067563307}
   m_Layer: 0
   m_Name: HealthCompo
   m_TagString: Untagged
@@ -199,6 +202,54 @@ MonoBehaviour:
   onDead:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &699744105809517162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340526629288115902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70eb68650d3c2e8428cb8765081c9289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Agent.Combat.HitReaction
+  health: {fileID: 4513813043534787304}
+  body: {fileID: 5374188288400897803}
+  blinkMaterial: {fileID: 2100000, guid: 4107677e5f1f6da48ad0a8ad84f4a582, type: 2}
+  blood: {fileID: 670815069459516359}
+  impact: {fileID: 4855675789067563307}
+  whiteDuration: 0.12
+--- !u!114 &670815069459516359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340526629288115902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349a3761fae94739b2bded45bf4e61b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.Extension.Feedbacks.ParticleFeedback
+  particleItemSo: {fileID: 11400000, guid: 33cb194393339df4c9b402015e2116c7, type: 2}
+  defaultTrm: {fileID: 5678289551597896217}
+--- !u!114 &4855675789067563307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340526629288115902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: 7b781b9c179f3234da3e17fd98e8b1ed, type: 2}
+  channel: 0
+  group: 0
 --- !u!1 &539060026773709429
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,7 +486,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1359740924685341870}
@@ -1556,7 +1607,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
 --- !u!1 &3476885620833267687
 GameObject:
@@ -1746,6 +1797,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: a43669fd07310f445a17839e2e61280f, type: 2}
   channel: 0
+  group: 0
 --- !u!114 &3513104785837558719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1761,6 +1813,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 79d1398e6b368c14a8a22c8709547745, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &4499837307427007840
 GameObject:
   m_ObjectHideFlags: 0
@@ -1837,6 +1890,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0321fbea11b91294abec4efdcb3906d8, type: 2}
   - {fileID: 11400000, guid: 8fc292ab111495144ae6db622220addd, type: 2}
   channel: 0
+  group: 0
 --- !u!1 &4553363535948283180
 GameObject:
   m_ObjectHideFlags: 0
@@ -2431,6 +2485,8 @@ GameObject:
   - component: {fileID: 7376517838016959653}
   - component: {fileID: 8113147732478041781}
   - component: {fileID: 4308589825973366470}
+  - component: {fileID: 4967270202269765095}
+  - component: {fileID: 4978733926616625852}
   m_Layer: 6
   m_Name: PC
   m_TagString: Untagged
@@ -2500,7 +2556,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Radius: 0.45
 --- !u!50 &7376517838016959653
 Rigidbody2D:
   serializedVersion: 5
@@ -2542,7 +2598,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.KJY._01.Scripts.Player.PlayerController
   <PlayerInput>k__BackingField: {fileID: 11400000, guid: f7bfc732eaa0f8e4b8d91b8d155577f7, type: 2}
   baseSpeed: 6
-  rotAcc: 1
+  rotAcc: 5
 --- !u!114 &4308589825973366470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2555,6 +2611,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db92f46e86d240f7853878206479b25d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.PJH._01.Script.Skill.StatusEffects
+--- !u!114 &4967270202269765095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8364655869833384756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8907cfe6a7f9f044fb8fd7928e4b74b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.AfterimageTrailJJW
+  source: {fileID: 5374188288400897803}
+  afterimageMaterial: {fileID: 2100000, guid: 160ad681de17c7946a2b6a1c0bda0e0b, type: 2}
+  emissionDuration: 2
+  spawnInterval: 0.05
+  weaponSpawnInterval: 0.02
+  lifetime: 0.3
+  poolSize: 30
+  minDistance: 0.08
+  afterimageOpacity: 0.055
+--- !u!114 &4978733926616625852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8364655869833384756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a1b1f9819153b2439b2026505cc305a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.SandevistanAbility
+  enemyBulletSpeedMultiplier: 0.02
 --- !u!1 &8521217599365264727
 GameObject:
   m_ObjectHideFlags: 0
@@ -7743,6 +7833,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 625e1a94bf7f606418a70274c916f772, type: 2}
   channel: 0
+  group: 0
 --- !u!114 &3792963206112798120
 MonoBehaviour:
   m_ObjectHideFlags: 0

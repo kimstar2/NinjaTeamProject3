@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: FireballLaunchSFX
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: ed797ae0167811647afcedb31115b9e0, type: 3}
+  clip: {fileID: 8300000, guid: b488e465c081d224fb96032b976145a9, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.7
+  randomizePitch: 1
+  randomPitchModifier: 0.045
+  volume: 0.25
   pitch: 1
   startTime: 0
-  endTime: 0.1219
+  endTime: 0.52

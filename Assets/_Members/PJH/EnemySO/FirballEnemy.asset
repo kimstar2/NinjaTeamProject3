@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddc3f7d9bba94d5d9c2219f77890dc13, type: 3}
   m_Name: FirballEnemy
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.EnemyDataSo
+  enemySprite: {fileID: 0}
   enemyType: 0
   isElite: 1
   eliteElemental: 3
@@ -23,5 +24,6 @@ MonoBehaviour:
   attackCooldown: 2
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
   skillData: {fileID: 11400000, guid: 5817c5e83188c204f8cead69bdf0b22a, type: 2}
+  playerSkillPrefab: {fileID: 2094315539356472333, guid: bfb6e086eb902564480ce72dbc93a723, type: 3}
   detectRange: 6
   outDetectRange: 9

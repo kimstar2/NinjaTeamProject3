@@ -39,6 +39,7 @@ namespace _Members.NKY.Scripts.Enemy
         
         [ShowIf("isElite"), Foldout("Skills")]
         public PlayerSkills playerSkillPrefab;
+        public bool CanStealSkill => isElite && playerSkillPrefab != null;
         
         
             

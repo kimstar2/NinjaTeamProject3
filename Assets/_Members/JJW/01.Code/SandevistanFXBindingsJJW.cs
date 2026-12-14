@@ -1,5 +1,6 @@
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -14,6 +15,7 @@ namespace _Members.JJW._01.Code
     public class SandevistanFXBindingsJJW : PlayerSkills
     {
         [SerializeField] private MMF_Player feedbacks;
+        [SerializeField] private Light2D spill;
         [SerializeField] private SandevistanAbility ability;
         [SerializeField] private AfterimageTrailJJW trail;
         [SerializeField] private SpriteRenderer body;
@@ -27,6 +29,10 @@ namespace _Members.JJW._01.Code
 
         private SandevistanCameraJJW _cameraEffect;
         private MMF_MapColorJJW _map;
+
+        public override bool CanReturnToPool => !feedbacks.IsPlaying &&
+            (ability == null || !ability.IsActive) && (_cameraEffect == null || !_cameraEffect.IsFollowing(this)) &&
+            (trail == null || !trail.IsPlaying);
 
         private void Awake()
         {
@@ -131,13 +137,14 @@ namespace _Members.JJW._01.Code
             if (!isActiveAndEnabled) return;
             if (ability == null || trail == null)
             {
-                Debug.LogWarning(".", this);
+                Debug.LogWarning("시간 정지 강탈에 필요한 능력 또는 잔상 컴포넌트가 없습니다.", this);
                 return;
             }
 
             ability.Activate();
             if (!ability.IsActive) return;
 
+            if (spill != null) spill.enabled = true;
             float duration = trail.EmissionDuration;
             _map?.Follow(ability, duration);
             feedbacks.ComputeCachedTotalDuration();
@@ -148,6 +155,7 @@ namespace _Members.JJW._01.Code
         public void StopEffects()
         {
             // FEEL은 완료 시에도 StopEffects를 호출한다. 정상 종료의 줌아웃과 잔상 페이드는 유지한다.
+            if (spill != null) spill.enabled = false;
             bool interrupted = ability != null && ability.IsActive;
             if (ability != null) ability.Deactivate();
             _map?.ClearBackdrop();

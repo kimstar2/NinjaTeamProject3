@@ -4,6 +4,7 @@ using _Members.KJY._01.Scripts.Agent.Combat;
 using _Members.KJY._01.Scripts.Agent.Combat.Weapon;
 using _Members.KJY._01.Scripts.Player.Stats;
 using _Members.KJY._01.Scripts.Stat;
+using _Members.KJY._01.Scripts.Utils;
 using _Members.NKY.Scripts.Enemy.Ghost;
 using _Members.PJH._01.Script;
 using _TevLib.FeedbackSystem;
@@ -38,13 +39,17 @@ namespace _Members.NKY.Scripts.Enemy
         private ChangeState _myStateEvent;
         
         private StatUnit _speedStat;
+        private Sprite _defaultSprite;
+        private float _visibleAlpha;
+        private Tween _deathFade;
+        private static readonly TweenMotion DeathFade = new() { dur = 0.8f, ease = Ease.OutQuad };
 
         protected override void AfterInitializeModules()
         {
             base.AfterInitializeModules();
             
             HealthCompo.OnHit += Hit;
-            if (EnemyData.isElite && SkillCompo != null)
+            if (SkillCompo != null)
                 SkillCompo.OnStartSkill += AttackCancel;
         }
 
@@ -58,13 +63,11 @@ namespace _Members.NKY.Scripts.Enemy
             FeedbackCompo = GetComponentInChildren<FeedbackPlayer>();
             Sr = GetComponentInChildren<SpriteRenderer>();
             
-            if (EnemyData.isElite)
-            {
-                SkillCompo =  GetModule<SkillModule>();
-                GhostCompo = GetModule<GhostModule>();
-            }
+            _defaultSprite = Sr.sprite;
+            _visibleAlpha = Sr.color.a;
+            SkillCompo = GetModule<SkillModule>();
+            GhostCompo = GetModule<GhostModule>();
 
-            
             Init();
         }
 
@@ -85,15 +88,16 @@ namespace _Members.NKY.Scripts.Enemy
 
             InitStats();
             
-            WeaponCompo.AddWeapon(EnemyData.weaponData);
+            if (!WeaponCompo.Weapons.ContainsKey(EnemyData.weaponData.WeaponType))
+                WeaponCompo.AddWeapon(EnemyData.weaponData);
             WeaponCompo.ChangeWeapon(EnemyData.weaponData.WeaponType);
 
-            if (EnemyData.isElite && SkillCompo != null)
+            if (SkillCompo != null)
             {
-                SkillCompo.Init(EnemyData.skillData);
+                SkillCompo.Init(EnemyData.isElite ? EnemyData.skillData : null);
             }
 
-            Sr.sprite = EnemyData.enemySprite;
+            Sr.sprite = EnemyData.enemySprite != null ? EnemyData.enemySprite : _defaultSprite;
         }
         
 
@@ -126,20 +130,23 @@ namespace _Members.NKY.Scripts.Enemy
 
             
             HitBox.HitboxCollider.enabled = false;
-            if(EnemyData.isElite)
-            {
-                GhostCompo.ChangeData(EnemyData);
-                GhostCompo.SpawnGhost();
-            }
-            
-            Sequence seq =  DOTween.Sequence();
+            if (EnemyData.CanStealSkill && GhostCompo != null)
+                GhostCompo.SpawnGhost(EnemyData, Sr);
 
-            seq.Append(Sr.DOFade(0, 0.8f));
-            seq.AppendCallback(() =>
-            {
-                IPoolingService pool = ServiceLocator.GetService<IPoolingService>();
-                pool?.Push(this);
-            });
+            _deathFade = Sr.DOFade(0f, DeathFade.dur)
+                .SetEase(DeathFade.ease)
+                .SetLink(gameObject)
+                .OnComplete(() =>
+                {
+                    _deathFade = null;
+                    ServiceLocator.GetService<IPoolingService>()?.Push(this);
+                });
+        }
+
+        private void OnDisable()
+        {
+            _deathFade?.Kill();
+            _deathFade = null;
         }
 
         protected virtual void Update()
@@ -182,13 +189,17 @@ namespace _Members.NKY.Scripts.Enemy
         {
             base.OnDestroy();
             HealthCompo.OnHit -= Hit;
-            if (EnemyData.isElite && SkillCompo != null)
+            if (SkillCompo != null)
                 SkillCompo.OnStartSkill -= AttackCancel;
         }
 
 
         public void ResetItem()
         {
+            IsDead = false;
+            Color color = Sr.color;
+            color.a = _visibleAlpha;
+            Sr.color = color;
             Init();
             HitBox.HitboxCollider.enabled = true;
             ChangeGraphState(EnemyState.IDLE);
