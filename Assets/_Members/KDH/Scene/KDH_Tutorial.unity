@@ -21919,35 +21919,35 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[8].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 33cb194393339df4c9b402015e2116c7, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[9].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 7c8a528dc3f2d79418a238dea3601e3e, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[10].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[11].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 315513ecbd2d5314ebffb693e014fd69, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[12].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: df408042ce9839c72f3681c78c751c6f, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[13].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[14].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[15].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: ab0ea167157f3ff49966c05cd3f9735b, type: 2}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[0].parentTrm
@@ -21983,35 +21983,35 @@ PrefabInstance:
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[8].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[9].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[10].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[11].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[12].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[13].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[14].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6005380864492412291, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: poolItemSetterList.Array.data[15].parentTrm
-      value:
+      value: 
       objectReference: {fileID: 82735853}
     - target: {fileID: 6043661952369826522, guid: 75d585950471cc1458d95135db4b9ede, type: 3}
       propertyPath: m_text
@@ -22362,7 +22362,7 @@ MonoBehaviour:
   <GroundMap>k__BackingField: {fileID: 927102328}
   <WallMap>k__BackingField: {fileID: 1651871246}
   <ObstaclesMap>k__BackingField: {fileID: 1651871246}
-  bakedData: {fileID: 11400000, guid: 240a9166f5ad58845b08064f8eed2841, type: 2}
+  bakedData: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
   isDrawGizmo: 1
   isCornerCheck: 1
   nodeColor: {r: 0, g: 0, b: 0, a: 0}

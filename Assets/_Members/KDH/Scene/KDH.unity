@@ -4348,6 +4348,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Map
       objectReference: {fileID: 0}
+    - target: {fileID: 6906815540173871348, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
+      propertyPath: bakedData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4875ede0da263c3489256c5b429a8a55, type: 2}
     - target: {fileID: 7608483258426259565, guid: d19b3f6f7b09eca4f8e74e6fd2d70ed4, type: 3}
       propertyPath: bossUI
       value: 
