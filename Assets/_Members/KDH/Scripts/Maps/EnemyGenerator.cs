@@ -12,6 +12,7 @@ namespace _Members.KDH.Scripts.Map
     {
         private int _spawnLength;
         private MapEnemySO _data;
+        private BSPMapGenerator _mapGenerator;
         private readonly List<BehaviorGraphAgent> _enemyBTs = new List<BehaviorGraphAgent>();
         private readonly List<Vector2Int> _enemyPoints = new List<Vector2Int>();
 
@@ -24,10 +25,11 @@ namespace _Members.KDH.Scripts.Map
         public IReadOnlyList<BehaviorGraphAgent> EnemyBTs => _enemyBTs;
         public IReadOnlyList<Vector2Int> EnemyPoints => _enemyPoints;
 
-        public void Init(MapEnemySO data)
+        public void Init(MapEnemySO data, BSPMapGenerator mapGenerator)
         {
             _data = data;
             _spawnLength = data.spawnLength;
+            _mapGenerator = mapGenerator;
         }
 
         public void SpawnEnemies(BSPMapGenerator mapGenerator)
@@ -64,7 +66,7 @@ namespace _Members.KDH.Scripts.Map
         {
             if (node == null) return;
 
-            if (node.LeftNode == null && node.RightNode == null)
+            if (node.LeftNode == null && node.RightNode == null && _mapGenerator.Rooms[_mapGenerator.Rooms.Count - 1] != node)
             {
                 int count = Mathf.Max(1, (int)Mathf.Sqrt(length));
                 int stepX = Mathf.Max(1, node.Room.width / 2 / count);

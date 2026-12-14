@@ -36,7 +36,7 @@ namespace _Members.KDH.Scripts.Map
         {
             _mapGenerator.Init(CurrentMapData);
             _tilemapGenerator.Init(CurrentMapData.mapTileData);
-            _enemyGenerator.Init(CurrentMapData.mapEnemyData);
+            _enemyGenerator.Init(CurrentMapData.mapEnemyData, _mapGenerator);
             _obstacleGenerator.Init(_enemyGenerator, _mapGenerator, CurrentMapData.mapObstacleData, _tilemapGenerator);
         }
 
