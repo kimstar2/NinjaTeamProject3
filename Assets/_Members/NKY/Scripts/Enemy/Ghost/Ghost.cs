@@ -12,6 +12,11 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
     {
         [field:SerializeField] public PoolItemSO Item { get; private set; }
         [SerializeField] private PoolItemSO effectItem;
+        
+        [SerializeField] private float lifeTime = 5f;
+
+        private float _timer;
+        private bool _isReturned;
         public GameObject GameObject => gameObject;
         
         public EnemyDataSo Data {get; private set;}
@@ -36,6 +41,18 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
             StatsCompo.TryGetStat(StatType.Health, out var health);
             health.baseValue = 1;
             _sr.sprite = data.enemySprite;
+            
+            _timer = 0f;
+            _isReturned = false;
+        }
+        
+        private void Update()
+        {
+            if (_isReturned) return;
+
+            _timer += Time.deltaTime;
+            if (_timer >= lifeTime)
+                ReturnToPool();
         }
 
         protected override void HandleDead()
@@ -46,7 +63,14 @@ namespace _Members.NKY.Scripts.Enemy.Ghost
                TryGetComponent(out ParticlePlayer effect))
                 return;
             effect.SetPositionAndPlay(transform.position);
-
+            
+            ReturnToPool();
+        }
+        
+        private void ReturnToPool()
+        {
+            if (_isReturned) return;
+            _isReturned = true;
             ServiceLocator.GetService<IPoolingService>().Push(this);
         }
 
