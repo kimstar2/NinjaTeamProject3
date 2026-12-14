@@ -1,30 +1,21 @@
-﻿using _Members.KDH.Scripts.Map;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace _Members.KDH.Scripts.Object
 {
     public class ElevatorAll : MonoBehaviour
     {
-        [SerializeField] private Elevator[] elevators;
-
-        private ElevatorGenerator _elevatorGenerator;
-
-        private void Start()
+        public void ExtinctionAll(Elevator selected)
         {
-            _elevatorGenerator = FindFirstObjectByType<ElevatorGenerator>();
-        }
-
-        public void ExtinctionAll(Elevator elevator)
-        {
-            foreach (var entity in elevators)
+            if (selected == null || !selected.gameObject.scene.IsValid())
             {
-                if (entity == elevator)
-                {
-                    continue;
-                }
+                Debug.LogWarning("씬에 생성된 Elevator를 넘겨야 합니다.", this);
+                return;
+            }
 
-                if (_elevatorGenerator.Elevators != null && _elevatorGenerator != null)
-                    Destroy(_elevatorGenerator.Elevators);
+            foreach (var entity in FindObjectsByType<Elevator>(FindObjectsSortMode.None))
+            {
+                if (entity != selected)
+                    Destroy(entity.gameObject);
             }
         }
     }

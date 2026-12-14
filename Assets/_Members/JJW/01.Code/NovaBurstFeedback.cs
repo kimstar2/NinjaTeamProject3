@@ -3,6 +3,7 @@ using _Members.KJY._01.Scripts.Object.Detector;
 using _Members.NKY.Scripts;
 using _TevLib.FeedbackSystem;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace _Members.JJW._01.Code
 {
@@ -11,6 +12,7 @@ namespace _Members.JJW._01.Code
     {
         [SerializeField] private CircleOverlap area;
         [SerializeField] private SpriteRenderer visual;
+        [SerializeField] private Light2D spill;
         [SerializeField] private ParticleSystem burstParticles;
         [SerializeField] private Sprite[] chargeFrames;
         [SerializeField] private Sprite[] burstFrames;
@@ -25,6 +27,9 @@ namespace _Members.JJW._01.Code
         private float _pushProgress;
         private Vector3 _center;
         private float _startTime;
+
+        public bool HasActiveEffects => IsPlaying || _pushes.Count > 0 ||
+            (burstParticles != null && burstParticles.IsAlive(true));
 
         public void BeginCharge()
         {
@@ -58,6 +63,11 @@ namespace _Members.JJW._01.Code
         // 충전은 -1~0, 폭발은 0~1. 재생 속도를 바꿔도 빛과 스프라이트가 함께 움직인다.
         private void SetLightPhase(float phase)
         {
+            if (spill != null)
+            {
+                spill.enabled = true;
+                spill.intensity = phase < 0f ? .15f : 1.1f * (1f - phase);
+            }
             _light ??= new MaterialPropertyBlock();
             _light.SetFloat(LightPhase, phase);
             visual.SetPropertyBlock(_light);
@@ -102,6 +112,7 @@ namespace _Members.JJW._01.Code
             int frame = Mathf.FloorToInt(frameTime);
             if (frame >= burstFrames.Length)
             {
+                if (spill != null) spill.enabled = false;
                 visual.enabled = false;
                 visual.SetPropertyBlock(null);
                 IsPlaying = false;
@@ -121,6 +132,7 @@ namespace _Members.JJW._01.Code
             if (burstParticles != null)
                 burstParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (visual == null) return;
+            if (spill != null) spill.enabled = false;
             visual.enabled = false;
             visual.SetPropertyBlock(null);
         }

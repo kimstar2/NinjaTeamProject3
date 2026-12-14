@@ -1,4 +1,4 @@
-﻿using System;
+﻿using _Members.KJY._01.Scripts.Utils;
 using DG.Tweening;
 using UnityEngine;
 
@@ -18,10 +18,18 @@ namespace _Members.PJH._01.Script.Skill
         public void PlayColor(Color from, Color to, float duration)
         {
             _colorTween?.Kill();
+            var motion = new TweenMotion { dur = duration, ease = Ease.Linear };
             spriteRenderer.color = from;
             _colorTween = spriteRenderer.
-                DOColor(to, duration)
-                .SetEase(Ease.Linear);
+                DOColor(to, motion.dur)
+                .SetEase(motion.ease)
+                .SetLink(gameObject);
+        }
+
+        private void OnDisable()
+        {
+            _colorTween?.Kill();
+            _colorTween = null;
         }
 
         public void SetActiveTrue()

@@ -372,6 +372,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 11400000, guid: 3db346fe64dc4cd9a5d07ec8e420b5d5, type: 2}
   channel: 0
+  group: 2
 --- !u!1 &2469533509176365453
 GameObject:
   m_ObjectHideFlags: 0

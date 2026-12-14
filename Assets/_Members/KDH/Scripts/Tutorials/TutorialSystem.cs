@@ -1,4 +1,7 @@
 using _Members.KJY._01.Scripts.Agent.Combat;
+using _TevLib.ServiceLocatorSystem;
+using _TevLib.ServiceLocatorSystem.AudioService;
+using _TevLib.SoundSystem.Runtime;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
 using System;
@@ -11,6 +14,7 @@ namespace Systems.Tutorial
     public class TutorialSystem :MonoBehaviour
     {
         [Header("Objects For TutorialSystem")]
+        [SerializeField] private SoundClipSO bgm;
         [SerializeField] private GameObject[] blocks;
         [SerializeField] private HealthCompo playerHealth;
         [SerializeField] private HealthCompo[] enemyHealthCompos;
@@ -29,6 +33,8 @@ namespace Systems.Tutorial
         {
             InfinityHealth().Forget();
             RunTutorial(tokenSource.Token).Forget();
+
+            ServiceLocator.GetService<IAudioService>().PlayBgm(bgm);
         }
 
         private async UniTaskVoid InfinityHealth()
@@ -82,6 +88,8 @@ namespace Systems.Tutorial
                 tutorialText.ShowText("적 마다 시체의 능력이 달라집니다.");
                 blocks[3].gameObject.SetActive(false);
                 await WaitForClick(2250, token);
+
+                if (token.IsCancellationRequested || tutorialText == null) return;
 
                 tutorialText.ShowText("엘리베이터를 탑승해 다음 스테이지로 이동하세요.");
 

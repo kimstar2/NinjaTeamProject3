@@ -34,6 +34,8 @@ namespace _Members.JJW._01.Code
             return effect;
         }
 
+        public bool IsFollowing(SandevistanFXBindingsJJW source) => _source == source;
+
         public void Cancel(SandevistanFXBindingsJJW source)
         {
             if (_source == source) _source = null;

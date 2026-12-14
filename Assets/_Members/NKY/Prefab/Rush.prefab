@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5273579881314531154}
   - component: {fileID: 6254904633575735577}
+  - component: {fileID: 267278057189144704}
   m_Layer: 0
   m_Name: Rush
   m_TagString: Untagged
@@ -45,8 +46,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.NKY.Scripts.Enemy.Attack.WeaponRush
   <WeaponRenderer>k__BackingField: []
+  onAttackFeedback:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 267278057189144704}
+        m_TargetAssemblyTypeName: _TevLib.FeedbackSystem.Feedbacks.SoundFeedback,
+          Assembly-CSharp
+        m_MethodName: PlayFeedback
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onHitFeedback:
+    m_PersistentCalls:
+      m_Calls: []
   dashEase: 9
   rushChargeRate: 0.5
-  rushForce: 300
-  rushDuration: 0.6
+  rushForce: 150
+  rushDuration: 0.5
+  rushAcceleration: 240
   stunRate: 0.2
+--- !u!114 &267278057189144704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3313352783000995011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
+  soundClips:
+  - {fileID: 11400000, guid: cda812543942597419c3a0d2153385c7, type: 2}
+  channel: 0
+  group: 2

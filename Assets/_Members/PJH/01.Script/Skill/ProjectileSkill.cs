@@ -46,7 +46,7 @@ namespace _Members.PJH._01.Script.Skill
                 rangeWarning.TryGetComponent(out _warningRenderer);
             
             if(projectileRenderer != null)
-                _defaultProjectileMaterial = projectileRenderer.material;
+                _defaultProjectileMaterial = projectileRenderer.sharedMaterial;
         }
 
         internal void SetLocalPool(Pool pool)
@@ -119,6 +119,7 @@ namespace _Members.PJH._01.Script.Skill
             _aimTarget = null;
 
             ChangeMaterial();
+            ShowLight();
 
             _remainingDistance = maxTravelDistance;
             _onLaunched?.Invoke(_direction);
@@ -218,6 +219,7 @@ namespace _Members.PJH._01.Script.Skill
                         _piercedTargets.Add(target))
                     {
                         ApplySkillHit(target, _direction);
+                        PlayImpactSound();
                     }
                 }
             }
@@ -227,6 +229,7 @@ namespace _Members.PJH._01.Script.Skill
                 _remainingDistance = 0f;
                 transform.position += (Vector3)(_direction * nearestDistance);
 
+                PlayImpactSound();
                 if (nearestTarget != null)
                     ApplySkillHit(nearestTarget, _direction);
 

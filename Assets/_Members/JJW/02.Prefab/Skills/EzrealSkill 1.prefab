@@ -301,9 +301,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976afea7eb5eb434580c845c14dd14f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.JJW._01.Code.EzrealSkill
+  castSound: {fileID: 0}
+  <Item>k__BackingField: {fileID: 0}
   guides:
     item: {fileID: 11400000, guid: 84aab3ecd3844c4f9babd14b83bbe0e9, type: 2}
   bulletPrefab: {fileID: -4851592274469303681, guid: 2c84e22f70f6f0744aca2d9e90e8d1e1, type: 3}
+  releaseSound: {fileID: 0}
   speed: 25
   lifetime: 4
   spreadAngle: 25

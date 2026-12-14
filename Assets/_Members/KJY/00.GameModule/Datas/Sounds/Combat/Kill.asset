@@ -17,7 +17,7 @@ MonoBehaviour:
   isLoop: 0
   randomizePitch: 1
   randomPitchModifier: 0.1
-  volume: 1
+  volume: 0.24
   pitch: 2
   startTime: 0
   endTime: 0.7066801

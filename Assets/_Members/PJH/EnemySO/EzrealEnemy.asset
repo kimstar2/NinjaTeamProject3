@@ -24,6 +24,6 @@ MonoBehaviour:
   attackCooldown: 3
   weaponData: {fileID: 11400000, guid: 49d799e061459ad44a07551936029e65, type: 2}
   skillData: {fileID: 11400000, guid: 87395389cac989a49af4cc1fdc68be1b, type: 2}
-  playerSkillPrefab: {fileID: 0}
+  playerSkillPrefab: {fileID: 6660552137102746033, guid: ad1726bdbc5d7c74db6d04e18ef3d838, type: 3}
   detectRange: 12
   outDetectRange: 25

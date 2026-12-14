@@ -79,6 +79,7 @@ namespace _Members.JJW._01.Code
             if (_units.ContainsKey(root) || !root.activeInHierarchy) return;
             if ((_filter.layerMask & (1 << root.layer)) == 0) return;
 
+            if (root.TryGetComponent<AbstractEnemy>(out var enemy) && enemy.IsDead) return;
             var unit = new FrozenUnit(root);
             if (unit.BossDied) return;
             _units.Add(root, unit);

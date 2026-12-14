@@ -27,9 +27,15 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER SAMPLING_PIXELATION
         passType: 0
+      - keywords: COLOR_FILTER TONE_GRAYSCALE TRANSITION_CUTOFF
+        passType: 0
       - keywords: COLOR_FILTER TONE_GRAYSCALE TRANSITION_DISSOLVE
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_BLAZE
+        passType: 0
+      - keywords: COLOR_FILTER TRANSITION_BURN
+        passType: 0
+      - keywords: COLOR_FILTER TRANSITION_CUTOFF
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_DISSOLVE
         passType: 0

@@ -22,6 +22,26 @@ namespace _Members.NKY.Scripts
         public Vector2 AddVelocity { get; private set; }
 
         private float _multi = 1f;
+        private Vector2 _rushVelocity;
+        private float _rushAcceleration;
+        public bool IsRushing { get; private set; }
+
+        public void BeginRush(float rushAcceleration)
+        {
+            IsRushing = true;
+            _rushAcceleration = rushAcceleration;
+            RbCompo.linearVelocity = Vector2.zero;
+        }
+
+        public void SetRushVelocity(Vector2 velocity) => _rushVelocity = velocity;
+
+        public void EndRush()
+        {
+            if (!IsRushing) return;
+            IsRushing = false;
+            _rushVelocity = Vector2.zero;
+            if (RbCompo != null) RbCompo.linearVelocity = Vector2.zero;
+        }
         private CancellationTokenSource _followCts;
         private int _requestId;
 
@@ -41,8 +61,8 @@ namespace _Members.NKY.Scripts
         private void FixedUpdate()
         {
             RbCompo.linearVelocity = Vector2.MoveTowards(RbCompo.linearVelocity,
-                MoveDir * (MoveSpeed * _multi) + AddVelocity,
-                acceleration * Time.fixedDeltaTime);
+                IsRushing ? _rushVelocity : MoveDir * (MoveSpeed * _multi) + AddVelocity,
+                (IsRushing ? _rushAcceleration : acceleration) * Time.fixedDeltaTime);
         }
 
         public async UniTask StartTargetMove(GameObject target, CancellationToken token)

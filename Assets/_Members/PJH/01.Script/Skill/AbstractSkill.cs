@@ -5,6 +5,7 @@ using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.ServiceLocatorSystem.PoolService;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace _Members.PJH._01.Script.Skill
 {
@@ -14,6 +15,7 @@ namespace _Members.PJH._01.Script.Skill
         [field: SerializeField]
         public SkillDataSO SkillData { get; private set; }
 
+        [SerializeField] private Light2D skillLight;
         private SkillDataSO _castSkillData;
         private bool _suppressActivationSound;
 
@@ -108,14 +110,27 @@ namespace _Members.PJH._01.Script.Skill
             _suppressActivationSound = true;
         }
 
-        protected void PlayActivationSound()
+        protected void ShowLight()
+        {
+            if (skillLight != null) skillLight.enabled = true;
+        }
+
+        protected void PlayImpactSound()
+        {
+            if (ActiveSkillData.impactSound != null)
+                ServiceLocator.GetService<IAudioService>()?.PlaySfx(ActiveSkillData.impactSound, group: SfxGroup.EnemyImpact);
+        }
+
+        protected void PlayActivationSound(int shot = 0, SfxGroup group = SfxGroup.EnemyLaunch)
         {
             if (_suppressActivationSound)
                 return;
 
-            var sound = ActiveSkillData.activationSound;
+            var sounds = ActiveSkillData.additionalLaunchSounds;
+            var sound = shot > 0 && sounds != null && shot <= sounds.Length
+                ? sounds[shot - 1] : ActiveSkillData.activationSound;
             if (sound != null)
-                ServiceLocator.GetService<IAudioService>()?.PlaySfx(sound);
+                ServiceLocator.GetService<IAudioService>()?.PlaySfx(sound, group: group);
         }
 
         private void CheckSkillStatusEffect(IDamageable player)
@@ -146,6 +161,7 @@ namespace _Members.PJH._01.Script.Skill
         public GameObject GameObject => gameObject;
         public void ResetItem()
         {
+            if (skillLight != null) skillLight.enabled = false;
             _castSkillData = null;
             _suppressActivationSound = false;
         }
