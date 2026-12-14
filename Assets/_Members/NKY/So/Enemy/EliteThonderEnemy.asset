@@ -15,7 +15,7 @@ MonoBehaviour:
   enemySprite: {fileID: 8056058462239873862, guid: 6f80f7cf419b0b140804ad41cd5e5949, type: 3}
   enemyType: 0
   isElite: 1
-  eliteElemental: 4
+  eliteElemental: 0
   maxHealth: 25
   defense: 50
   moveSpeed: 9

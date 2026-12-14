@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4956022437637916627}
-  - component: {fileID: 341972597153600280}
   - component: {fileID: 1646642161032948165}
   - component: {fileID: 5454937087617909980}
   - component: {fileID: 8498264324722326489}
@@ -38,19 +37,6 @@ Transform:
   - {fileID: 2126241986372558138}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &341972597153600280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2206913695181301025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4474026fd06a48748b3ac7eef71e802d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_PlayerDebugInput
-  PlayKey: 38
 --- !u!114 &1646642161032948165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,7 +225,7 @@ MonoBehaviour:
   leftFire: {fileID: 603974874057018982}
   rightFire: {fileID: 2017330311193829862}
   missileItem: {fileID: 11400000, guid: a73952d06785466d9decae7930176d0f, type: 2}
-  damagePerMissile: 10
+  damagePerMissile: 5
   chargeTime: 0.06
   waveInterval: 0.08
 --- !u!1 &5218437173446580754
