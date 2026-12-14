@@ -18,9 +18,9 @@ MonoBehaviour:
   skillType: 1
   spawnPattern: 0
   targetOffset: 1
-  skillDamage: 5
-  coolTime: 3
-  castTime: 0.55
+  skillDamage: 3
+  coolTime: 6
+  castTime: 0.65
   skillAnimHash: {fileID: 11400000, guid: 5a9f7331fc866c445c866b4d824eb42b, type: 2}
   skillPoolItem: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
   activationSound: {fileID: 11400000, guid: 3db346fe64dc4cd9a5d07ec8e420b5d5, type: 2}
@@ -31,5 +31,5 @@ MonoBehaviour:
   pierceTargets: 0
   onHitEffects:
   - type: 1
-    duration: 0.6
-    slowAmount: 0
+    duration: 0.7
+    slowAmount: 0.08

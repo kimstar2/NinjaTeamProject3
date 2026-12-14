@@ -105,6 +105,14 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5597707560021808532, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5597707560021808532, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1160005067
+      objectReference: {fileID: 0}
     - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
       propertyPath: m_Size.x
       value: 10.24
@@ -117,6 +125,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1967136746471843196, guid: 51d87a1f347667345af7d796ce858c9c, type: 3}
+    - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1160005067
+      objectReference: {fileID: 0}
     - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -198,6 +214,14 @@ PrefabInstance:
       propertyPath: elevators
       value: 
       objectReference: {fileID: 1558946887181345321}
+    - target: {fileID: 5597707560021808532, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5597707560021808532, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1160005067
+      objectReference: {fileID: 0}
     - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
       propertyPath: m_Size.x
       value: 2
@@ -210,6 +234,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -2324729806976072342, guid: 2794f8561a404d44b8202167e8aae1fb, type: 3}
+    - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1160005067
+      objectReference: {fileID: 0}
     - target: {fileID: 5980216952683159935, guid: beb71181f0228cd4a877182f0cb4d16d, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

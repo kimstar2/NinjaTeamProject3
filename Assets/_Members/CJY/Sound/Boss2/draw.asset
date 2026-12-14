@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: draw
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 5f3b798f2e350ad4486637dcbf94df6b, type: 3}
+  clip: {fileID: 8300000, guid: e1d6910678658814c8951a5624e1283c, type: 3}
   isLoop: 0
   randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
   startTime: 0
-  endTime: 0.16927353
+  endTime: 0.1

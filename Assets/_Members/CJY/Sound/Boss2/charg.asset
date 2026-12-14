@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: charg
   m_EditorClassIdentifier: SoundSystem_assembly::_TevLib.SoundSystem.Runtime.SoundClipSO
   audioType: 0
-  clip: {fileID: 8300000, guid: 7e487affb391b5e4594773e3f12f0105, type: 3}
+  clip: {fileID: 8300000, guid: 4cb6f55b9c0e4fa45b90034fde5de6f9, type: 3}
   isLoop: 0
   randomizePitch: 0
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
-  startTime: 0.2735043
-  endTime: 0.9764958
+  startTime: 0
+  endTime: 0.1

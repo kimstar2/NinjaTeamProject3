@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7349290470283361997}
   - component: {fileID: 7575529503507135600}
-  - component: {fileID: 6348442233706573323}
   - component: {fileID: 2094315539356472333}
   - component: {fileID: 246415301164375481}
   m_Layer: 6
@@ -162,19 +161,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
---- !u!114 &6348442233706573323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693278393146760362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4474026fd06a48748b3ac7eef71e802d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_PlayerDebugInput
-  PlayKey: 21
 --- !u!114 &2094315539356472333
 MonoBehaviour:
   m_ObjectHideFlags: 0
