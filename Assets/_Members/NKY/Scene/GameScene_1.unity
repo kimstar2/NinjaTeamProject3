@@ -1087,7 +1087,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.size
-      value: 7
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[1].item
@@ -1114,6 +1114,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 7c8a528dc3f2d79418a238dea3601e3e, type: 2}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[7].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 1537ae95b0f62414fb12f0b6b8959878, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[8].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c7a00077d2ed9bab57b3d444e1e7206, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[9].item
+      value: 
+      objectReference: {fileID: 11400000, guid: ea890f7781a9ea84ea26142e5a72dc9f, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[10].item
+      value: 
+      objectReference: {fileID: 11400000, guid: df408042ce9839c72f3681c78c751c6f, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[11].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 69916925e01eb0647a4da42c37a0b0ca, type: 2}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[1].parentTrm
       value: 
       objectReference: {fileID: 837469950}
@@ -1135,6 +1155,26 @@ PrefabInstance:
       objectReference: {fileID: 837469950}
     - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
       propertyPath: poolItemSetterList.Array.data[6].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[7].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[8].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[9].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[10].parentTrm
+      value: 
+      objectReference: {fileID: 837469950}
+    - target: {fileID: 4287265139778204389, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
+      propertyPath: poolItemSetterList.Array.data[11].parentTrm
       value: 
       objectReference: {fileID: 837469950}
     - target: {fileID: 4921339007032592926, guid: 78f7da1ce52783c44a96bc8deba506a1, type: 3}
@@ -1780,7 +1820,7 @@ PrefabInstance:
     - target: {fileID: 7916264168462840321, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: <EnemyData>k__BackingField
       value: 
-      objectReference: {fileID: 11400000, guid: 9676412202a00aa449c639fb65dbd362, type: 2}
+      objectReference: {fileID: 11400000, guid: 408223e64f267aa4885985748e94249e, type: 2}
     - target: {fileID: 8407074427676631617, guid: 1b926fd3b629c9843a2b14d1e7a5449f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.91
